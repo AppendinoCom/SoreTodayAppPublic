@@ -1,0 +1,105 @@
+{
+  "about": "Shared cases of the plan file (format soretoday.plan, ADR 0004). The app is the reference (app/lib/domain/export/plan_file.dart); the API (api/src/engine/plan-file) reads the same files and must agree. Each case is a file of this folder or an inline document; `problem` is why it is refused (null when it is read) and `read` what comes out. Read by app/test/domain/export/plan_file_shared_test.dart and api/src/features/sharing/plan-file.shared.test.ts.",
+  "cases": [
+    {
+      "name": "a program with its own exercises and a week that swaps one in",
+      "file": "program.json",
+      "problem": null,
+      "read": {
+        "kind": "program",
+        "name": "Upper / Lower 2x",
+        "programs": ["own.upper-lower"],
+        "routines": [],
+        "folders": [],
+        "exercises": ["own.landmine-press", "own.towel-row"]
+      }
+    },
+    {
+      "name": "a folder of routines; an app that does not know folders takes the routines alone",
+      "file": "routines-folder.json",
+      "problem": null,
+      "read": {
+        "kind": "routines",
+        "name": "Home",
+        "programs": [],
+        "routines": ["routine-home-full", "routine-core"],
+        "folders": ["folder-home"],
+        "exercises": ["own.towel-row"]
+      }
+    },
+    {
+      "name": "library exercises in a file are dropped: every app has them",
+      "document": {
+        "format": "soretoday.plan",
+        "kind": "routines",
+        "version": 1,
+        "exportedAt": "2026-12-21T10:00:00.000Z",
+        "exercises": [
+          { "id": "lib.0025", "name": "Barbell Bench Press" },
+          { "id": "own.a", "name": "A", "custom": true }
+        ],
+        "routines": [
+          {
+            "routine": {
+              "id": "r1",
+              "name": "Push",
+              "slots": [{ "id": "s1", "exercise": "lib.0025" }]
+            },
+            "createdAt": "2026-12-21T10:00:00.000Z",
+            "updatedAt": "2026-12-21T10:00:00.000Z"
+          }
+        ]
+      },
+      "problem": null,
+      "read": {
+        "kind": "routines",
+        "name": null,
+        "programs": [],
+        "routines": ["r1"],
+        "folders": [],
+        "exercises": ["own.a"]
+      }
+    },
+    {
+      "name": "a backup is not a plan",
+      "document": { "format": "soretoday.backup", "version": 3 },
+      "problem": "is_backup"
+    },
+    {
+      "name": "some other JSON",
+      "document": { "name": "Push Pull Legs", "days": [] },
+      "problem": "not_a_plan"
+    },
+    {
+      "name": "written by a newer app",
+      "document": {
+        "format": "soretoday.plan",
+        "kind": "program",
+        "version": 2,
+        "exportedAt": "2026-12-21T10:00:00.000Z"
+      },
+      "problem": "newer_version"
+    },
+    {
+      "name": "an unknown kind",
+      "document": {
+        "format": "soretoday.plan",
+        "kind": "workouts",
+        "version": 1,
+        "exportedAt": "2026-12-21T10:00:00.000Z"
+      },
+      "problem": "damaged"
+    },
+    {
+      "name": "a routine without its dates",
+      "document": {
+        "format": "soretoday.plan",
+        "kind": "routines",
+        "version": 1,
+        "exportedAt": "2026-12-21T10:00:00.000Z",
+        "routines": [{ "routine": { "id": "r1", "name": "Push" } }]
+      },
+      "problem": "damaged"
+    }
+  ]
+}

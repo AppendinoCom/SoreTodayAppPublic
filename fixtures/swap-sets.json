@@ -1,0 +1,367 @@
+{
+  "about": "Another exercise takes over a slot in the middle of a workout: which of the slot's sets it does not have to do, by kind and index, as they are kept in the exercise's removed sets. The app (setsDoneBeforeSwap in app/lib/domain/workout_sheet/exercise_swap.dart) and the API (api/src/engine/workout/swap-sets.ts) answer alike.",
+  "cases": [
+    {
+      "name": "nothing logged yet: every set",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": []
+        }
+      ],
+      "to": "db",
+      "removed": {}
+    },
+    {
+      "name": "the sets done with the other exercise are not asked for again",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "warmup",
+              "index": 0
+            },
+            {
+              "type": "working",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "to": "db",
+      "removed": {
+        "warmup": [0],
+        "working": [0]
+      }
+    },
+    {
+      "name": "sets logged out of order leave the others",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "working",
+              "index": 1
+            }
+          ]
+        }
+      ],
+      "to": "db",
+      "removed": {
+        "working": [1]
+      }
+    },
+    {
+      "name": "a set the lifter took out stays out",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0
+            }
+          ],
+          "removed": {
+            "working": [2]
+          }
+        }
+      ],
+      "to": "db",
+      "removed": {
+        "working": [0, 2]
+      }
+    },
+    {
+      "name": "on the way back its own sets still count",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "exercise": "db",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "working",
+              "index": 1
+            }
+          ],
+          "removed": {
+            "working": [0]
+          }
+        }
+      ],
+      "to": "press",
+      "removed": {
+        "working": [1]
+      }
+    },
+    {
+      "name": "sets beyond the plan belong to the exercise they were added to",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0
+            },
+            {
+              "type": "working",
+              "index": 3
+            }
+          ]
+        }
+      ],
+      "to": "db",
+      "removed": {
+        "working": [0]
+      }
+    },
+    {
+      "name": "every set done: once more with the other exercise",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "warmup",
+              "index": 0
+            },
+            {
+              "type": "working",
+              "index": 0
+            },
+            {
+              "type": "working",
+              "index": 1
+            },
+            {
+              "type": "working",
+              "index": 2
+            }
+          ]
+        }
+      ],
+      "to": "db",
+      "removed": {}
+    },
+    {
+      "name": "only a warm-up left is nothing left",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0
+            },
+            {
+              "type": "working",
+              "index": 1
+            },
+            {
+              "type": "working",
+              "index": 2
+            }
+          ]
+        }
+      ],
+      "to": "db",
+      "removed": {}
+    },
+    {
+      "name": "another slot's sets do not count",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": []
+        },
+        {
+          "exercise": "curl",
+          "slot": "t",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "to": "db",
+      "removed": {}
+    },
+    {
+      "name": "the phases of a cardio session belong together",
+      "slot": {
+        "id": "s",
+        "exercise": "press",
+        "input": "distance",
+        "sets": [
+          {
+            "x": 3,
+            "seconds": 300
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "s",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "to": "db",
+      "removed": {}
+    }
+  ]
+}

@@ -1,0 +1,1182 @@
+{
+  "about": "What adding a ready-made plan writes. `folderSource` and `programSource` are plans in the format of the app's program files, `templates` of templates/plans.json. New ids are n1, n2 and so on in the order they are asked for; `taken` are the names of the lifter's folders or routines; `known` the exercises the lifter has already, with their own note and substitutions; `exercises` the ones that get written. The app is the reference (app/lib/domain/builtin/routine_folder_copy.dart, app/lib/domain/plan/update/pinned_defaults.dart, app/lib/domain/templates/plan_templates.dart); the API keeps a copy (api/src/engine/catalog). Read by app/test/domain/catalogue/plan_copy_shared_test.dart and api/src/engine/catalog/plan-copy.shared.test.ts.",
+  "folderSource": {
+    "schema": 3,
+    "id": "folder-2",
+    "name": "Pull 2x",
+    "shortDescription": "Two days.",
+    "techniques": [
+      {
+        "id": "myo",
+        "name": "Myo-reps",
+        "description": "Short breaks after the first set."
+      },
+      {
+        "id": "plain",
+        "name": "Slow"
+      }
+    ],
+    "exercises": [
+      {
+        "id": "row",
+        "name": "Row",
+        "muscles": ["Lats"],
+        "equipment": ["cable"],
+        "note": "Pull to the hip",
+        "subs": ["pulldown"]
+      },
+      {
+        "id": "pulldown",
+        "name": "Pulldown",
+        "muscles": ["Lats"],
+        "equipment": ["cable"]
+      },
+      {
+        "id": "curl",
+        "name": "Curl",
+        "muscles": ["Biceps"],
+        "equipment": ["dumbbell"],
+        "subs": ["cable-curl"]
+      },
+      {
+        "id": "cable-curl",
+        "name": "Cable Curl",
+        "muscles": ["Biceps"],
+        "equipment": ["cable"],
+        "note": "Elbows still"
+      },
+      {
+        "id": "plank",
+        "name": "Plank",
+        "muscles": ["Abs"],
+        "equipment": ["bodyweight"]
+      }
+    ],
+    "days": [
+      {
+        "id": "d1",
+        "name": "Pull #1",
+        "note": "Rest two days after it.",
+        "slots": [
+          {
+            "id": "d1.row",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ]
+          },
+          {
+            "id": "d1.curl",
+            "exercise": "curl",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ],
+            "technique": "myo",
+            "subs": []
+          },
+          {
+            "id": "d1.plank",
+            "exercise": "plank",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ],
+            "note": "Hold it",
+            "technique": "plain"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "name": "Pull #2",
+        "slots": [
+          {
+            "id": "d2.plank",
+            "exercise": "plank",
+            "technique": "myo",
+            "sets": [
+              {
+                "reps": "max"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "programSource": {
+    "schema": 3,
+    "id": "waves",
+    "name": "Waves",
+    "version": "2026-12-22",
+    "exercises": [
+      {
+        "id": "row",
+        "name": "Row",
+        "muscles": ["Lats"],
+        "equipment": ["cable"],
+        "note": "Pull to the hip",
+        "subs": ["pulldown"]
+      },
+      {
+        "id": "pulldown",
+        "name": "Pulldown",
+        "muscles": ["Lats"],
+        "equipment": ["cable"]
+      },
+      {
+        "id": "curl",
+        "name": "Curl",
+        "muscles": ["Biceps"],
+        "equipment": ["dumbbell"],
+        "subs": ["cable-curl"]
+      },
+      {
+        "id": "cable-curl",
+        "name": "Cable Curl",
+        "muscles": ["Biceps"],
+        "equipment": ["cable"],
+        "note": "Elbows still"
+      },
+      {
+        "id": "plank",
+        "name": "Plank",
+        "muscles": ["Abs"],
+        "equipment": ["bodyweight"]
+      }
+    ],
+    "days": [
+      {
+        "id": "d1",
+        "name": "Day 1",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ],
+            "note": "As heavy as you can",
+            "subs": ["curl"]
+          },
+          {
+            "id": "c",
+            "exercise": "curl",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ]
+          },
+          {
+            "id": "e",
+            "exercise": "cable-curl",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ]
+          },
+          {
+            "id": "f",
+            "exercise": "plank",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rest",
+        "name": "Rest"
+      }
+    ],
+    "weeks": [
+      {},
+      {
+        "patches": {
+          "a": {
+            "exercise": "cable-curl"
+          },
+          "b": {
+            "note": null,
+            "sets": [
+              {
+                "reps": "5",
+                "percent": "80"
+              }
+            ]
+          },
+          "c": {
+            "exercise": "row",
+            "subs": ["plank"]
+          },
+          "e": {
+            "sets": [
+              {
+                "reps": "5"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "label": "Deload",
+        "patches": {
+          "b": {
+            "exercise": "cable-curl"
+          }
+        }
+      }
+    ]
+  },
+  "templates": {
+    "version": 1,
+    "routines": [
+      {
+        "id": "push",
+        "name": {
+          "en": "Push"
+        },
+        "summary": {
+          "en": "Chest and shoulders."
+        },
+        "levels": ["beginner"],
+        "slots": [
+          {
+            "exercise": "lib.0025",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "6-8",
+                "rest": 180
+              }
+            ]
+          },
+          {
+            "exercise": "lib.0405",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "8-12"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "programs": [
+      {
+        "id": "starter-2",
+        "name": {
+          "en": "Two days"
+        },
+        "summary": {
+          "en": "A simple start."
+        },
+        "levels": ["beginner"],
+        "days": [
+          {
+            "routine": "push"
+          },
+          {
+            "name": {
+              "en": "Legs"
+            },
+            "slots": [
+              {
+                "exercise": "lib.0043",
+                "warmups": [
+                  {
+                    "reps": "5"
+                  }
+                ],
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "weeks": [
+          {
+            "rir": 3
+          },
+          {
+            "rir": 1.5
+          }
+        ]
+      }
+    ]
+  },
+  "folders": [
+    {
+      "name": "a folder is a copy with ids of its own",
+      "taken": ["Push 2x"],
+      "folder": {
+        "id": "n1",
+        "name": "Pull 2x"
+      },
+      "routines": [
+        {
+          "id": "n2",
+          "name": "Pull #1",
+          "note": "Rest two days after it.",
+          "origin": "folder-2",
+          "slots": [
+            {
+              "id": "n3",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8-10",
+                  "rir": 2,
+                  "rest": 120
+                }
+              ],
+              "note": "Pull to the hip",
+              "subs": ["pulldown"]
+            },
+            {
+              "id": "n4",
+              "exercise": "curl",
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8-10",
+                  "rir": 2,
+                  "rest": 120
+                }
+              ],
+              "technique": "myo",
+              "note": "Myo-reps: Short breaks after the first set.",
+              "subs": []
+            },
+            {
+              "id": "n5",
+              "exercise": "plank",
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8-10",
+                  "rir": 2,
+                  "rest": 120
+                }
+              ],
+              "technique": "plain",
+              "note": "Hold it\n\nSlow",
+              "subs": []
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "name": "Pull #2",
+          "origin": "folder-2",
+          "slots": [
+            {
+              "id": "n7",
+              "exercise": "plank",
+              "technique": "myo",
+              "sets": [
+                {
+                  "reps": "max"
+                }
+              ],
+              "note": "Myo-reps: Short breaks after the first set.",
+              "subs": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "one added again gets a number, whatever the case of the names",
+      "taken": ["pull 2X ", " Pull 2x (2)"],
+      "folder": {
+        "id": "n1",
+        "name": "Pull 2x (3)"
+      },
+      "routines": [
+        {
+          "id": "n2",
+          "name": "Pull #1",
+          "note": "Rest two days after it.",
+          "origin": "folder-2",
+          "slots": [
+            {
+              "id": "n3",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8-10",
+                  "rir": 2,
+                  "rest": 120
+                }
+              ],
+              "note": "Pull to the hip",
+              "subs": ["pulldown"]
+            },
+            {
+              "id": "n4",
+              "exercise": "curl",
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8-10",
+                  "rir": 2,
+                  "rest": 120
+                }
+              ],
+              "technique": "myo",
+              "note": "Myo-reps: Short breaks after the first set.",
+              "subs": []
+            },
+            {
+              "id": "n5",
+              "exercise": "plank",
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8-10",
+                  "rir": 2,
+                  "rest": 120
+                }
+              ],
+              "technique": "plain",
+              "note": "Hold it\n\nSlow",
+              "subs": []
+            }
+          ]
+        },
+        {
+          "id": "n6",
+          "name": "Pull #2",
+          "origin": "folder-2",
+          "slots": [
+            {
+              "id": "n7",
+              "exercise": "plank",
+              "technique": "myo",
+              "sets": [
+                {
+                  "reps": "max"
+                }
+              ],
+              "note": "Myo-reps: Short breaks after the first set.",
+              "subs": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "routines": [
+    {
+      "name": "one routine says which folder it is from",
+      "day": "d1",
+      "taken": [],
+      "routine": {
+        "id": "n1",
+        "name": "Pull #1",
+        "note": "Pull 2x\nRest two days after it.",
+        "origin": "folder-2",
+        "slots": [
+          {
+            "id": "n2",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ],
+            "note": "Pull to the hip",
+            "subs": ["pulldown"]
+          },
+          {
+            "id": "n3",
+            "exercise": "curl",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ],
+            "technique": "myo",
+            "note": "Myo-reps: Short breaks after the first set.",
+            "subs": []
+          },
+          {
+            "id": "n4",
+            "exercise": "plank",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10",
+                "rir": 2,
+                "rest": 120
+              }
+            ],
+            "technique": "plain",
+            "note": "Hold it\n\nSlow",
+            "subs": []
+          }
+        ]
+      },
+      "exercises": ["row", "pulldown", "curl", "plank"]
+    },
+    {
+      "name": "its name gets a number where it is taken",
+      "day": "d2",
+      "taken": ["Pull #2"],
+      "routine": {
+        "id": "n1",
+        "name": "Pull #2 (2)",
+        "origin": "folder-2",
+        "slots": [
+          {
+            "id": "n2",
+            "exercise": "plank",
+            "technique": "myo",
+            "sets": [
+              {
+                "reps": "max"
+              }
+            ],
+            "note": "Myo-reps: Short breaks after the first set.",
+            "subs": []
+          }
+        ],
+        "note": "Pull 2x"
+      },
+      "exercises": ["plank"]
+    }
+  ],
+  "programs": [
+    {
+      "name": "a program among exercises nobody has reads as it is",
+      "known": [],
+      "program": {
+        "schema": 3,
+        "id": "waves",
+        "name": "Waves",
+        "version": "2026-12-22",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "a",
+                "exercise": "row",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "exercise": "row",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ],
+                "note": "As heavy as you can",
+                "subs": ["curl"]
+              },
+              {
+                "id": "c",
+                "exercise": "curl",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "e",
+                "exercise": "cable-curl",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "f",
+                "exercise": "plank",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rest",
+            "name": "Rest"
+          }
+        ],
+        "weeks": [
+          {},
+          {
+            "patches": {
+              "a": {
+                "exercise": "cable-curl",
+                "note": null,
+                "subs": null
+              },
+              "b": {
+                "note": null,
+                "sets": [
+                  {
+                    "reps": "5",
+                    "percent": "80"
+                  }
+                ]
+              },
+              "c": {
+                "exercise": "row",
+                "subs": ["plank"],
+                "note": null
+              },
+              "e": {
+                "sets": [
+                  {
+                    "reps": "5"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Deload",
+            "patches": {
+              "b": {
+                "exercise": "cable-curl"
+              }
+            }
+          }
+        ]
+      },
+      "exercises": ["row", "pulldown", "curl", "cable-curl", "plank"]
+    },
+    {
+      "name": "exercises that say the same change nothing",
+      "known": [
+        {
+          "id": "row",
+          "note": "Pull to the hip",
+          "subs": ["pulldown"]
+        },
+        {
+          "id": "plank",
+          "note": null,
+          "subs": []
+        }
+      ],
+      "program": {
+        "schema": 3,
+        "id": "waves",
+        "name": "Waves",
+        "version": "2026-12-22",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "a",
+                "exercise": "row",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "exercise": "row",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ],
+                "note": "As heavy as you can",
+                "subs": ["curl"]
+              },
+              {
+                "id": "c",
+                "exercise": "curl",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "e",
+                "exercise": "cable-curl",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "f",
+                "exercise": "plank",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rest",
+            "name": "Rest"
+          }
+        ],
+        "weeks": [
+          {},
+          {
+            "patches": {
+              "a": {
+                "exercise": "cable-curl",
+                "note": null,
+                "subs": null
+              },
+              "b": {
+                "note": null,
+                "sets": [
+                  {
+                    "reps": "5",
+                    "percent": "80"
+                  }
+                ]
+              },
+              "c": {
+                "exercise": "row",
+                "subs": ["plank"],
+                "note": null
+              },
+              "e": {
+                "sets": [
+                  {
+                    "reps": "5"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Deload",
+            "patches": {
+              "b": {
+                "exercise": "cable-curl"
+              }
+            }
+          }
+        ]
+      },
+      "exercises": ["pulldown", "curl", "cable-curl"]
+    },
+    {
+      "name": "where the lifter's exercise says otherwise the slot says it itself",
+      "known": [
+        {
+          "id": "row",
+          "note": "My own cue",
+          "subs": []
+        },
+        {
+          "id": "cable-curl",
+          "note": null,
+          "subs": ["row"]
+        },
+        {
+          "id": "plank",
+          "note": "Squeeze",
+          "subs": ["row"]
+        }
+      ],
+      "program": {
+        "schema": 3,
+        "id": "waves",
+        "name": "Waves",
+        "version": "2026-12-22",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "a",
+                "exercise": "row",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ],
+                "note": "Pull to the hip",
+                "subs": ["pulldown"]
+              },
+              {
+                "id": "b",
+                "exercise": "row",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ],
+                "note": "As heavy as you can",
+                "subs": ["curl"]
+              },
+              {
+                "id": "c",
+                "exercise": "curl",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "e",
+                "exercise": "cable-curl",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ],
+                "note": "Elbows still",
+                "subs": []
+              },
+              {
+                "id": "f",
+                "exercise": "plank",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "8-10",
+                    "rir": 2,
+                    "rest": 120
+                  }
+                ],
+                "note": "",
+                "subs": []
+              }
+            ]
+          },
+          {
+            "id": "rest",
+            "name": "Rest"
+          }
+        ],
+        "weeks": [
+          {},
+          {
+            "patches": {
+              "a": {
+                "exercise": "cable-curl",
+                "note": "Elbows still",
+                "subs": []
+              },
+              "b": {
+                "note": "Pull to the hip",
+                "sets": [
+                  {
+                    "reps": "5",
+                    "percent": "80"
+                  }
+                ]
+              },
+              "c": {
+                "exercise": "row",
+                "subs": ["plank"],
+                "note": "Pull to the hip"
+              },
+              "e": {
+                "sets": [
+                  {
+                    "reps": "5"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "label": "Deload",
+            "patches": {
+              "b": {
+                "exercise": "cable-curl"
+              }
+            }
+          }
+        ]
+      },
+      "exercises": ["pulldown", "curl"]
+    }
+  ],
+  "starters": [
+    {
+      "name": "a starter program is the lifter's own, its days say where they are from",
+      "id": "starter-2",
+      "program": {
+        "schema": 3,
+        "id": "own.n1",
+        "name": "Two days",
+        "shortDescription": "A simple start.",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Push",
+            "origin": "starter-2",
+            "slots": [
+              {
+                "exercise": "lib.0025",
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "6-8",
+                    "rest": 180
+                  }
+                ],
+                "id": "d1.s1"
+              },
+              {
+                "exercise": "lib.0405",
+                "sets": [
+                  {
+                    "x": 2,
+                    "reps": "8-12"
+                  }
+                ],
+                "id": "d1.s2"
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "name": "Legs",
+            "origin": "starter-2",
+            "slots": [
+              {
+                "exercise": "lib.0043",
+                "warmups": [
+                  {
+                    "reps": "5"
+                  }
+                ],
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "5"
+                  }
+                ],
+                "id": "d2.s1"
+              }
+            ]
+          }
+        ],
+        "weeks": [
+          {
+            "patches": {
+              "d1.s1": {
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "6-8",
+                    "rest": 180,
+                    "rir": 3
+                  }
+                ]
+              },
+              "d1.s2": {
+                "sets": [
+                  {
+                    "x": 2,
+                    "reps": "8-12",
+                    "rir": 3
+                  }
+                ]
+              },
+              "d2.s1": {
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "5",
+                    "rir": 3
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "patches": {
+              "d1.s1": {
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "6-8",
+                    "rest": 180,
+                    "rir": 1.5
+                  }
+                ]
+              },
+              "d1.s2": {
+                "sets": [
+                  {
+                    "x": 2,
+                    "reps": "8-12",
+                    "rir": 1.5
+                  }
+                ]
+              },
+              "d2.s1": {
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "5",
+                    "rir": 1.5
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a starter routine is a routine of the lifter's own",
+      "id": "push",
+      "routine": {
+        "id": "n1",
+        "name": "Push",
+        "origin": "push",
+        "slots": [
+          {
+            "exercise": "lib.0025",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "6-8",
+                "rest": 180
+              }
+            ],
+            "id": "n2"
+          },
+          {
+            "exercise": "lib.0405",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "8-12"
+              }
+            ],
+            "id": "n3"
+          }
+        ]
+      }
+    }
+  ]
+}

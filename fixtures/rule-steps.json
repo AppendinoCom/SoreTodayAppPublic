@@ -1,0 +1,1236 @@
+{
+  "about": "What a progression rule asks for in the next session, straight from the rule: app/lib/domain/progression and api/src/engine/progression (what the tips make of it is in progression-rules.json). `choices` name the rule in force for a slot by its own (`own`), its routine's and how it is logged. `steps` have the reps of the planned working sets (`plan`) and the sessions as in progression-rules.json: sets `<kind><index> <weight>x<reps>@<rir> <seconds>s`, `-` for no weight; `ago` and `reset` are days before now. `weights` are all the gym has; without them the grid is the usual step of `unit`, kg unless named. `expected` is null where the rule has nothing to say; `reps` is both ends of the aim, weights are kilograms to four decimals.",
+  "choices": [
+    {
+      "name": "nothing stored",
+      "expected": "none"
+    },
+    {
+      "name": "the routine's",
+      "routine": "linear",
+      "expected": "linear"
+    },
+    {
+      "name": "the slot's own over the routine's",
+      "own": "greyskull",
+      "routine": "linear",
+      "expected": "greyskull"
+    },
+    {
+      "name": "none of its own over the routine's",
+      "own": "none",
+      "routine": "double",
+      "expected": "none"
+    },
+    {
+      "name": "a rule nobody knows",
+      "own": "wave",
+      "routine": "linear",
+      "expected": "none"
+    },
+    {
+      "name": "weight and reps by name",
+      "routine": "double",
+      "input": "numeric",
+      "expected": "double"
+    },
+    {
+      "name": "weight and reps never add time",
+      "own": "time",
+      "routine": "linear",
+      "expected": "none"
+    },
+    {
+      "name": "a timed exercise under a weight rule",
+      "routine": "greyskull",
+      "input": "time",
+      "expected": "time"
+    },
+    {
+      "name": "a timed exercise with its own rule",
+      "own": "time",
+      "input": "time",
+      "expected": "time"
+    },
+    {
+      "name": "a timed exercise without a rule",
+      "own": "none",
+      "routine": "linear",
+      "input": "time",
+      "expected": "none"
+    },
+    {
+      "name": "logged in words",
+      "routine": "linear",
+      "input": "text",
+      "expected": "none"
+    },
+    {
+      "name": "logged from a list",
+      "routine": "linear",
+      "input": "choice",
+      "expected": "none"
+    },
+    {
+      "name": "logged by distance",
+      "own": "time",
+      "routine": "linear",
+      "input": "distance",
+      "expected": "none"
+    },
+    {
+      "name": "a way of logging nobody knows",
+      "routine": "linear",
+      "input": "laps",
+      "expected": "none"
+    }
+  ],
+  "steps": [
+    {
+      "name": "no rule",
+      "rule": "none",
+      "plan": ["5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "no working set planned",
+      "rule": "linear",
+      "plan": [],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "never done",
+      "rule": "linear",
+      "plan": ["5"],
+      "sessions": [],
+      "expected": null
+    },
+    {
+      "name": "only a warm-up done",
+      "rule": "linear",
+      "plan": ["5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["warmup0 60x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "only deload sets done",
+      "rule": "linear",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 80x5@3", "working1 80x5@4"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "only easy sessions",
+      "rule": "linear",
+      "plan": ["5"],
+      "sessions": [
+        {
+          "ago": 9,
+          "week": "intro",
+          "sets": ["working0 80x5"]
+        },
+        {
+          "ago": 6,
+          "week": "deload",
+          "sets": ["working0 70x5"]
+        },
+        {
+          "ago": 3,
+          "ease": "lighter",
+          "sets": ["working0 90x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "linear: a plan without a number",
+      "rule": "linear",
+      "plan": ["AMRAP", "AMRAP"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "greyskull: a plan without a number",
+      "rule": "greyskull",
+      "plan": ["AMRAP"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "double: a plan without a number",
+      "rule": "double",
+      "plan": ["AMRAP"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "double: sets planned without reps",
+      "rule": "double",
+      "plan": [null],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "time: no planned time and nothing held",
+      "rule": "time",
+      "plan": ["max"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 -x3"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "time: a planned time of nothing",
+      "rule": "time",
+      "plan": ["0"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 - 30s"]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "one set that was no deload makes the session count",
+      "rule": "linear",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5@3", "working1 100x5@2"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "up",
+        "weight": 102.5,
+        "baseWeight": 100,
+        "reached": 5,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "deload sets neither break nor extend the misses",
+      "rule": "linear",
+      "plan": ["5"],
+      "sessions": [
+        {
+          "ago": 9,
+          "sets": ["working0 100x4"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 80x3@4"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 100x4"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 100,
+        "baseWeight": 100,
+        "reached": 5,
+        "misses": 2,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "sessions go from the oldest, whatever order they come in",
+      "rule": "linear",
+      "plan": ["5"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 100x5"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 100x4"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 100x4"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 100,
+        "baseWeight": 100,
+        "reached": 5,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "nothing before the new reference",
+      "rule": "linear",
+      "plan": ["5"],
+      "reset": 5,
+      "sessions": [
+        {
+          "ago": 9,
+          "sets": ["working0 100x4"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 100x4"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 100x4"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 100,
+        "baseWeight": 100,
+        "reached": 5,
+        "misses": 2,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "a set in words aims for the first number of the others",
+      "rule": "linear",
+      "plan": ["AMRAP", "8", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x7", "working1 60x8", "working2 60x5"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 60,
+        "baseWeight": 60,
+        "reached": 5,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "a set with less weight falls short",
+      "rule": "linear",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 97.5x8"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 100,
+        "baseWeight": 100,
+        "reached": 5,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "a few grams are no less weight",
+      "rule": "linear",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 99.995x5"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "up",
+        "weight": 102.5,
+        "baseWeight": 100,
+        "reached": 5,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "a set short in a session cut short is a miss",
+      "rule": "linear",
+      "plan": ["5", "5", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x4"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 100,
+        "baseWeight": 100,
+        "reached": 5,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "after a reset the misses start anew",
+      "rule": "linear",
+      "plan": ["5"],
+      "sessions": [
+        {
+          "ago": 12,
+          "sets": ["working0 100x4"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 100x4"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 100x4"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 90x4"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 90,
+        "baseWeight": 90,
+        "reached": 5,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "a session cut short after a reset keeps none",
+      "rule": "linear",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 12,
+          "sets": ["working0 100x5", "working1 100x4"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 100x5", "working1 100x4"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 100x5", "working1 100x4"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 90x5"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "hold",
+        "weight": 90,
+        "baseWeight": 90,
+        "reached": 5,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "weights further apart than a step: the next one",
+      "rule": "linear",
+      "plan": ["8"],
+      "weights": [20, 30, 40],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 30x8"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "up",
+        "weight": 40,
+        "baseWeight": 30,
+        "reached": 8,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "the heaviest weight there is stays",
+      "rule": "linear",
+      "plan": ["8"],
+      "weights": [20, 30, 40],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 40x8"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "up",
+        "weight": 40,
+        "baseWeight": 40,
+        "reached": 8,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "a light weight still comes down",
+      "rule": "greyskull",
+      "plan": ["8"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 10x6"]
+        }
+      ],
+      "expected": {
+        "rule": "greyskull",
+        "outcome": "reset",
+        "weight": 7.5,
+        "baseWeight": 10,
+        "reached": 8,
+        "misses": 1,
+        "missLimit": 1
+      }
+    },
+    {
+      "name": "the lightest weight there is stays",
+      "rule": "greyskull",
+      "plan": ["8"],
+      "weights": [20, 30],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 20x6"]
+        }
+      ],
+      "expected": {
+        "rule": "greyskull",
+        "outcome": "reset",
+        "weight": 20,
+        "baseWeight": 20,
+        "reached": 8,
+        "misses": 1,
+        "missLimit": 1
+      }
+    },
+    {
+      "name": "a step in pounds",
+      "rule": "linear",
+      "plan": ["5"],
+      "unit": "lb",
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 61.235x5"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "up",
+        "weight": 63.503,
+        "baseWeight": 61.235,
+        "reached": 5,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "greyskull: ten reps at the end do not make up for a miss",
+      "rule": "greyskull",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x4", "working1 60x12"]
+        }
+      ],
+      "expected": {
+        "rule": "greyskull",
+        "outcome": "reset",
+        "weight": 55,
+        "baseWeight": 60,
+        "reached": 5,
+        "misses": 1,
+        "missLimit": 1
+      }
+    },
+    {
+      "name": "greyskull: without the last set the same weight",
+      "rule": "greyskull",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x5"]
+        }
+      ],
+      "expected": {
+        "rule": "greyskull",
+        "outcome": "hold",
+        "weight": 60,
+        "baseWeight": 60,
+        "reached": 5,
+        "misses": 0,
+        "missLimit": 1
+      }
+    },
+    {
+      "name": "greyskull: on from the weight of the reset",
+      "rule": "greyskull",
+      "plan": ["5", "5"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 60x5", "working1 60x4"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 55x5", "working1 55x6"]
+        }
+      ],
+      "expected": {
+        "rule": "greyskull",
+        "outcome": "up",
+        "weight": 57.5,
+        "baseWeight": 55,
+        "reached": 5,
+        "misses": 0,
+        "missLimit": 1
+      }
+    },
+    {
+      "name": "greyskull: a double step to a weight there is",
+      "rule": "greyskull",
+      "plan": ["5"],
+      "weights": [20, 30, 40, 50],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 30x10"]
+        }
+      ],
+      "expected": {
+        "rule": "greyskull",
+        "outcome": "doubleUp",
+        "weight": 40,
+        "baseWeight": 30,
+        "reached": 10,
+        "misses": 0,
+        "missLimit": 1
+      }
+    },
+    {
+      "name": "double: under the range it aims for the bottom",
+      "rule": "double",
+      "plan": ["8-12", "8-12"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 40x6", "working1 40x5"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 40,
+        "baseWeight": 40,
+        "reps": 8,
+        "reached": 12,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: the aim stays in the range of the first set",
+      "rule": "double",
+      "plan": ["6-8", "10-12"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x8", "working1 60x9"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 60,
+        "baseWeight": 60,
+        "reps": 8,
+        "reached": 8,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: no planned set done, the bottom",
+      "rule": "double",
+      "plan": ["8-12"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working1 60x10"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 60,
+        "baseWeight": 60,
+        "reps": 8,
+        "reached": 12,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: no rep more is a stall",
+      "rule": "double",
+      "plan": ["8-12", "8-12"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 60x9", "working1 60x10"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 60,
+        "baseWeight": 60,
+        "reps": 10,
+        "reached": 12,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: fewer reps with more weight are none",
+      "rule": "double",
+      "plan": ["8-12", "8-12"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 60x10", "working1 60x10"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 62.5x8", "working1 62.5x8"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 62.5,
+        "baseWeight": 62.5,
+        "reps": 9,
+        "reached": 12,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: the weight kept after the top was reached",
+      "rule": "double",
+      "plan": ["8-12", "8-12"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 60x12", "working1 60x12"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 60x10", "working1 60x10"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 60,
+        "baseWeight": 60,
+        "reps": 11,
+        "reached": 12,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: a session cut short keeps the stalls",
+      "rule": "double",
+      "plan": ["8-12", "8-12"],
+      "sessions": [
+        {
+          "ago": 9,
+          "sets": ["working0 60x10", "working1 60x10"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 60x10", "working1 60x10"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 60x10"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 60,
+        "baseWeight": 60,
+        "reps": 11,
+        "reached": 12,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: the next full session is compared with the last full one",
+      "rule": "double",
+      "plan": ["8-12", "8-12"],
+      "sessions": [
+        {
+          "ago": 9,
+          "sets": ["working0 60x10", "working1 60x10"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 60x10"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 60x10", "working1 60x10"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 60,
+        "baseWeight": 60,
+        "reps": 11,
+        "reached": 12,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "double: after a reset the stalls start anew",
+      "rule": "double",
+      "plan": ["8-12", "8-12"],
+      "sessions": [
+        {
+          "ago": 15,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 12,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 60x10", "working1 60x9"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "climb",
+        "weight": 60,
+        "baseWeight": 60,
+        "reps": 10,
+        "reached": 12,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "no weight: on from the target made last",
+      "rule": "linear",
+      "plan": ["8"],
+      "sessions": [
+        {
+          "ago": 9,
+          "sets": ["working0 -x8"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 -x9"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 -x9"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "repsHold",
+        "reps": 10,
+        "reached": 9,
+        "misses": 0
+      }
+    },
+    {
+      "name": "no weight: a session cut short adds no rep",
+      "rule": "greyskull",
+      "plan": ["8", "8"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 -x12"]
+        }
+      ],
+      "expected": {
+        "rule": "greyskull",
+        "outcome": "repsHold",
+        "reps": 8,
+        "reached": 8,
+        "misses": 0
+      }
+    },
+    {
+      "name": "no weight, no number: from the weakest set of the first session",
+      "rule": "double",
+      "plan": ["AMRAP", "AMRAP"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 -x12", "working1 -x10"]
+        }
+      ],
+      "expected": {
+        "rule": "double",
+        "outcome": "repsUp",
+        "reps": 11,
+        "reached": 10,
+        "misses": 0
+      }
+    },
+    {
+      "name": "no weight, no number, no planned set done",
+      "rule": "linear",
+      "plan": ["AMRAP"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working1 -x10"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "repsHold",
+        "reps": 0,
+        "reached": 0,
+        "misses": 0
+      }
+    },
+    {
+      "name": "the last session tells whether there is a weight",
+      "rule": "linear",
+      "plan": ["8"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 10x8"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 -x8"]
+        }
+      ],
+      "expected": {
+        "rule": "linear",
+        "outcome": "repsHold",
+        "reps": 9,
+        "reached": 8,
+        "misses": 0
+      }
+    },
+    {
+      "name": "time: a hold that fell short",
+      "rule": "time",
+      "plan": ["30", "30"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 - 30s", "working1 - 25s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeHold",
+        "seconds": 30,
+        "baseSeconds": 30,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: the seconds before the field of the weight",
+      "rule": "time",
+      "plan": ["40"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 10 40s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeUp",
+        "seconds": 45,
+        "baseSeconds": 40,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: without a plan from the shortest hold, in whole seconds",
+      "rule": "time",
+      "plan": ["max", "max"],
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 30.5", "working1 42"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeUp",
+        "seconds": 35,
+        "baseSeconds": 30,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: a session cut short keeps the misses",
+      "rule": "time",
+      "plan": ["30", "30"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 - 30s", "working1 - 25s"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 - 30s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeHold",
+        "seconds": 30,
+        "baseSeconds": 30,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: a hit clears the misses",
+      "rule": "time",
+      "plan": ["30"],
+      "sessions": [
+        {
+          "ago": 6,
+          "sets": ["working0 - 25s"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 - 30s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeUp",
+        "seconds": 35,
+        "baseSeconds": 30,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: after a reset not less than the plan",
+      "rule": "time",
+      "plan": ["40"],
+      "sessions": [
+        {
+          "ago": 12,
+          "sets": ["working0 - 30s"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 - 30s"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 - 30s"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 - 35s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeHold",
+        "seconds": 40,
+        "baseSeconds": 40,
+        "misses": 1,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: without a plan on from the time of the reset",
+      "rule": "time",
+      "plan": ["max"],
+      "sessions": [
+        {
+          "ago": 15,
+          "sets": ["working0 - 60s"]
+        },
+        {
+          "ago": 12,
+          "sets": ["working0 - 60s"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 - 60s"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 - 60s"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 - 60s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeUp",
+        "seconds": 65,
+        "baseSeconds": 60,
+        "misses": 0,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: a short hold comes down by a whole step",
+      "rule": "time",
+      "plan": ["10"],
+      "sessions": [
+        {
+          "ago": 9,
+          "sets": ["working0 - 8s"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 - 8s"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 - 8s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeReset",
+        "seconds": 5,
+        "baseSeconds": 10,
+        "misses": 3,
+        "missLimit": 3
+      }
+    },
+    {
+      "name": "time: a reset leaves five seconds",
+      "rule": "time",
+      "plan": ["5"],
+      "sessions": [
+        {
+          "ago": 9,
+          "sets": ["working0 - 3s"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 - 3s"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 - 3s"]
+        }
+      ],
+      "expected": {
+        "rule": "time",
+        "outcome": "timeReset",
+        "seconds": 5,
+        "baseSeconds": 5,
+        "misses": 3,
+        "missLimit": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,4731 @@
+{
+  "about": "Shared cases of the cardio of today: the session the app suggests and why (its type, activity, parts and the paces they came from), and whether cardio is still needed today. `sweep` has a session for every goal, focus, week, legs and place as one line: type, activity, reason, parts and seconds. The app is the reference (app/lib/domain/cardio: cardio_suggestion.dart, planned_suggestion.dart, after_lifting.dart, session_builder.dart, run_walk.dart, cardio_paces.dart; app/lib/domain/today: day_advice.dart, cardio_today.dart); the API keeps a copy (api/src/engine/cardio/suggestion.ts, session.ts, api/src/engine/generator/cardio-advice.ts) and must agree. Read by app/test/domain/cardio/cardio_today_shared_test.dart and api/src/features/smart-workout/cardio-today.shared.test.ts. `history` names one of `histories`, `ago` in days before `now`; moments are the lifter's own time.",
+  "now": "2026-12-09T19:00:00",
+  "places": {
+    "home": ["run", "walk", "treadmill", "rowing", "cycle", "swim", "hike"],
+    "gym": [
+      "run",
+      "walk",
+      "treadmill",
+      "rowing",
+      "bike",
+      "air-bike",
+      "elliptical",
+      "stairs",
+      "ski-erg",
+      "jump-rope",
+      "cycle",
+      "swim",
+      "hike"
+    ],
+    "outside": ["run", "walk", "cycle", "swim", "hike"]
+  },
+  "histories": {
+    "none": [],
+    "settled": [{ "ago": 10, "modality": "run", "minutes": 30, "meters": 5000 }],
+    "hardYesterday": [
+      { "ago": 9, "modality": "run", "minutes": 30, "meters": 6000 },
+      { "ago": 1, "modality": "run", "minutes": 30, "meters": 6400, "hard": true }
+    ],
+    "weekDone": [
+      { "ago": 8, "modality": "bike", "minutes": 30 },
+      { "ago": 2, "modality": "rowing", "minutes": 45, "meters": 9000, "hard": true },
+      { "ago": 1, "modality": "run", "minutes": 80, "meters": 12000 }
+    ],
+    "twoHard": [
+      { "ago": 12, "modality": "run", "minutes": 25, "meters": 5000, "hard": true },
+      { "ago": 9, "modality": "treadmill", "minutes": 25, "meters": 5200, "hard": true },
+      { "ago": 7, "modality": "walk", "minutes": 40, "meters": 3500 }
+    ],
+    "swimmer": [
+      { "ago": 11, "modality": "swim", "minutes": 40, "meters": 1500 },
+      { "ago": 8, "modality": "swim", "minutes": 30, "meters": 1200 }
+    ],
+    "yesterdayRun": [
+      { "ago": 8, "modality": "run", "minutes": 30, "meters": 5000 },
+      { "ago": 1, "modality": "run", "minutes": 40, "meters": 6500 }
+    ]
+  },
+  "suggestions": [
+    {
+      "name": "a first week starts easy",
+      "goal": "buildMuscle",
+      "history": "none",
+      "place": "home",
+      "expected": {
+        "type": "easy",
+        "modality": "run",
+        "reason": "easyDue",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 1500, "cardio": { "kind": "steady", "effort": 4, "pace": [527.0, 596.0] } }
+        ],
+        "fiveK": 432,
+        "ownPaces": false
+      }
+    },
+    {
+      "name": "a hard one is due: HIIT for a lifter",
+      "goal": "buildMuscle",
+      "prefs": { "weeklyMinutes": 90 },
+      "history": "settled",
+      "place": "gym",
+      "expected": {
+        "type": "hiit",
+        "modality": "air-bike",
+        "reason": "hardDue",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": null,
+        "ownPaces": null
+      }
+    },
+    {
+      "name": "intervals by distance at the lifter’s own pace",
+      "goal": "generalFitness",
+      "prefs": { "focus": "fiveK", "weeklyMinutes": 120 },
+      "history": "settled",
+      "place": "outside",
+      "expected": {
+        "type": "intervals",
+        "modality": "run",
+        "reason": "hardDue",
+        "segments": [
+          { "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "meters": 400, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "meters": 400, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "meters": 400, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 360,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "kilometre intervals for ten kilometres",
+      "goal": "generalFitness",
+      "prefs": {
+        "focus": "tenK",
+        "weeklyMinutes": 150,
+        "standalone": { "on": true, "minutes": 60 }
+      },
+      "history": "settled",
+      "place": "outside",
+      "expected": {
+        "type": "intervals",
+        "modality": "run",
+        "reason": "hardDue",
+        "segments": [
+          { "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "meters": 1000, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "meters": 1000, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "meters": 1000, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "meters": 1000, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "meters": 1000, "cardio": { "kind": "work", "effort": 8, "pace": [338.0, 360.0] } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 360,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "hills are the third hard session",
+      "goal": "generalFitness",
+      "prefs": { "weeklyMinutes": 120 },
+      "history": "twoHard",
+      "place": "home",
+      "expected": {
+        "type": "hills",
+        "modality": "treadmill",
+        "reason": "hardDue",
+        "segments": [
+          { "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 288,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "easy after a hard day, not on the same machine",
+      "goal": "generalFitness",
+      "prefs": { "weeklyMinutes": 150 },
+      "history": "hardYesterday",
+      "place": "gym",
+      "expected": {
+        "type": "easy",
+        "modality": "treadmill",
+        "reason": "afterHardDay",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 1500, "cardio": { "kind": "steady", "effort": 4, "pace": [338.0, 382.0] } }
+        ],
+        "fiveK": 277,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "the week is done",
+      "goal": "loseFat",
+      "history": "weekDone",
+      "place": "gym",
+      "expected": {
+        "type": "easy",
+        "modality": "treadmill",
+        "reason": "weekDone",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 900, "cardio": { "kind": "steady", "effort": 4, "pace": [463.0, 524.0] } }
+        ],
+        "fiveK": 380,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "tired legs get what spares them",
+      "goal": "generalFitness",
+      "history": "settled",
+      "place": "gym",
+      "legs": 0.45,
+      "expected": {
+        "type": "easy",
+        "modality": "ski-erg",
+        "reason": "legsTired",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 1500, "cardio": { "kind": "steady", "effort": 4 } }
+        ],
+        "fiveK": null,
+        "ownPaces": null
+      }
+    },
+    {
+      "name": "spent legs get a walk",
+      "goal": "generalFitness",
+      "history": "settled",
+      "place": "gym",
+      "legs": 0.2,
+      "expected": {
+        "type": "recoveryWalk",
+        "modality": "walk",
+        "reason": "legsTired",
+        "segments": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 2 } }],
+        "fiveK": 600,
+        "ownPaces": false
+      }
+    },
+    {
+      "name": "a race needs the legs soon",
+      "goal": "generalFitness",
+      "history": "settled",
+      "place": "gym",
+      "soon": true,
+      "expected": {
+        "type": "easy",
+        "modality": "ski-erg",
+        "reason": "beforeKey",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 900, "cardio": { "kind": "steady", "effort": 4 } }
+        ],
+        "fiveK": null,
+        "ownPaces": null
+      }
+    },
+    {
+      "name": "the first step of run and walk",
+      "goal": "loseFat",
+      "prefs": { "focus": "beginner" },
+      "history": "none",
+      "place": "outside",
+      "expected": {
+        "type": "runWalk",
+        "modality": "run",
+        "reason": "runWalkStep",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 432,
+        "ownPaces": false
+      }
+    },
+    {
+      "name": "a later step of run and walk",
+      "goal": "loseFat",
+      "prefs": { "focus": "beginner" },
+      "history": "twoHard",
+      "place": "outside",
+      "expected": {
+        "type": "runWalk",
+        "modality": "run",
+        "reason": "runWalkStep",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 90, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 90, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 90, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 90, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 90, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 90, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 90, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 288,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "a beginner who ran yesterday walks",
+      "goal": "loseFat",
+      "prefs": { "focus": "beginner" },
+      "history": "hardYesterday",
+      "place": "outside",
+      "expected": {
+        "type": "recoveryWalk",
+        "modality": "walk",
+        "reason": "afterHardDay",
+        "segments": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 2 } }],
+        "fiveK": 600,
+        "ownPaces": false
+      }
+    },
+    {
+      "name": "easy only after something hard today",
+      "goal": "generalFitness",
+      "prefs": { "focus": "fiveK", "weeklyMinutes": 120 },
+      "history": "settled",
+      "place": "outside",
+      "easyOnly": true,
+      "expected": {
+        "type": "easy",
+        "modality": "run",
+        "reason": "easyAfterToday",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 900, "cardio": { "kind": "steady", "effort": 4, "pace": [439.0, 497.0] } }
+        ],
+        "fiveK": 360,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "easy only for Readiness",
+      "goal": "generalFitness",
+      "prefs": { "focus": "fiveK", "weeklyMinutes": 120 },
+      "history": "settled",
+      "place": "outside",
+      "easyOnly": true,
+      "forReadiness": true,
+      "expected": {
+        "type": "easy",
+        "modality": "run",
+        "reason": "easyForReadiness",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 900, "cardio": { "kind": "steady", "effort": 4, "pace": [439.0, 497.0] } }
+        ],
+        "fiveK": 360,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "picked by hand: HIIT in the pool becomes intervals",
+      "goal": "buildMuscle",
+      "prefs": { "weeklyMinutes": 90 },
+      "history": "swimmer",
+      "place": "outside",
+      "on": "swim",
+      "expected": {
+        "type": "intervals",
+        "modality": "swim",
+        "reason": "hardDue",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 1634,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "picked by hand: nothing hard on a hike",
+      "goal": "buildMuscle",
+      "prefs": { "weeklyMinutes": 90 },
+      "history": "settled",
+      "place": "outside",
+      "on": "hike",
+      "expected": {
+        "type": "easy",
+        "modality": "hike",
+        "reason": "hardDue",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 900, "cardio": { "kind": "steady", "effort": 4 } }
+        ],
+        "fiveK": null,
+        "ownPaces": null
+      }
+    },
+    {
+      "name": "the favourite, even an outing",
+      "goal": "generalFitness",
+      "prefs": {
+        "standalone": { "on": true, "minutes": 45, "activity": "swim" },
+        "weeklyMinutes": 150
+      },
+      "history": "swimmer",
+      "place": "outside",
+      "expected": {
+        "type": "intervals",
+        "modality": "swim",
+        "reason": "hardDue",
+        "segments": [
+          { "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 20, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 100, "cardio": { "kind": "work", "effort": 8, "pace": [1536.0, 1634.0] } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 1634,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "a beginner’s pace until there are results",
+      "goal": "generalFitness",
+      "history": "none",
+      "place": "outside",
+      "on": "run",
+      "expected": {
+        "type": "easy",
+        "modality": "run",
+        "reason": "easyDue",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 1500, "cardio": { "kind": "steady", "effort": 4, "pace": [527.0, 596.0] } }
+        ],
+        "fiveK": 432,
+        "ownPaces": false
+      }
+    },
+    {
+      "name": "tempo in the pool by distance",
+      "goal": "generalFitness",
+      "history": "swimmer",
+      "place": "outside",
+      "planned": { "type": "tempo", "modality": "swim", "minutes": 45 },
+      "expected": {
+        "type": "tempo",
+        "modality": "swim",
+        "reason": "planned",
+        "segments": [
+          { "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "meters": 400, "cardio": { "kind": "work", "effort": 7, "pace": [1732.0, 1830.0] } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 400, "cardio": { "kind": "work", "effort": 7, "pace": [1732.0, 1830.0] } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 1 } },
+          { "meters": 400, "cardio": { "kind": "work", "effort": 7, "pace": [1732.0, 1830.0] } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 1634,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "the plan’s long run at its pace",
+      "goal": "generalFitness",
+      "history": "settled",
+      "place": "outside",
+      "planned": { "type": "long", "modality": "run", "minutes": 90 },
+      "expected": {
+        "type": "long",
+        "modality": "run",
+        "reason": "planned",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 5100, "cardio": { "kind": "steady", "effort": 4, "pace": [461.0, 511.0] } }
+        ],
+        "fiveK": 360,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "the plan’s long run on an eased day",
+      "goal": "generalFitness",
+      "history": "settled",
+      "place": "outside",
+      "planned": { "type": "long", "modality": "run", "minutes": 90 },
+      "easyOnly": true,
+      "expected": {
+        "type": "easy",
+        "modality": "run",
+        "reason": "planned",
+        "segments": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 5100, "cardio": { "kind": "steady", "effort": 4, "pace": [439.0, 497.0] } }
+        ],
+        "fiveK": 360,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "the plan’s hills in a gym",
+      "goal": "generalFitness",
+      "history": "settled",
+      "place": "gym",
+      "planned": { "type": "hills", "modality": "treadmill", "minutes": 30 },
+      "expected": {
+        "type": "hills",
+        "modality": "treadmill",
+        "reason": "planned",
+        "segments": [
+          { "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1.0 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6.0 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ],
+        "fiveK": 360,
+        "ownPaces": true
+      }
+    },
+    {
+      "name": "a block after lifting",
+      "goal": "loseFat",
+      "history": "settled",
+      "place": "gym",
+      "afterLifting": true,
+      "expected": {
+        "type": "easy",
+        "modality": "ski-erg",
+        "reason": "afterLifting",
+        "segments": [
+          {
+            "seconds": 780,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "fiveK": null,
+        "ownPaces": null
+      }
+    },
+    {
+      "name": "a block after lifting for what is left of the week",
+      "goal": "loseFat",
+      "prefs": {
+        "weeklyMinutes": 50,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "bike" }
+      },
+      "history": "yesterdayRun",
+      "place": "gym",
+      "afterLifting": true,
+      "expected": {
+        "type": "easy",
+        "modality": "bike",
+        "reason": "afterLifting",
+        "segments": [
+          {
+            "seconds": 540,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "fiveK": null,
+        "ownPaces": null
+      }
+    },
+    {
+      "name": "no block once the week is done",
+      "goal": "loseFat",
+      "history": "weekDone",
+      "place": "gym",
+      "afterLifting": true,
+      "expected": null
+    },
+    {
+      "name": "no block where it is off",
+      "goal": "buildMuscle",
+      "history": "settled",
+      "place": "gym",
+      "afterLifting": true,
+      "expected": null
+    }
+  ],
+  "sweep": [
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals treadmill hardDue 7 1080"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals treadmill hardDue 7 1080"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hills treadmill hardDue 11 1680"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hills stairs hardDue 13 1710"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hills run hardDue 13 1710"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 9 1170"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 9 1170"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 9 1170"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "loseFat",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals treadmill hardDue 7 1080"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals treadmill hardDue 7 1080"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hills treadmill hardDue 11 1680"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hills stairs hardDue 13 1710"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hills run hardDue 13 1710"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1080"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 9 1170"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 9 1170"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 9 1170"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "intervals run hardDue 7 1140"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "generalFitness",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit rowing hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit air-bike hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit rowing hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit air-bike hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "buildMuscle",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit rowing hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit air-bike hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy treadmill weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit rowing hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit air-bike hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "keepFit",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 17 1920"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "recoveryWalk treadmill afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "runWalk run runWalkStep 15 1950"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "beginner",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "recoveryWalk walk afterHardDay 1 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "fiveK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run easyDue 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "none",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "settled",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run afterHardDay 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "hardYesterday",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "home",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "gym",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 1,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "weekDone",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run weekDone 2 1200"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "home",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "gym",
+      "expected": "hiit treadmill hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 1,
+      "place": "outside",
+      "expected": "hiit run hardDue 25 1580"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "home",
+      "expected": "easy rowing legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "gym",
+      "expected": "easy ski-erg legsTired 2 1800"
+    },
+    {
+      "goal": "getStronger",
+      "focus": "tenK",
+      "history": "twoHard",
+      "legs": 0.5,
+      "place": "outside",
+      "expected": "easy run legsTired 2 1800"
+    }
+  ],
+  "advice": [
+    {
+      "name": "nothing done yet",
+      "expected": {
+        "day": "2026-12-09",
+        "why": "nothingYet",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "nothing done yet, a lighter day",
+      "lighter": true,
+      "expected": {
+        "day": "2026-12-09",
+        "why": "nothingYet",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": true,
+        "forReadiness": true,
+        "cardio": []
+      }
+    },
+    {
+      "name": "on the plan of today",
+      "plannedToday": 1,
+      "lifted": true,
+      "expected": {
+        "day": "2026-12-09",
+        "why": "plannedToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "on the plan after something hard",
+      "plannedToday": 1,
+      "cardio": [{ "modality": "run", "minutes": 31, "hard": true }],
+      "expected": {
+        "day": "2026-12-09",
+        "why": "plannedToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": true,
+        "forReadiness": false,
+        "cardio": [{ "tiring": true, "covers": true, "session": true, "counts": true }]
+      }
+    },
+    {
+      "name": "a workout of cardio in progress",
+      "open": "cardio",
+      "expected": {
+        "day": "2026-12-09",
+        "why": "inProgress",
+        "continueId": "open",
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "a lifting workout in progress",
+      "open": "lifting",
+      "expected": {
+        "day": "2026-12-09",
+        "why": "nothingYet",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "after lifting the block is due",
+      "lifted": true,
+      "afterLiftingDue": true,
+      "expected": {
+        "day": "2026-12-09",
+        "why": "afterLifting",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "after lifting the block is due, a lighter day",
+      "lifted": true,
+      "afterLiftingDue": true,
+      "lighter": true,
+      "expected": {
+        "day": "2026-12-09",
+        "why": "afterLifting",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": true,
+        "forReadiness": true,
+        "cardio": []
+      }
+    },
+    {
+      "name": "after lifting, nothing more needed",
+      "lifted": true,
+      "cardioLeft": 2,
+      "expected": {
+        "day": "2026-12-10",
+        "why": "trainedToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "after lifting the week needs today",
+      "lifted": true,
+      "cardioLeft": 5,
+      "expected": {
+        "day": "2026-12-09",
+        "why": "weekNeedsToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "on a Saturday the week needs today",
+      "day": "2026-12-12",
+      "lifted": true,
+      "cardioLeft": 2,
+      "expected": {
+        "day": "2026-12-12",
+        "why": "weekNeedsToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": []
+      }
+    },
+    {
+      "name": "done: the plan’s next cardio day",
+      "cardio": [{ "modality": "run", "minutes": 31 }],
+      "upcoming": [
+        { "day": "2026-12-10", "kind": "strength" },
+        { "day": "2026-12-12", "kind": "cardio" },
+        { "day": "2026-12-11", "kind": "cardio", "workoutId": "w9" }
+      ],
+      "expected": {
+        "day": "2026-12-12",
+        "why": "doneToday",
+        "continueId": null,
+        "planned": "p-2026-12-12",
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": [{ "tiring": false, "covers": true, "session": true, "counts": true }]
+      }
+    },
+    {
+      "name": "done: tomorrow without a plan",
+      "cardio": [{ "modality": "run", "minutes": 31 }],
+      "expected": {
+        "day": "2026-12-10",
+        "why": "doneToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": [{ "tiring": false, "covers": true, "session": true, "counts": true }]
+      }
+    },
+    {
+      "name": "done and hard: more is easy only",
+      "cardio": [{ "modality": "run", "minutes": 31, "hard": true }],
+      "expected": {
+        "day": "2026-12-10",
+        "why": "doneToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": true,
+        "forReadiness": false,
+        "cardio": [{ "tiring": true, "covers": true, "session": true, "counts": true }]
+      }
+    },
+    {
+      "name": "done and a lighter day: easy for Readiness",
+      "cardio": [{ "modality": "run", "minutes": 31 }],
+      "lighter": true,
+      "expected": {
+        "day": "2026-12-10",
+        "why": "doneToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": true,
+        "forReadiness": true,
+        "cardio": [{ "tiring": false, "covers": true, "session": true, "counts": true }]
+      }
+    },
+    {
+      "name": "a warm-up before lifting is no cardio",
+      "lifted": true,
+      "cardio": [{ "modality": "bike", "minutes": 5, "withLifting": true }],
+      "cardioLeft": 5,
+      "expected": {
+        "day": "2026-12-09",
+        "why": "weekNeedsToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": [{ "tiring": false, "covers": false, "session": false, "counts": false }]
+      }
+    },
+    {
+      "name": "a block after lifting is",
+      "lifted": true,
+      "cardio": [{ "modality": "bike", "minutes": 12, "withLifting": true }],
+      "cardioLeft": 5,
+      "expected": {
+        "day": "2026-12-10",
+        "why": "doneToday",
+        "continueId": null,
+        "planned": null,
+        "easyOnly": false,
+        "forReadiness": false,
+        "cardio": [{ "tiring": false, "covers": false, "session": false, "counts": true }]
+      }
+    }
+  ]
+}

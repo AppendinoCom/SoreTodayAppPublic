@@ -1,0 +1,589 @@
+{
+  "about": "What the day's Readiness asks of the plan and what the answer is worth later in the day (the app's withTodaysOffer), and what it does on its own as a workout starts (choiceOnItsOwn): read by the app and the API. `day` is what the phone says of the morning.",
+  "days": [
+    {
+      "name": "none",
+      "expected": {
+        "level": "asPlanned",
+        "restFirst": false,
+        "confidence": "noScore"
+      }
+    },
+    {
+      "name": "high",
+      "expected": {
+        "level": "asPlanned",
+        "restFirst": false,
+        "confidence": "checkInOnly"
+      }
+    },
+    {
+      "name": "moderate",
+      "expected": {
+        "level": "asPlanned",
+        "restFirst": false,
+        "confidence": "checkInOnly"
+      }
+    },
+    {
+      "name": "hold",
+      "expected": {
+        "level": "hold",
+        "restFirst": false,
+        "confidence": "checkInOnly"
+      }
+    },
+    {
+      "name": "low",
+      "expected": {
+        "level": "lighter",
+        "restFirst": false,
+        "confidence": "checkInOnly"
+      }
+    },
+    {
+      "name": "secondLow",
+      "expected": {
+        "level": "lighter",
+        "restFirst": true,
+        "confidence": "checkInOnly"
+      }
+    },
+    {
+      "name": "signalsOff",
+      "expected": {
+        "level": "lighter",
+        "restFirst": true,
+        "confidence": "checkInOnly"
+      }
+    },
+    {
+      "name": "sureLow",
+      "expected": {
+        "level": "lighter",
+        "restFirst": false,
+        "confidence": "full"
+      }
+    },
+    {
+      "name": "sureHold",
+      "expected": {
+        "level": "hold",
+        "restFirst": false,
+        "confidence": "full"
+      }
+    },
+    {
+      "name": "learningLow",
+      "expected": {
+        "level": "lighter",
+        "restFirst": false,
+        "confidence": "learning"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "a high day asks nothing",
+      "day": "high",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a moderate day asks nothing",
+      "day": "moderate",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "the hold zone keeps the weights",
+      "day": "hold",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": "hold",
+        "choices": ["hold", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "the hold zone with only cardio has no weights to keep",
+      "day": "hold",
+      "planned": {
+        "lifting": false,
+        "cardio": true
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a low day offers a lighter session",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": "lighter",
+        "choices": ["lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "lifting comes before cardio",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": true
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": "lighter",
+        "choices": ["lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a low day with only cardio",
+      "day": "low",
+      "planned": {
+        "lifting": false,
+        "cardio": true
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": "cardio",
+        "choices": ["lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a low day with nothing planned",
+      "day": "low",
+      "planned": {
+        "lifting": false,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a second low day offers rest first",
+      "day": "secondLow",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": "restFirst",
+        "choices": ["rest", "lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a second low day with only cardio",
+      "day": "secondLow",
+      "planned": {
+        "lifting": false,
+        "cardio": true
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": "cardio",
+        "choices": ["lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "body signals off offer rest first",
+      "day": "signalsOff",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": "restFirst",
+        "choices": ["rest", "lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "switched off in the settings",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": false,
+      "started": false,
+      "answer": null,
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a workout has started",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": true,
+      "answer": null,
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "answered",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": {
+        "level": "lighter",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": true,
+        "canChange": true
+      }
+    },
+    {
+      "name": "answered and started",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": true,
+      "answer": {
+        "level": "lighter",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": true,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a milder day later keeps the answer",
+      "day": "hold",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": {
+        "level": "lighter",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": true,
+        "canChange": true
+      }
+    },
+    {
+      "name": "a day as planned later keeps the answer",
+      "day": "moderate",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": {
+        "level": "lighter",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": true,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a stronger day later asks again",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": {
+        "level": "hold",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": "lighter",
+        "choices": ["lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "rest first later asks again",
+      "day": "signalsOff",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": {
+        "level": "lighter",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": "restFirst",
+        "choices": ["rest", "lighter", "move", "asPlanned"],
+        "stands": false,
+        "canChange": false
+      }
+    },
+    {
+      "name": "a stronger day after the start does not ask again",
+      "day": "low",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": true,
+      "answer": {
+        "level": "hold",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": true,
+        "canChange": false
+      }
+    },
+    {
+      "name": "answered with nothing left to do",
+      "day": "low",
+      "planned": {
+        "lifting": false,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": {
+        "level": "lighter",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": true,
+        "canChange": false
+      }
+    },
+    {
+      "name": "no Readiness keeps the answer",
+      "day": "none",
+      "planned": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "started": false,
+      "answer": {
+        "level": "lighter",
+        "restFirst": false
+      },
+      "expected": {
+        "offer": null,
+        "choices": [],
+        "stands": true,
+        "canChange": false
+      }
+    }
+  ],
+  "onItsOwn": [
+    {
+      "name": "a sure low day makes the workout lighter",
+      "day": "sureLow",
+      "workout": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "onItsOwn": true,
+      "expected": "lighter"
+    },
+    {
+      "name": "a sure low day makes a cardio workout easier",
+      "day": "sureLow",
+      "workout": {
+        "lifting": false,
+        "cardio": true
+      },
+      "adjusts": true,
+      "onItsOwn": true,
+      "expected": "lighter"
+    },
+    {
+      "name": "a sure hold day keeps the weights",
+      "day": "sureHold",
+      "workout": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "onItsOwn": true,
+      "expected": "hold"
+    },
+    {
+      "name": "a sure hold day leaves cardio alone",
+      "day": "sureHold",
+      "workout": {
+        "lifting": false,
+        "cardio": true
+      },
+      "adjusts": true,
+      "onItsOwn": true,
+      "expected": null
+    },
+    {
+      "name": "only when it was chosen",
+      "day": "sureLow",
+      "workout": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "onItsOwn": false,
+      "expected": null
+    },
+    {
+      "name": "not with the adjusting off",
+      "day": "sureLow",
+      "workout": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": false,
+      "onItsOwn": true,
+      "expected": null
+    },
+    {
+      "name": "never from a check-in alone",
+      "day": "low",
+      "workout": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "onItsOwn": true,
+      "expected": null
+    },
+    {
+      "name": "never while the normal is being learned",
+      "day": "learningLow",
+      "workout": {
+        "lifting": true,
+        "cardio": false
+      },
+      "adjusts": true,
+      "onItsOwn": true,
+      "expected": null
+    },
+    {
+      "name": "a workout with nothing in it",
+      "day": "sureLow",
+      "workout": {
+        "lifting": false,
+        "cardio": false
+      },
+      "adjusts": true,
+      "onItsOwn": true,
+      "expected": null
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "about": "Correcting when a finished workout took place and how long it lasted (the app's `WorkoutRepository.setTimes`): its sets move by as much as its start and the time given leaves no pause in it. Read by the app and the API (PATCH /v1/workouts). Made-up values only.",
+  "cases": [
+    {
+      "name": "moved to another day and made shorter",
+      "startedAt": "2026-12-20T09:00:00.000Z",
+      "completedAt": "2026-12-20T10:30:00.000Z",
+      "pausedSeconds": 600,
+      "setsLoggedAt": ["2026-12-20T09:20:00.000Z", "2026-12-20T09:35:30.000Z"],
+      "change": {
+        "startedAt": "2026-12-19T07:15:00.000Z",
+        "durationSeconds": 3600
+      },
+      "after": {
+        "completedAt": "2026-12-19T08:15:00.000Z",
+        "pausedSeconds": 0,
+        "setsLoggedAt": ["2026-12-19T07:35:00.000Z", "2026-12-19T07:50:30.000Z"]
+      }
+    },
+    {
+      "name": "only longer: the sets stay where they are",
+      "startedAt": "2026-12-20T09:00:00.000Z",
+      "completedAt": "2026-12-20T10:00:00.000Z",
+      "pausedSeconds": 0,
+      "setsLoggedAt": ["2026-12-20T09:20:00.000Z"],
+      "change": {
+        "startedAt": "2026-12-20T09:00:00.000Z",
+        "durationSeconds": 4500
+      },
+      "after": {
+        "completedAt": "2026-12-20T10:15:00.000Z",
+        "pausedSeconds": 0,
+        "setsLoggedAt": ["2026-12-20T09:20:00.000Z"]
+      }
+    },
+    {
+      "name": "two hours later, as long as it was",
+      "startedAt": "2026-12-20T09:00:00.000Z",
+      "completedAt": "2026-12-20T10:00:00.000Z",
+      "pausedSeconds": 0,
+      "setsLoggedAt": ["2026-12-20T09:20:00.000Z"],
+      "change": {
+        "startedAt": "2026-12-20T11:00:00.000Z",
+        "durationSeconds": 3600
+      },
+      "after": {
+        "completedAt": "2026-12-20T12:00:00.000Z",
+        "pausedSeconds": 0,
+        "setsLoggedAt": ["2026-12-20T11:20:00.000Z"]
+      }
+    }
+  ]
+}

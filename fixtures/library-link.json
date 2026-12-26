@@ -1,0 +1,98 @@
+{
+  "about": "Pairing an exercise with one of the library and taking it back: app/lib/domain/library/library_link.dart and api/src/engine/library/library-link.ts.",
+  "cases": [
+    {
+      "name": "an exercise without anything takes all of it",
+      "exercise": {
+        "library_id": null,
+        "primary_muscles": [],
+        "secondary_muscles": [],
+        "equipment": [],
+        "instructions": []
+      },
+      "twin": {
+        "library_id": "0025",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Triceps", "Front Delts"],
+        "equipment": ["Barbell", "Bench"],
+        "instructions": ["Lie down.", "Press."]
+      },
+      "paired": {
+        "library_id": "0025",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Triceps", "Front Delts"],
+        "equipment": ["Barbell", "Bench"],
+        "instructions": ["Lie down.", "Press."]
+      },
+      "unpaired": {
+        "library_id": "-",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Triceps", "Front Delts"],
+        "equipment": ["Barbell", "Bench"],
+        "instructions": []
+      }
+    },
+    {
+      "name": "what it has stays, a main muscle is not a helper too",
+      "exercise": {
+        "library_id": null,
+        "primary_muscles": ["Triceps"],
+        "secondary_muscles": [],
+        "equipment": ["Dumbbell"],
+        "instructions": ["My way."]
+      },
+      "twin": {
+        "library_id": "0025",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Triceps", "Front Delts"],
+        "equipment": ["Barbell", "Bench"],
+        "instructions": ["Lie down.", "Press."]
+      },
+      "paired": {
+        "library_id": "0025",
+        "primary_muscles": ["Triceps"],
+        "secondary_muscles": ["Front Delts"],
+        "equipment": ["Dumbbell"],
+        "instructions": ["My way."]
+      },
+      "unpaired": {
+        "library_id": "-",
+        "primary_muscles": ["Triceps"],
+        "secondary_muscles": ["Front Delts"],
+        "equipment": ["Dumbbell"],
+        "instructions": ["My way."]
+      }
+    },
+    {
+      "name": "one unpaired by hand is paired again",
+      "exercise": {
+        "library_id": "-",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Biceps"],
+        "equipment": [],
+        "instructions": ["Lie down."]
+      },
+      "twin": {
+        "library_id": "0025",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Triceps", "Front Delts"],
+        "equipment": ["Barbell", "Bench"],
+        "instructions": ["Lie down.", "Press."]
+      },
+      "paired": {
+        "library_id": "0025",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Biceps"],
+        "equipment": ["Barbell", "Bench"],
+        "instructions": ["Lie down."]
+      },
+      "unpaired": {
+        "library_id": "-",
+        "primary_muscles": ["Chest"],
+        "secondary_muscles": ["Biceps"],
+        "equipment": ["Barbell", "Bench"],
+        "instructions": ["Lie down."]
+      }
+    }
+  ]
+}

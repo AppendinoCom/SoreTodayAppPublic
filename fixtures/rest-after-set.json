@@ -1,0 +1,377 @@
+{
+  "about": "What follows a logged set: the rest that starts and, in a superset, the exercise to go on with. The rows hold the workout with that set in it. Read by the app (restAfterSet) and the web (web/src/live/rest/restRules.ts).",
+  "plan": [
+    {
+      "id": "s1",
+      "exercise": "bench",
+      "warmups": [
+        {
+          "x": 2,
+          "reps": "10"
+        }
+      ],
+      "sets": [
+        {
+          "x": 2,
+          "reps": "6-8",
+          "rest": 120
+        }
+      ],
+      "extensions": [
+        {
+          "type": "drop",
+          "weightChange": "-25%"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "exercise": "row",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "10",
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "exercise": "curl",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "12"
+        }
+      ],
+      "superset": "A",
+      "supersetRest": 60
+    },
+    {
+      "id": "s4",
+      "exercise": "pushdown",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "12"
+        }
+      ],
+      "superset": "A",
+      "supersetRest": 75
+    },
+    {
+      "id": "s5",
+      "exercise": "run",
+      "input": "distance",
+      "sets": [
+        {
+          "meters": 1000
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "exercise": "press",
+      "warmups": [
+        {
+          "reps": "5",
+          "rest": 45
+        }
+      ],
+      "sets": [
+        {
+          "reps": "5",
+          "rest": 0
+        },
+        {
+          "reps": "5"
+        }
+      ],
+      "extensions": [
+        {
+          "type": "myoRep",
+          "rest": 20
+        },
+        {
+          "type": "myoRep"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "a warm-up that names no rest rests a quarter of a minute",
+      "after": ["s1/bench", "warmup", 0],
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["warmup0"]
+        }
+      ],
+      "rest": {
+        "seconds": 15,
+        "kind": "warmup"
+      },
+      "open": null
+    },
+    {
+      "name": "a warm-up rests its own time",
+      "after": ["s6/press", "warmup", 0],
+      "rows": [
+        {
+          "exercise": "press",
+          "slot": "s6",
+          "sets": ["warmup0"]
+        }
+      ],
+      "rest": {
+        "seconds": 45,
+        "kind": "warmup"
+      },
+      "open": null
+    },
+    {
+      "name": "a working set rests its own time",
+      "after": ["s1/bench", "working", 0],
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working0"]
+        }
+      ],
+      "rest": {
+        "seconds": 120,
+        "kind": "set"
+      },
+      "open": null
+    },
+    {
+      "name": "the last working set goes straight into the drop set",
+      "after": ["s1/bench", "working", 1],
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working0", "working1"]
+        }
+      ],
+      "rest": null,
+      "open": null
+    },
+    {
+      "name": "the drop set rests like the first working set",
+      "after": ["s1/bench", "drop", 0],
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working0", "working1", "drop0"]
+        }
+      ],
+      "rest": {
+        "seconds": 120,
+        "kind": "set"
+      },
+      "open": null
+    },
+    {
+      "name": "a rest of 0 is none",
+      "after": ["s6/press", "working", 0],
+      "rows": [
+        {
+          "exercise": "press",
+          "slot": "s6",
+          "sets": ["working0"]
+        }
+      ],
+      "rest": null,
+      "open": null
+    },
+    {
+      "name": "an extension with a rest of its own",
+      "after": ["s6/press", "myoRep", 0],
+      "rows": [
+        {
+          "exercise": "press",
+          "slot": "s6",
+          "sets": ["working0", "working1", "myoRep0"]
+        }
+      ],
+      "rest": {
+        "seconds": 20,
+        "kind": "set"
+      },
+      "open": null
+    },
+    {
+      "name": "outside the plan a minute and a half",
+      "after": ["/fly", "working", 0],
+      "rows": [
+        {
+          "exercise": "fly",
+          "sets": ["working0"],
+          "extra": {
+            "working": 2
+          }
+        }
+      ],
+      "rest": {
+        "seconds": 90,
+        "kind": "set"
+      },
+      "open": null
+    },
+    {
+      "name": "a run is not followed by a rest",
+      "after": ["s5/run", "working", 0],
+      "rows": [
+        {
+          "exercise": "run",
+          "slot": "s5",
+          "sets": ["working0"]
+        }
+      ],
+      "rest": null,
+      "open": null
+    },
+    {
+      "name": "in a superset on to the next exercise",
+      "after": ["s3/curl", "working", 0],
+      "rows": [
+        {
+          "exercise": "curl",
+          "slot": "s3",
+          "sets": ["working0"]
+        }
+      ],
+      "rest": null,
+      "open": "s4/pushdown"
+    },
+    {
+      "name": "the round done: the rest of the superset, and back to its first",
+      "after": ["s4/pushdown", "working", 0],
+      "rows": [
+        {
+          "exercise": "curl",
+          "slot": "s3",
+          "sets": ["working0"]
+        },
+        {
+          "exercise": "pushdown",
+          "slot": "s4",
+          "sets": ["working0"]
+        }
+      ],
+      "rest": {
+        "seconds": 75,
+        "kind": "superset"
+      },
+      "open": "s3/curl"
+    },
+    {
+      "name": "the round not done yet: nothing",
+      "after": ["s4/pushdown", "working", 0],
+      "rows": [
+        {
+          "exercise": "pushdown",
+          "slot": "s4",
+          "sets": ["working0"]
+        }
+      ],
+      "rest": null,
+      "open": null
+    },
+    {
+      "name": "past a skipped partner",
+      "after": ["s3/curl", "working", 0],
+      "rows": [
+        {
+          "exercise": "curl",
+          "slot": "s3",
+          "sets": ["working0"]
+        },
+        {
+          "exercise": "pushdown",
+          "slot": "s4",
+          "sets": [],
+          "skipped": true
+        }
+      ],
+      "rest": {
+        "seconds": 75,
+        "kind": "superset"
+      },
+      "open": "s3/curl"
+    },
+    {
+      "name": "the last round rests and opens nothing",
+      "after": ["s4/pushdown", "working", 1],
+      "rows": [
+        {
+          "exercise": "curl",
+          "slot": "s3",
+          "sets": ["working0", "working1"]
+        },
+        {
+          "exercise": "pushdown",
+          "slot": "s4",
+          "sets": ["working0", "working1"]
+        }
+      ],
+      "rest": {
+        "seconds": 75,
+        "kind": "superset"
+      },
+      "open": null
+    },
+    {
+      "name": "an edit starts nothing",
+      "after": ["s1/bench", "working", 0],
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working0"]
+        }
+      ],
+      "first": false,
+      "rest": null,
+      "open": null
+    },
+    {
+      "name": "with the timer off nothing rests",
+      "after": ["s1/bench", "working", 0],
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working0"]
+        }
+      ],
+      "timer": false,
+      "rest": null,
+      "open": null
+    },
+    {
+      "name": "with the timer off a superset still goes on",
+      "after": ["s4/pushdown", "working", 0],
+      "rows": [
+        {
+          "exercise": "curl",
+          "slot": "s3",
+          "sets": ["working0"]
+        },
+        {
+          "exercise": "pushdown",
+          "slot": "s4",
+          "sets": ["working0"]
+        }
+      ],
+      "timer": false,
+      "rest": null,
+      "open": "s3/curl"
+    }
+  ]
+}

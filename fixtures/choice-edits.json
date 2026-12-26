@@ -1,0 +1,111 @@
+{
+  "about": "Renaming a value of a list a slot picks its load from (the app's `renameChoice`): it keeps its colour and remembers what it was called, so sets logged under the old name still find it. Read by the app and the web editor.",
+  "values": [
+    {
+      "label": "Yellow",
+      "color": "#F9D648"
+    },
+    {
+      "label": "Green"
+    },
+    {
+      "label": "Blue",
+      "color": "#3C6FD1",
+      "aka": ["blue band"]
+    }
+  ],
+  "cases": [
+    {
+      "name": "a renamed value keeps its colour and remembers its name",
+      "rename": [0, "Light"],
+      "after": [
+        {
+          "label": "Light",
+          "color": "#F9D648",
+          "aka": ["Yellow"]
+        },
+        {
+          "label": "Green"
+        },
+        {
+          "label": "Blue",
+          "color": "#3C6FD1",
+          "aka": ["blue band"]
+        }
+      ]
+    },
+    {
+      "name": "the names before it stay too",
+      "rename": [2, "Heavy"],
+      "after": [
+        {
+          "label": "Yellow",
+          "color": "#F9D648"
+        },
+        {
+          "label": "Green"
+        },
+        {
+          "label": "Heavy",
+          "color": "#3C6FD1",
+          "aka": ["blue band", "Blue"]
+        }
+      ]
+    },
+    {
+      "name": "a name it had before is its name again, not a former one",
+      "rename": [2, "Blue Band"],
+      "after": [
+        {
+          "label": "Yellow",
+          "color": "#F9D648"
+        },
+        {
+          "label": "Green"
+        },
+        {
+          "label": "Blue Band",
+          "color": "#3C6FD1",
+          "aka": ["Blue"]
+        }
+      ]
+    },
+    {
+      "name": "another case is the same name",
+      "rename": [1, "GREEN"],
+      "after": [
+        {
+          "label": "Yellow",
+          "color": "#F9D648"
+        },
+        {
+          "label": "GREEN"
+        },
+        {
+          "label": "Blue",
+          "color": "#3C6FD1",
+          "aka": ["blue band"]
+        }
+      ]
+    },
+    {
+      "name": "spaces around it are left out",
+      "rename": [1, "  Lime "],
+      "after": [
+        {
+          "label": "Yellow",
+          "color": "#F9D648"
+        },
+        {
+          "label": "Lime",
+          "aka": ["Green"]
+        },
+        {
+          "label": "Blue",
+          "color": "#3C6FD1",
+          "aka": ["blue band"]
+        }
+      ]
+    }
+  ]
+}

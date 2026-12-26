@@ -1,0 +1,1686 @@
+{
+  "about": "Progress on a list a load is picked from, mostly bands: the records, the next step, the band a session starts from, who still needs help and what a band is estimated to load. app/lib/domain/choices/choice_progress.dart and app/lib/domain/bands (band_smart, band_load), api/src/engine/bands. A set is written `<label> x<reps>@<rir>`, `-` for none; `other` is a second exercise some sessions are of.",
+  "cases": [
+    {
+      "name": "never done: the lightest band as the load",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": "Yellow",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "the top reached: one band heavier",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Yellow x12", "Yellow x15"]
+        },
+        {
+          "day": 3,
+          "sets": ["Red x15", "Red x11"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 15,
+            "day": 1
+          },
+          {
+            "label": "Red",
+            "difficulty": 1,
+            "reps": 15,
+            "day": 3
+          }
+        ],
+        "hardest": {
+          "label": "Red",
+          "difficulty": 1,
+          "reps": 15,
+          "day": 3
+        },
+        "mostReps": [
+          {
+            "label": "Red",
+            "difficulty": 1,
+            "reps": 15,
+            "day": 3
+          },
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 15,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "Heavy",
+          "from": "Red",
+          "reps": 15
+        },
+        "start": "Heavy",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "the top reached to failure: the same band",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Yellow x15@0"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 15,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Yellow",
+          "difficulty": 0,
+          "reps": 15,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 15,
+            "day": 1
+          }
+        ],
+        "tip": null,
+        "start": "Yellow",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "one rep to spare is enough",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Yellow x15@1"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 15,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Yellow",
+          "difficulty": 0,
+          "reps": 15,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 15,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "Red",
+          "from": "Yellow",
+          "reps": 15
+        },
+        "start": "Red",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "under the top: the same band",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Heavy x14"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Heavy",
+            "difficulty": 2,
+            "reps": 14,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Heavy",
+          "difficulty": 2,
+          "reps": 14,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Heavy",
+            "difficulty": 2,
+            "reps": 14,
+            "day": 1
+          }
+        ],
+        "tip": null,
+        "start": "Heavy",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "the hardest band has nothing after it",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Green x20"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Green",
+            "difficulty": 4,
+            "reps": 20,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Green",
+          "difficulty": 4,
+          "reps": 20,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Green",
+            "difficulty": 4,
+            "reps": 20,
+            "day": 1
+          }
+        ],
+        "tip": null,
+        "start": "Green",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "no reps planned, no reps logged",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 2,
+            "reps": "AMRAP"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Yellow x20"]
+        },
+        {
+          "day": 2,
+          "sets": ["Yellow x-"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 20,
+            "day": 1
+          },
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": null,
+            "day": 2
+          }
+        ],
+        "hardest": {
+          "label": "Yellow",
+          "difficulty": 0,
+          "reps": 20,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 20,
+            "day": 1
+          }
+        ],
+        "tip": null,
+        "start": "Yellow",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "by a former name and any case",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["black x15", " red  x9"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Heavy",
+            "difficulty": 2,
+            "reps": 15,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Heavy",
+          "difficulty": 2,
+          "reps": 15,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Heavy",
+            "difficulty": 2,
+            "reps": 15,
+            "day": 1
+          },
+          {
+            "label": "Red",
+            "difficulty": 1,
+            "reps": 9,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "Purple",
+          "from": "black",
+          "reps": 15
+        },
+        "start": "Purple",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "help: never done, the most of it",
+      "exercise": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "bodyweight": 80,
+      "sessions": [],
+      "expected": {
+        "easiestFirst": ["Green", "Purple", "Heavy", "Red", "Yellow", "No band"],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": "Green",
+        "estimates": {
+          "No band": 80,
+          "Yellow": 75.5,
+          "Red": 68.5,
+          "Heavy": 53,
+          "Purple": 0,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "help: a lighter band is harder",
+      "exercise": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "bodyweight": 80,
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Heavy x8", "Heavy x6"]
+        },
+        {
+          "day": 4,
+          "sets": ["Red x8", "Red x7", "Heavy x9"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Green", "Purple", "Heavy", "Red", "Yellow", "No band"],
+        "progress": [
+          {
+            "label": "Heavy",
+            "difficulty": 2,
+            "reps": 8,
+            "day": 1
+          },
+          {
+            "label": "Red",
+            "difficulty": 3,
+            "reps": 8,
+            "day": 4
+          }
+        ],
+        "hardest": {
+          "label": "Red",
+          "difficulty": 3,
+          "reps": 8,
+          "day": 4
+        },
+        "mostReps": [
+          {
+            "label": "Red",
+            "difficulty": 3,
+            "reps": 8,
+            "day": 4
+          },
+          {
+            "label": "Heavy",
+            "difficulty": 2,
+            "reps": 9,
+            "day": 4
+          }
+        ],
+        "tip": {
+          "value": "Yellow",
+          "from": "Red",
+          "reps": 8
+        },
+        "start": "Yellow",
+        "estimates": {
+          "No band": 80,
+          "Yellow": 75.5,
+          "Red": 68.5,
+          "Heavy": 53,
+          "Purple": 0,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "help: past the lightest band is none",
+      "exercise": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "bodyweight": 80.4,
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Yellow x8"]
+        },
+        {
+          "day": 4,
+          "sets": ["No band x3", "Yellow x8"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Green", "Purple", "Heavy", "Red", "Yellow", "No band"],
+        "progress": [
+          {
+            "label": "Yellow",
+            "difficulty": 4,
+            "reps": 8,
+            "day": 1
+          },
+          {
+            "label": "No band",
+            "difficulty": 5,
+            "reps": 3,
+            "day": 4
+          }
+        ],
+        "hardest": {
+          "label": "No band",
+          "difficulty": 5,
+          "reps": 3,
+          "day": 4
+        },
+        "mostReps": [
+          {
+            "label": "No band",
+            "difficulty": 5,
+            "reps": 3,
+            "day": 4
+          },
+          {
+            "label": "Yellow",
+            "difficulty": 4,
+            "reps": 8,
+            "day": 1
+          }
+        ],
+        "tip": null,
+        "start": "No band",
+        "estimates": {
+          "No band": 80.4,
+          "Yellow": 75.9,
+          "Red": 68.9,
+          "Heavy": 53.4,
+          "Purple": 0,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "help: no bodyweight known",
+      "exercise": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Yellow x8"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Green", "Purple", "Heavy", "Red", "Yellow", "No band"],
+        "progress": [
+          {
+            "label": "Yellow",
+            "difficulty": 4,
+            "reps": 8,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Yellow",
+          "difficulty": 4,
+          "reps": 8,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Yellow",
+            "difficulty": 4,
+            "reps": 8,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "No band",
+          "from": "Yellow",
+          "reps": 8
+        },
+        "start": "No band",
+        "estimates": {
+          "No band": null,
+          "Yellow": null,
+          "Red": null,
+          "Heavy": null,
+          "Purple": null,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "a gym that lists no bands",
+      "exercise": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "bodyweight": 80,
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Blue x8"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Purple", "Black", "Blue", "Green", "Red", "Yellow", "No band"],
+        "progress": [
+          {
+            "label": "Blue",
+            "difficulty": 2,
+            "reps": 8,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Blue",
+          "difficulty": 2,
+          "reps": 8,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Blue",
+            "difficulty": 2,
+            "reps": 8,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "Green",
+          "from": "Blue",
+          "reps": 8
+        },
+        "start": "Green",
+        "estimates": {
+          "No band": 80,
+          "Yellow": null,
+          "Red": null,
+          "Green": null,
+          "Blue": null,
+          "Black": null,
+          "Purple": null
+        }
+      }
+    },
+    {
+      "name": "a warm-up and a typed load have no place",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["warmup Heavy x15", "chalk x20", "Yellow x10", "- x9"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 10,
+            "day": 1
+          }
+        ],
+        "hardest": {
+          "label": "Yellow",
+          "difficulty": 0,
+          "reps": 10,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 10,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "Purple",
+          "from": "Heavy",
+          "reps": 15
+        },
+        "start": "Yellow",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "of equal sets the earlier one is the record",
+      "exercise": {
+        "name": "Band Reverse Fly",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "10-15"
+          }
+        ]
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#D94141",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B",
+            "name": "Heavy",
+            "maxKg": 27
+          },
+          {
+            "color": "#7B4FC4",
+            "minKg": 100,
+            "maxKg": 120
+          },
+          {
+            "color": "#3E9B4F"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Red x12"]
+        },
+        {
+          "day": 2,
+          "sets": ["Red x12", "Yellow x20"]
+        },
+        {
+          "day": 3,
+          "sets": ["Yellow x20"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Yellow", "Red", "Heavy", "Purple", "Green"],
+        "progress": [
+          {
+            "label": "Red",
+            "difficulty": 1,
+            "reps": 12,
+            "day": 1
+          },
+          {
+            "label": "Red",
+            "difficulty": 1,
+            "reps": 12,
+            "day": 2
+          },
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 20,
+            "day": 3
+          }
+        ],
+        "hardest": {
+          "label": "Red",
+          "difficulty": 1,
+          "reps": 12,
+          "day": 1
+        },
+        "mostReps": [
+          {
+            "label": "Red",
+            "difficulty": 1,
+            "reps": 12,
+            "day": 1
+          },
+          {
+            "label": "Yellow",
+            "difficulty": 0,
+            "reps": 20,
+            "day": 2
+          }
+        ],
+        "tip": {
+          "value": "Red",
+          "from": "Yellow",
+          "reps": 20
+        },
+        "start": "Red",
+        "estimates": {
+          "Yellow": 4.5,
+          "Red": 11.5,
+          "Heavy": 27,
+          "Purple": 110,
+          "Green": null
+        }
+      }
+    },
+    {
+      "name": "levels of a machine",
+      "exercise": {
+        "name": "Lever Row",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "input": "choice",
+        "choices": {
+          "laterIs": "harder",
+          "values": [
+            {
+              "label": "Level 1"
+            },
+            {
+              "label": "Level 2",
+              "aka": ["Two"]
+            },
+            {
+              "label": "Level 3"
+            }
+          ]
+        },
+        "sets": [
+          {
+            "x": 2,
+            "reps": "8-12"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Level 1 x12"]
+        },
+        {
+          "day": 2,
+          "sets": ["Two x12", "Level 2 x13"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Level 1", "Level 2", "Level 3"],
+        "progress": [
+          {
+            "label": "Level 1",
+            "difficulty": 0,
+            "reps": 12,
+            "day": 1
+          },
+          {
+            "label": "Level 2",
+            "difficulty": 1,
+            "reps": 13,
+            "day": 2
+          }
+        ],
+        "hardest": {
+          "label": "Level 2",
+          "difficulty": 1,
+          "reps": 13,
+          "day": 2
+        },
+        "mostReps": [
+          {
+            "label": "Level 2",
+            "difficulty": 1,
+            "reps": 13,
+            "day": 2
+          },
+          {
+            "label": "Level 1",
+            "difficulty": 0,
+            "reps": 12,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "Level 3",
+          "from": "Two",
+          "reps": 12
+        },
+        "start": "Level 3",
+        "estimates": {
+          "Level 1": null,
+          "Level 2": null,
+          "Level 3": null
+        }
+      }
+    },
+    {
+      "name": "a list where later is easier",
+      "exercise": {
+        "name": "Lever Row",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "input": "choice",
+        "choices": {
+          "laterIs": "easier",
+          "values": [
+            {
+              "label": "Level 1"
+            },
+            {
+              "label": "Level 2",
+              "aka": ["Two"]
+            },
+            {
+              "label": "Level 3"
+            }
+          ]
+        },
+        "sets": [
+          {
+            "x": 2,
+            "reps": "8-12"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["Level 3 x12"]
+        },
+        {
+          "day": 2,
+          "sets": ["Level 2 x12"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": ["Level 3", "Level 2", "Level 1"],
+        "progress": [
+          {
+            "label": "Level 3",
+            "difficulty": 0,
+            "reps": 12,
+            "day": 1
+          },
+          {
+            "label": "Level 2",
+            "difficulty": 1,
+            "reps": 12,
+            "day": 2
+          }
+        ],
+        "hardest": {
+          "label": "Level 2",
+          "difficulty": 1,
+          "reps": 12,
+          "day": 2
+        },
+        "mostReps": [
+          {
+            "label": "Level 2",
+            "difficulty": 1,
+            "reps": 12,
+            "day": 2
+          },
+          {
+            "label": "Level 3",
+            "difficulty": 0,
+            "reps": 12,
+            "day": 1
+          }
+        ],
+        "tip": {
+          "value": "Level 1",
+          "from": "Level 2",
+          "reps": 12
+        },
+        "start": "Level 1",
+        "estimates": {
+          "Level 1": null,
+          "Level 2": null,
+          "Level 3": null
+        }
+      }
+    },
+    {
+      "name": "an assisted variant trained more lately",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "other": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "sets": ["- x8"]
+        },
+        {
+          "day": 3,
+          "other": true,
+          "sets": ["Red x8"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": [],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": null,
+        "estimates": {},
+        "variant": "y",
+        "needsAssistance": true
+      }
+    },
+    {
+      "name": "an assisted variant trained before",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "other": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "sessions": [
+        {
+          "day": 1,
+          "other": true,
+          "sets": ["Red x8"]
+        },
+        {
+          "day": 3,
+          "sets": ["- x8"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": [],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": null,
+        "estimates": {},
+        "variant": "y",
+        "needsAssistance": false
+      }
+    },
+    {
+      "name": "two pull-ups at most: help is needed",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "other": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "sessions": [
+        {
+          "day": 3,
+          "sets": ["- x2", "- x1"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": [],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": null,
+        "estimates": {},
+        "variant": "y",
+        "needsAssistance": true
+      }
+    },
+    {
+      "name": "three in one set: no help",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "other": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "sessions": [
+        {
+          "day": 3,
+          "sets": ["- x3", "- x1"]
+        }
+      ],
+      "expected": {
+        "easiestFirst": [],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": null,
+        "estimates": {},
+        "variant": "y",
+        "needsAssistance": false
+      }
+    },
+    {
+      "name": "never trained: nobody says so",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "other": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "sessions": [],
+      "expected": {
+        "easiestFirst": [],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": null,
+        "estimates": {},
+        "variant": "y",
+        "needsAssistance": false
+      }
+    },
+    {
+      "name": "another exercise with a band is no variant",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "6-8"
+          }
+        ]
+      },
+      "other": {
+        "name": "Band Assisted Dip",
+        "equipment": ["band", "dip-station"]
+      },
+      "sessions": [],
+      "expected": {
+        "easiestFirst": [],
+        "progress": [],
+        "hardest": null,
+        "mostReps": [],
+        "tip": null,
+        "start": null,
+        "estimates": {},
+        "variant": null,
+        "needsAssistance": false
+      }
+    }
+  ]
+}

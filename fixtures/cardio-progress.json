@@ -1,0 +1,1206 @@
+{
+  "about": "Shared cases of cardio over time: the cardio of a training log, its weeks with their heart-rate zones, paces and best efforts, and the week's mix and target for the cardio settings, on Monday 2026-12-21 with weeks from Monday. The app is the reference (app/lib/domain/cardio: cardio_log.dart, cardio_stats.dart, cardio_zone_stats.dart, weekly_mix.dart); the API keeps a copy (api/src/engine/cardio) and must agree. Read by app/test/domain/cardio/cardio_progress_shared_test.dart and api/src/features/cardio/cardio-progress.shared.test.ts.",
+  "today": "2026-12-21",
+  "week_starts": ["2026-11-30", "2026-12-07", "2026-12-14", "2026-12-21"],
+  "exercises": {
+    "lib.0685": { "name": "Run", "libraryId": "0685", "inputMode": "distance" },
+    "lib.cardio-treadmill": {
+      "name": "Treadmill Run",
+      "libraryId": "cardio-treadmill",
+      "inputMode": "distance"
+    },
+    "lib.cardio-rowing": {
+      "name": "Rowing Machine",
+      "libraryId": "cardio-rowing",
+      "inputMode": "distance"
+    },
+    "lib.cardio-stairs": {
+      "name": "Stair Climber",
+      "libraryId": "cardio-stairs",
+      "inputMode": "distance"
+    },
+    "lib.cardio-swim": { "name": "Swimming", "libraryId": "cardio-swim", "inputMode": "distance" },
+    "own1": { "name": "Spin class", "libraryId": null, "inputMode": "distance" },
+    "own2": { "name": "Sled push", "libraryId": null, "inputMode": "distance" },
+    "squat": { "name": "Squat", "libraryId": "0043", "inputMode": null }
+  },
+  "logs": {
+    "all": [
+      {
+        "workoutId": "w1",
+        "startedAt": "2026-11-30T12:00:00.000Z",
+        "exerciseId": "lib.0685",
+        "slotId": "w1-cardio",
+        "plan": {
+          "id": "w1",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w1-cardio",
+              "exercise": "lib.0685",
+              "sets": [{ "seconds": 1800, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "sets": [{ "seconds": 1800, "meters": 5000, "cardio": { "hr": 142 } }]
+      },
+      {
+        "workoutId": "w2",
+        "startedAt": "2026-12-02T12:00:00.000Z",
+        "exerciseId": "lib.cardio-treadmill",
+        "slotId": "w2-cardio",
+        "plan": {
+          "id": "w2",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w2-cardio",
+              "exercise": "lib.cardio-treadmill",
+              "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 2 } }],
+              "sets": [
+                { "seconds": 1200, "cardio": { "kind": "work", "effort": 7 } },
+                { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+              ],
+              "input": "distance"
+            }
+          ]
+        },
+        "sets": [
+          { "seconds": 600, "meters": 1500, "cardio": { "hr": 120 } },
+          { "seconds": 1200, "meters": 4200, "cardio": { "hr": 168 } },
+          { "seconds": 300, "meters": 600, "cardio": null }
+        ]
+      },
+      {
+        "workoutId": "w3",
+        "startedAt": "2026-12-05T12:00:00.000Z",
+        "exerciseId": "lib.cardio-rowing",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": 480, "meters": 2000, "cardio": null }]
+      },
+      {
+        "workoutId": "w4",
+        "startedAt": "2026-12-08T12:00:00.000Z",
+        "exerciseId": "lib.cardio-stairs",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": 900, "meters": 0, "cardio": { "effort": 8 } }]
+      },
+      {
+        "workoutId": "w5",
+        "startedAt": "2026-12-10T12:00:00.000Z",
+        "exerciseId": "lib.0685",
+        "slotId": "w5-cardio",
+        "plan": {
+          "id": "w5",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w5-cardio",
+              "exercise": "lib.0685",
+              "sets": [{ "seconds": 1800, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "sets": [
+          {
+            "seconds": 2700,
+            "meters": 8000,
+            "cardio": { "hr": 150, "hrMax": 171, "zones": [300, 1800, 500, 100, 0] }
+          }
+        ]
+      },
+      {
+        "workoutId": "w6",
+        "startedAt": "2026-12-12T12:00:00.000Z",
+        "exerciseId": "own1",
+        "slotId": "w6-cardio",
+        "plan": {
+          "id": "w6",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w6-cardio",
+              "exercise": "own1",
+              "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 2 } }],
+              "sets": [
+                { "seconds": 1200, "cardio": { "kind": "work", "effort": 7 } },
+                { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+              ],
+              "input": "distance"
+            }
+          ]
+        },
+        "sets": [
+          { "seconds": 2400, "meters": 15000, "cardio": { "zones": [0, 600, 600, 900, 300] } }
+        ]
+      },
+      {
+        "workoutId": "w7",
+        "startedAt": "2026-12-13T12:00:00.000Z",
+        "exerciseId": "own2",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": 60, "meters": 40, "cardio": null }]
+      },
+      {
+        "workoutId": "w8",
+        "startedAt": "2026-12-13T12:00:00.000Z",
+        "exerciseId": "squat",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": null, "meters": null, "cardio": null }]
+      },
+      {
+        "workoutId": "w9",
+        "startedAt": "2026-12-14T12:00:00.000Z",
+        "exerciseId": "lib.cardio-swim",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": 1500, "meters": 1000, "cardio": { "pool": 25, "laps": 40 } }]
+      },
+      {
+        "workoutId": "w10",
+        "startedAt": "2026-12-21T06:00:00.000Z",
+        "exerciseId": "lib.0685",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": 1500, "meters": 5000, "cardio": { "effort": 9 } }]
+      },
+      {
+        "workoutId": "w11",
+        "startedAt": "2026-12-21T08:00:00.000Z",
+        "exerciseId": "lib.cardio-rowing",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": null, "meters": null, "cardio": null }]
+      }
+    ],
+    "none": [],
+    "last week only": [
+      {
+        "workoutId": "w9",
+        "startedAt": "2026-12-14T12:00:00.000Z",
+        "exerciseId": "lib.cardio-swim",
+        "slotId": null,
+        "plan": null,
+        "sets": [{ "seconds": 1500, "meters": 1000, "cardio": { "pool": 25, "laps": 40 } }]
+      }
+    ],
+    "three weeks ago": [
+      {
+        "workoutId": "w1",
+        "startedAt": "2026-11-30T12:00:00.000Z",
+        "exerciseId": "lib.0685",
+        "slotId": "w1-cardio",
+        "plan": {
+          "id": "w1",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w1-cardio",
+              "exercise": "lib.0685",
+              "sets": [{ "seconds": 1800, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "sets": [{ "seconds": 1800, "meters": 5000, "cardio": { "hr": 142 } }]
+      }
+    ]
+  },
+  "progress": [
+    {
+      "log": "all",
+      "activities": [
+        {
+          "workout": "w1",
+          "modality": "run",
+          "seconds": 1800,
+          "meters": 5000,
+          "hard": false,
+          "heart_rate": 142,
+          "zone_seconds": null,
+          "target_zone": 2
+        },
+        {
+          "workout": "w2",
+          "modality": "treadmill",
+          "seconds": 2100,
+          "meters": 6300,
+          "hard": true,
+          "heart_rate": 152,
+          "zone_seconds": null,
+          "target_zone": 1
+        },
+        {
+          "workout": "w3",
+          "modality": "rowing",
+          "seconds": 480,
+          "meters": 2000,
+          "hard": false,
+          "heart_rate": null,
+          "zone_seconds": null,
+          "target_zone": null
+        },
+        {
+          "workout": "w4",
+          "modality": "stairs",
+          "seconds": 900,
+          "meters": 0,
+          "hard": true,
+          "heart_rate": null,
+          "zone_seconds": null,
+          "target_zone": null
+        },
+        {
+          "workout": "w5",
+          "modality": "run",
+          "seconds": 2700,
+          "meters": 8000,
+          "hard": false,
+          "heart_rate": 150,
+          "zone_seconds": [300, 1800, 500, 100, 0],
+          "target_zone": 2
+        },
+        {
+          "workout": "w6",
+          "modality": "bike",
+          "seconds": 2400,
+          "meters": 15000,
+          "hard": true,
+          "heart_rate": null,
+          "zone_seconds": [0, 600, 600, 900, 300],
+          "target_zone": 1
+        },
+        {
+          "workout": "w9",
+          "modality": "swim",
+          "seconds": 1500,
+          "meters": 1000,
+          "hard": false,
+          "heart_rate": null,
+          "zone_seconds": null,
+          "target_zone": null
+        },
+        {
+          "workout": "w10",
+          "modality": "run",
+          "seconds": 1500,
+          "meters": 5000,
+          "hard": true,
+          "heart_rate": null,
+          "zone_seconds": null,
+          "target_zone": null
+        }
+      ],
+      "weeks": [
+        {
+          "start": "2026-11-30",
+          "seconds": 4380,
+          "meters": 13300,
+          "zone_seconds": [0, 0, 0, 0, 0]
+        },
+        {
+          "start": "2026-12-07",
+          "seconds": 6000,
+          "meters": 23000,
+          "zone_seconds": [300, 2400, 1100, 1000, 300]
+        },
+        { "start": "2026-12-14", "seconds": 1500, "meters": 1000, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-21", "seconds": 1500, "meters": 5000, "zone_seconds": [0, 0, 0, 0, 0] }
+      ],
+      "on_target": 0.352941,
+      "modalities": [
+        {
+          "modality": "run",
+          "seconds": 6000,
+          "meters": 18000,
+          "sessions": 3,
+          "pace": [
+            { "workout": "w1", "pace": 360 },
+            { "workout": "w2", "pace": 333.333 },
+            { "workout": "w5", "pace": 337.5 },
+            { "workout": "w10", "pace": 300 }
+          ],
+          "best": [
+            { "meters": 1000, "seconds": 286 },
+            { "meters": 5000, "seconds": 1500 }
+          ],
+          "longest": "w5",
+          "farthest": "w5"
+        },
+        {
+          "modality": "bike",
+          "seconds": 2400,
+          "meters": 15000,
+          "sessions": 1,
+          "pace": [{ "workout": "w6", "pace": 160 }],
+          "best": [
+            { "meters": 5000, "seconds": 800 },
+            { "meters": 10000, "seconds": 1600 }
+          ],
+          "longest": "w6",
+          "farthest": "w6"
+        },
+        {
+          "modality": "treadmill",
+          "seconds": 2100,
+          "meters": 6300,
+          "sessions": 1,
+          "pace": [
+            { "workout": "w1", "pace": 360 },
+            { "workout": "w2", "pace": 333.333 },
+            { "workout": "w5", "pace": 337.5 },
+            { "workout": "w10", "pace": 300 }
+          ],
+          "best": [
+            { "meters": 1000, "seconds": 286 },
+            { "meters": 5000, "seconds": 1500 }
+          ],
+          "longest": "w2",
+          "farthest": "w2"
+        },
+        {
+          "modality": "swim",
+          "seconds": 1500,
+          "meters": 1000,
+          "sessions": 1,
+          "pace": [{ "workout": "w9", "pace": 1500 }],
+          "best": [
+            { "meters": 400, "seconds": 600 },
+            { "meters": 1000, "seconds": 1500 }
+          ],
+          "longest": "w9",
+          "farthest": "w9"
+        },
+        {
+          "modality": "stairs",
+          "seconds": 900,
+          "meters": 0,
+          "sessions": 1,
+          "pace": [],
+          "best": [],
+          "longest": "w4",
+          "farthest": null
+        },
+        {
+          "modality": "rowing",
+          "seconds": 480,
+          "meters": 2000,
+          "sessions": 1,
+          "pace": [{ "workout": "w3", "pace": 240 }],
+          "best": [
+            { "meters": 500, "seconds": 120 },
+            { "meters": 2000, "seconds": 480 }
+          ],
+          "longest": "w3",
+          "farthest": "w3"
+        }
+      ]
+    },
+    {
+      "log": "none",
+      "activities": [],
+      "weeks": [
+        { "start": "2026-11-30", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-07", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-14", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-21", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] }
+      ],
+      "on_target": null,
+      "modalities": []
+    },
+    {
+      "log": "last week only",
+      "activities": [
+        {
+          "workout": "w9",
+          "modality": "swim",
+          "seconds": 1500,
+          "meters": 1000,
+          "hard": false,
+          "heart_rate": null,
+          "zone_seconds": null,
+          "target_zone": null
+        }
+      ],
+      "weeks": [
+        { "start": "2026-11-30", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-07", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-14", "seconds": 1500, "meters": 1000, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-21", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] }
+      ],
+      "on_target": null,
+      "modalities": [
+        {
+          "modality": "swim",
+          "seconds": 1500,
+          "meters": 1000,
+          "sessions": 1,
+          "pace": [{ "workout": "w9", "pace": 1500 }],
+          "best": [
+            { "meters": 400, "seconds": 600 },
+            { "meters": 1000, "seconds": 1500 }
+          ],
+          "longest": "w9",
+          "farthest": "w9"
+        }
+      ]
+    },
+    {
+      "log": "three weeks ago",
+      "activities": [
+        {
+          "workout": "w1",
+          "modality": "run",
+          "seconds": 1800,
+          "meters": 5000,
+          "hard": false,
+          "heart_rate": 142,
+          "zone_seconds": null,
+          "target_zone": 2
+        }
+      ],
+      "weeks": [
+        { "start": "2026-11-30", "seconds": 1800, "meters": 5000, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-07", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-14", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] },
+        { "start": "2026-12-21", "seconds": 0, "meters": 0, "zone_seconds": [0, 0, 0, 0, 0] }
+      ],
+      "on_target": null,
+      "modalities": [
+        {
+          "modality": "run",
+          "seconds": 1800,
+          "meters": 5000,
+          "sessions": 1,
+          "pace": [{ "workout": "w1", "pace": 360 }],
+          "best": [
+            { "meters": 1000, "seconds": 360 },
+            { "meters": 5000, "seconds": 1800 }
+          ],
+          "longest": "w1",
+          "farthest": "w1"
+        }
+      ]
+    }
+  ],
+  "weeks": [
+    {
+      "goal": "loseFat",
+      "json": null,
+      "log": "all",
+      "mix": {
+        "easy": 1,
+        "hard": 1,
+        "minutes": 90,
+        "after_lifting": 45,
+        "session": 30,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 90,
+      "target_deload": 68
+    },
+    {
+      "goal": "loseFat",
+      "json": null,
+      "log": "none",
+      "mix": {
+        "easy": 2,
+        "hard": 0,
+        "minutes": 90,
+        "after_lifting": 45,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 90,
+      "target_deload": 68
+    },
+    {
+      "goal": "loseFat",
+      "json": null,
+      "log": "last week only",
+      "mix": {
+        "easy": 1,
+        "hard": 1,
+        "minutes": 90,
+        "after_lifting": 45,
+        "session": 30,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 90,
+      "target_deload": 68
+    },
+    {
+      "goal": "loseFat",
+      "json": null,
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 2,
+        "hard": 0,
+        "minutes": 90,
+        "after_lifting": 45,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 90,
+      "target_deload": 68
+    },
+    {
+      "goal": "generalFitness",
+      "json": null,
+      "log": "all",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 60,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 60,
+      "target_deload": 45
+    },
+    {
+      "goal": "generalFitness",
+      "json": null,
+      "log": "none",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 60,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 60,
+      "target_deload": 45
+    },
+    {
+      "goal": "generalFitness",
+      "json": null,
+      "log": "last week only",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 60,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 60,
+      "target_deload": 45
+    },
+    {
+      "goal": "generalFitness",
+      "json": null,
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 60,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 60,
+      "target_deload": 45
+    },
+    {
+      "goal": "buildMuscle",
+      "json": null,
+      "log": "all",
+      "mix": {
+        "easy": 2,
+        "hard": 0,
+        "minutes": 40,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 40,
+      "target_deload": 30
+    },
+    {
+      "goal": "buildMuscle",
+      "json": null,
+      "log": "none",
+      "mix": {
+        "easy": 2,
+        "hard": 0,
+        "minutes": 40,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 40,
+      "target_deload": 30
+    },
+    {
+      "goal": "buildMuscle",
+      "json": null,
+      "log": "last week only",
+      "mix": {
+        "easy": 2,
+        "hard": 0,
+        "minutes": 40,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 40,
+      "target_deload": 30
+    },
+    {
+      "goal": "buildMuscle",
+      "json": null,
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 2,
+        "hard": 0,
+        "minutes": 40,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 40,
+      "target_deload": 30
+    },
+    {
+      "goal": "getStronger",
+      "json": null,
+      "log": "all",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 20,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 20,
+      "target_deload": 15
+    },
+    {
+      "goal": "getStronger",
+      "json": null,
+      "log": "none",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 20,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 20,
+      "target_deload": 15
+    },
+    {
+      "goal": "getStronger",
+      "json": null,
+      "log": "last week only",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 20,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 20,
+      "target_deload": 15
+    },
+    {
+      "goal": "getStronger",
+      "json": null,
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 1,
+        "hard": 0,
+        "minutes": 20,
+        "after_lifting": 0,
+        "session": 20,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 20,
+      "target_deload": 15
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "fiveK",
+        "weeklyMinutes": 180,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 40 }
+      },
+      "log": "all",
+      "mix": {
+        "easy": 3,
+        "hard": 2,
+        "minutes": 180,
+        "after_lifting": 0,
+        "session": 40,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 180,
+      "target_deload": 135
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "fiveK",
+        "weeklyMinutes": 180,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 40 }
+      },
+      "log": "none",
+      "mix": {
+        "easy": 5,
+        "hard": 0,
+        "minutes": 180,
+        "after_lifting": 0,
+        "session": 40,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 180,
+      "target_deload": 135
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "fiveK",
+        "weeklyMinutes": 180,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 40 }
+      },
+      "log": "last week only",
+      "mix": {
+        "easy": 3,
+        "hard": 2,
+        "minutes": 180,
+        "after_lifting": 0,
+        "session": 40,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 180,
+      "target_deload": 135
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "fiveK",
+        "weeklyMinutes": 180,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 40 }
+      },
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 5,
+        "hard": 0,
+        "minutes": 180,
+        "after_lifting": 0,
+        "session": 40,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 180,
+      "target_deload": 135
+    },
+    {
+      "goal": "buildMuscle",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "all",
+      "mix": {
+        "easy": 2,
+        "hard": 1,
+        "minutes": 120,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "buildMuscle",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "none",
+      "mix": {
+        "easy": 3,
+        "hard": 0,
+        "minutes": 120,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "buildMuscle",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "last week only",
+      "mix": {
+        "easy": 2,
+        "hard": 1,
+        "minutes": 120,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "buildMuscle",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 3,
+        "hard": 0,
+        "minutes": 120,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "generalFitness",
+      "json": {
+        "focus": "beginner",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "all",
+      "mix": {
+        "easy": 4,
+        "hard": 0,
+        "minutes": 120,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "generalFitness",
+      "json": {
+        "focus": "beginner",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "none",
+      "mix": {
+        "easy": 4,
+        "hard": 0,
+        "minutes": 120,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "generalFitness",
+      "json": {
+        "focus": "beginner",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "last week only",
+      "mix": {
+        "easy": 4,
+        "hard": 0,
+        "minutes": 120,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "generalFitness",
+      "json": {
+        "focus": "beginner",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 4,
+        "hard": 0,
+        "minutes": 120,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 120,
+      "target_deload": 90
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 30,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": false, "minutes": 30 }
+      },
+      "log": "all",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 30,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": 30,
+      "target_deload": 23
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 30,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": false, "minutes": 30 }
+      },
+      "log": "none",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 30,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 30,
+      "target_deload": 23
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 30,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": false, "minutes": 30 }
+      },
+      "log": "last week only",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 30,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 30,
+      "target_deload": 23
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 30,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": false, "minutes": 30 }
+      },
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 30,
+        "after_lifting": 30,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": 30,
+      "target_deload": 23
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "all",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 0,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 3,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 1, "minutes": 25, "meters": 5000 },
+      "target": null,
+      "target_deload": null
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "none",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 0,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": null,
+      "target_deload": null
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "last week only",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 0,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 1,
+        "easy_start": false
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": null,
+      "target_deload": null
+    },
+    {
+      "goal": "loseFat",
+      "json": {
+        "focus": "keepFit",
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "log": "three weeks ago",
+      "mix": {
+        "easy": 0,
+        "hard": 0,
+        "minutes": 0,
+        "after_lifting": 0,
+        "session": 30,
+        "weeks_before": 0,
+        "easy_start": true
+      },
+      "done": { "easy": 0, "hard": 0, "minutes": 0, "meters": 0 },
+      "target": null,
+      "target_deload": null
+    }
+  ]
+}

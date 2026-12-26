@@ -1,0 +1,309 @@
+{
+  "about": "Shared cases of planned cardio: the ways to do cardio with what each is logged with, what an activity is planned as, the session it starts as, and which cardio fulfils it. The app is the reference (app/lib/domain/cardio/cardio_modality.dart, cardio_catalogue.dart, app/lib/domain/week_planner: activity_picks.dart, planned_session.dart activityCardio, week_progress.dart fulfils); the API keeps a copy (api/src/engine/cardio) and must agree. Read by app/test/domain/cardio/cardio_plan_shared_test.dart and api/src/features/cardio/cardio-plan.shared.test.ts.",
+  "catalogue": [
+    {
+      "id": "run",
+      "exercise": "lib.0685",
+      "distance": true,
+      "metrics": ["cadence", "heartRate", "calories"],
+      "equipment": []
+    },
+    {
+      "id": "treadmill",
+      "exercise": "lib.cardio-treadmill",
+      "distance": true,
+      "metrics": ["incline", "cadence", "heartRate", "calories"],
+      "equipment": ["treadmill"]
+    },
+    {
+      "id": "rowing",
+      "exercise": "lib.cardio-rowing",
+      "distance": true,
+      "metrics": ["level", "strokeRate", "heartRate", "calories"],
+      "equipment": ["rowing-machine"]
+    },
+    {
+      "id": "bike",
+      "exercise": "lib.cardio-bike",
+      "distance": true,
+      "metrics": ["level", "cadence", "heartRate", "calories"],
+      "equipment": ["stationary-bike", "spin-bike", "recumbent-bike"]
+    },
+    {
+      "id": "air-bike",
+      "exercise": "lib.cardio-air-bike",
+      "distance": true,
+      "metrics": ["level", "heartRate", "calories"],
+      "equipment": ["air-bike"]
+    },
+    {
+      "id": "elliptical",
+      "exercise": "lib.cardio-elliptical",
+      "distance": true,
+      "metrics": ["level", "heartRate", "calories"],
+      "equipment": ["elliptical"]
+    },
+    {
+      "id": "stairs",
+      "exercise": "lib.cardio-stairs",
+      "distance": false,
+      "metrics": ["level", "heartRate", "calories"],
+      "equipment": ["stair-climber"]
+    },
+    {
+      "id": "ski-erg",
+      "exercise": "lib.cardio-ski-erg",
+      "distance": true,
+      "metrics": ["strokeRate", "heartRate", "calories"],
+      "equipment": ["ski-erg"]
+    },
+    {
+      "id": "jump-rope",
+      "exercise": "lib.2612",
+      "distance": false,
+      "metrics": ["cadence", "heartRate", "calories"],
+      "equipment": ["jump-rope"]
+    },
+    {
+      "id": "walk",
+      "exercise": "lib.cardio-walk",
+      "distance": true,
+      "metrics": ["incline", "heartRate", "calories"],
+      "equipment": []
+    },
+    {
+      "id": "swim",
+      "exercise": "lib.cardio-swim",
+      "distance": true,
+      "metrics": ["stroke", "poolLength", "laps", "heartRate", "calories"],
+      "equipment": ["pool"]
+    },
+    {
+      "id": "cycle",
+      "exercise": "lib.cardio-cycle",
+      "distance": true,
+      "metrics": ["elevation", "cadence", "heartRate", "calories"],
+      "equipment": []
+    },
+    {
+      "id": "hike",
+      "exercise": "lib.cardio-hike",
+      "distance": true,
+      "metrics": ["elevation", "heartRate", "calories"],
+      "equipment": []
+    },
+    {
+      "id": "other",
+      "exercise": "lib.cardio-other",
+      "distance": false,
+      "metrics": ["effort", "heartRate", "calories"],
+      "equipment": []
+    }
+  ],
+  "picks": [
+    { "modality": "run", "planned": { "type": "run" } },
+    { "modality": "treadmill", "planned": { "type": "run", "modality": "treadmill" } },
+    { "modality": "rowing", "planned": { "type": "sport", "modality": "rowing" } },
+    { "modality": "bike", "planned": { "type": "ride", "modality": "bike" } },
+    { "modality": "air-bike", "planned": { "type": "ride", "modality": "air-bike" } },
+    { "modality": "elliptical", "planned": { "type": "sport", "modality": "elliptical" } },
+    { "modality": "stairs", "planned": { "type": "sport", "modality": "stairs" } },
+    { "modality": "ski-erg", "planned": { "type": "sport", "modality": "ski-erg" } },
+    { "modality": "jump-rope", "planned": { "type": "sport", "modality": "jump-rope" } },
+    { "modality": "walk", "planned": { "type": "hike", "modality": "walk" } },
+    { "modality": "swim", "planned": { "type": "swim" } },
+    { "modality": "cycle", "planned": { "type": "ride" } },
+    { "modality": "hike", "planned": { "type": "hike" } }
+  ],
+  "starts_as": [
+    {
+      "activity": { "type": "run", "effort": "moderate" },
+      "minutes": null,
+      "cardio": { "modality": "run", "type": "easy" }
+    },
+    {
+      "activity": { "type": "run", "effort": "easy" },
+      "minutes": 30,
+      "cardio": { "modality": "run", "type": "easy" }
+    },
+    {
+      "activity": { "type": "run", "effort": "moderate" },
+      "minutes": 60,
+      "cardio": { "modality": "run", "type": "long" }
+    },
+    {
+      "activity": { "type": "run", "effort": "moderate", "distanceKm": 5 },
+      "minutes": null,
+      "cardio": { "modality": "run", "type": "easy" }
+    },
+    {
+      "activity": { "type": "run", "effort": "moderate", "distanceKm": 12 },
+      "minutes": null,
+      "cardio": { "modality": "run", "type": "long" }
+    },
+    {
+      "activity": { "type": "run", "effort": "moderate", "distanceKm": 12 },
+      "minutes": 45,
+      "cardio": { "modality": "run", "type": "long" }
+    },
+    {
+      "activity": { "type": "run", "effort": "hard" },
+      "minutes": 75,
+      "cardio": { "modality": "run", "type": "tempo" }
+    },
+    {
+      "activity": { "type": "run", "effort": "easy", "modality": "treadmill" },
+      "minutes": 40,
+      "cardio": { "modality": "treadmill", "type": "easy" }
+    },
+    {
+      "activity": {
+        "type": "run",
+        "effort": "moderate",
+        "modality": "treadmill",
+        "distanceKm": 10.5
+      },
+      "minutes": null,
+      "cardio": { "modality": "treadmill", "type": "long" }
+    },
+    {
+      "activity": { "type": "ride", "effort": "moderate" },
+      "minutes": null,
+      "cardio": { "modality": "cycle", "type": "easy" }
+    },
+    {
+      "activity": { "type": "ride", "effort": "moderate", "distanceKm": 40 },
+      "minutes": null,
+      "cardio": { "modality": "cycle", "type": "long" }
+    },
+    {
+      "activity": { "type": "ride", "effort": "moderate", "distanceKm": 20 },
+      "minutes": 50,
+      "cardio": { "modality": "cycle", "type": "easy" }
+    },
+    {
+      "activity": { "type": "ride", "effort": "hard", "modality": "bike" },
+      "minutes": 30,
+      "cardio": { "modality": "bike", "type": "tempo" }
+    },
+    {
+      "activity": {
+        "type": "ride",
+        "effort": "moderate",
+        "modality": "air-bike",
+        "distanceKm": 10
+      },
+      "minutes": null,
+      "cardio": { "modality": "air-bike", "type": "easy" }
+    },
+    {
+      "activity": { "type": "swim", "effort": "moderate", "distanceKm": 1.5 },
+      "minutes": null,
+      "cardio": { "modality": "swim", "type": "easy" }
+    },
+    {
+      "activity": { "type": "swim", "effort": "moderate", "distanceKm": 3 },
+      "minutes": null,
+      "cardio": { "modality": "swim", "type": "long" }
+    },
+    {
+      "activity": { "type": "hike", "effort": "moderate" },
+      "minutes": null,
+      "cardio": { "modality": "hike", "type": "easy" }
+    },
+    {
+      "activity": { "type": "hike", "effort": "moderate", "distanceKm": 8 },
+      "minutes": null,
+      "cardio": { "modality": "hike", "type": "long" }
+    },
+    {
+      "activity": { "type": "hike", "effort": "moderate", "modality": "walk", "distanceKm": 4 },
+      "minutes": null,
+      "cardio": { "modality": "walk", "type": "easy" }
+    },
+    {
+      "activity": { "type": "sport", "effort": "moderate" },
+      "minutes": null,
+      "cardio": { "modality": "other", "type": "easy" }
+    },
+    {
+      "activity": { "type": "sport", "effort": "moderate" },
+      "minutes": 90,
+      "cardio": { "modality": "other", "type": "long" }
+    },
+    {
+      "activity": { "type": "sport", "effort": "easy", "modality": "rowing" },
+      "minutes": 25,
+      "cardio": { "modality": "rowing", "type": "easy" }
+    },
+    {
+      "activity": { "type": "sport", "effort": "moderate", "modality": "rowing", "distanceKm": 5 },
+      "minutes": null,
+      "cardio": { "modality": "rowing", "type": "easy" }
+    },
+    {
+      "activity": { "type": "sport", "effort": "moderate", "modality": "stairs" },
+      "minutes": 20,
+      "cardio": { "modality": "stairs", "type": "easy" }
+    },
+    {
+      "activity": { "type": "sport", "effort": "hard", "modality": "ski-erg" },
+      "minutes": 20,
+      "cardio": { "modality": "ski-erg", "type": "tempo" }
+    },
+    { "activity": { "type": "strength", "effort": "moderate" }, "minutes": 60, "cardio": null },
+    { "activity": { "type": "hardDay", "effort": "moderate" }, "minutes": 90, "cardio": null },
+    { "activity": { "type": "rest", "effort": "moderate" }, "minutes": null, "cardio": null },
+    {
+      "activity": { "type": "hardDay", "effort": "moderate", "modality": "run" },
+      "minutes": 90,
+      "cardio": null
+    }
+  ],
+  "fulfilled_by": [
+    { "type": "run", "by": ["run", "treadmill"] },
+    { "type": "ride", "by": ["bike", "air-bike", "cycle"] },
+    { "type": "swim", "by": ["swim"] },
+    { "type": "hike", "by": ["walk", "hike"] },
+    {
+      "type": "sport",
+      "by": [
+        "run",
+        "treadmill",
+        "rowing",
+        "bike",
+        "air-bike",
+        "elliptical",
+        "stairs",
+        "ski-erg",
+        "jump-rope",
+        "walk",
+        "swim",
+        "cycle",
+        "hike",
+        "other"
+      ]
+    },
+    {
+      "type": "hardDay",
+      "by": [
+        "run",
+        "treadmill",
+        "rowing",
+        "bike",
+        "air-bike",
+        "elliptical",
+        "stairs",
+        "ski-erg",
+        "jump-rope",
+        "walk",
+        "swim",
+        "cycle",
+        "hike",
+        "other"
+      ]
+    },
+    { "type": "strength", "by": [] },
+    { "type": "rest", "by": [] }
+  ]
+}

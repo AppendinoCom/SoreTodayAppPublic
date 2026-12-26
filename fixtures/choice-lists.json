@@ -1,0 +1,183 @@
+{
+  "about": "The lists a load is picked from, beside one being typed: the built-in ones, saved ones and the bands of a gym. app/lib/domain/choices/choice_presets.dart, app/lib/domain/bands/band_scale.dart, web/src/editor/choices.ts.",
+  "builtIn": {
+    "resistanceBands": {
+      "laterIs": "harder",
+      "values": [
+        { "label": "Yellow", "color": "#F9D648" },
+        { "label": "Red", "color": "#D94141" },
+        { "label": "Green", "color": "#3E9B4F" },
+        { "label": "Blue", "color": "#3C6FD1" },
+        { "label": "Black", "color": "#2B2B2B" },
+        { "label": "Purple", "color": "#7B4FC4" }
+      ]
+    },
+    "assistanceBands": {
+      "laterIs": "easier",
+      "values": [
+        { "label": "Yellow", "color": "#F9D648" },
+        { "label": "Red", "color": "#D94141" },
+        { "label": "Green", "color": "#3E9B4F" },
+        { "label": "Blue", "color": "#3C6FD1" },
+        { "label": "Black", "color": "#2B2B2B" },
+        { "label": "Purple", "color": "#7B4FC4" }
+      ]
+    }
+  },
+  "gymBands": {
+    "assistance": {
+      "source": "gymBands",
+      "band": "assistance",
+      "laterIs": "easier",
+      "values": [
+        { "label": "No band" },
+        { "label": "Yellow", "color": "#F9D648" },
+        { "label": "Red", "color": "#D94141" },
+        { "label": "Green", "color": "#3E9B4F" },
+        { "label": "Blue", "color": "#3C6FD1" },
+        { "label": "Black", "color": "#2B2B2B" },
+        { "label": "Purple", "color": "#7B4FC4" }
+      ]
+    },
+    "resistance": {
+      "source": "gymBands",
+      "band": "resistance",
+      "laterIs": "harder",
+      "values": [
+        { "label": "Yellow", "color": "#F9D648" },
+        { "label": "Red", "color": "#D94141" },
+        { "label": "Green", "color": "#3E9B4F" },
+        { "label": "Blue", "color": "#3C6FD1" },
+        { "label": "Black", "color": "#2B2B2B" },
+        { "label": "Purple", "color": "#7B4FC4" }
+      ]
+    }
+  },
+  "atGym": [
+    {
+      "name": "the bands of the gym, by name or colour, also under what they were called",
+      "list": {
+        "source": "gymBands",
+        "band": "resistance",
+        "target": "Light",
+        "laterIs": "harder",
+        "values": [{ "label": "Thin", "color": "#D94141", "aka": ["Easy"] }]
+      },
+      "bands": [
+        { "color": "#F9D648" },
+        { "color": "#D94141", "name": "Light" },
+        { "color": "#F9D648" }
+      ],
+      "then": {
+        "source": "gymBands",
+        "band": "resistance",
+        "target": "Light",
+        "laterIs": "harder",
+        "values": [
+          { "label": "Yellow", "color": "#F9D648" },
+          { "label": "Light", "color": "#D94141", "aka": ["Red", "Thin", "Easy"] },
+          { "label": "Yellow 2", "color": "#F9D648", "aka": ["Yellow"] }
+        ]
+      }
+    },
+    {
+      "name": "helping bands start with none, the hardest",
+      "list": { "source": "gymBands", "band": "assistance", "laterIs": "easier", "values": [] },
+      "bands": [{ "color": "#2B2B2B" }],
+      "then": {
+        "source": "gymBands",
+        "band": "assistance",
+        "laterIs": "easier",
+        "values": [{ "label": "No band" }, { "label": "Black", "color": "#2B2B2B" }]
+      }
+    },
+    {
+      "name": "plain colours where the gym lists no bands",
+      "list": { "source": "gymBands", "band": "resistance", "laterIs": "harder", "values": [] },
+      "bands": [],
+      "then": {
+        "source": "gymBands",
+        "band": "resistance",
+        "laterIs": "harder",
+        "values": [
+          { "label": "Yellow", "color": "#F9D648" },
+          { "label": "Red", "color": "#D94141" },
+          { "label": "Green", "color": "#3E9B4F" },
+          { "label": "Blue", "color": "#3C6FD1" },
+          { "label": "Black", "color": "#2B2B2B" },
+          { "label": "Purple", "color": "#7B4FC4" }
+        ]
+      }
+    },
+    {
+      "name": "a list of the plan's own stays as it is",
+      "list": { "laterIs": "easier", "values": [{ "label": "Pin 5" }] },
+      "bands": [{ "color": "#2B2B2B" }],
+      "then": { "laterIs": "easier", "values": [{ "label": "Pin 5" }] }
+    }
+  ],
+  "saved": [
+    {
+      "name": "a list is kept under its name, without former labels",
+      "before": [],
+      "save": {
+        "as": " Pull-up bands ",
+        "list": {
+          "laterIs": "easier",
+          "values": [
+            { "label": "Light", "color": "#F9D648", "aka": ["Yellow"] },
+            { "label": "Pin 5" }
+          ]
+        }
+      },
+      "then": [
+        {
+          "name": "Pull-up bands",
+          "laterIs": "easier",
+          "values": [{ "label": "Light", "color": "#F9D648" }, { "label": "Pin 5" }]
+        }
+      ]
+    },
+    {
+      "name": "the same name in other letters is replaced in its place",
+      "before": [
+        { "name": "Pins", "laterIs": "harder", "values": [{ "label": "Pin 1" }] },
+        {
+          "name": "Bands",
+          "laterIs": "harder",
+          "values": [{ "label": "Yellow", "color": "#F9D648" }]
+        }
+      ],
+      "save": { "as": "PINS", "list": { "laterIs": "harder", "values": [{ "label": "Pin 2" }] } },
+      "then": [
+        { "name": "PINS", "laterIs": "harder", "values": [{ "label": "Pin 2" }] },
+        {
+          "name": "Bands",
+          "laterIs": "harder",
+          "values": [{ "label": "Yellow", "color": "#F9D648" }]
+        }
+      ]
+    },
+    {
+      "name": "nothing is kept under no name",
+      "before": [
+        {
+          "name": "Bands",
+          "laterIs": "harder",
+          "values": [{ "label": "Yellow", "color": "#F9D648" }]
+        }
+      ],
+      "save": {
+        "as": "  ",
+        "list": { "laterIs": "harder", "values": [{ "label": "Green", "color": "#3E9B4F" }] }
+      },
+      "then": [
+        {
+          "name": "Bands",
+          "laterIs": "harder",
+          "values": [{ "label": "Yellow", "color": "#F9D648" }]
+        }
+      ]
+    }
+  ]
+}

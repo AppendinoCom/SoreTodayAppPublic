@@ -1,0 +1,458 @@
+{
+  "algorithm": 3,
+  "sleep": 81,
+  "sleepNeeded": 506,
+  "readiness": 54,
+  "readinessBand": "moderate",
+  "bodySignalsOff": true,
+  "checkInAt": "2026-12-14T06:30:00.000Z",
+  "readinessDetails": {
+    "source": "both",
+    "confidence": "full",
+    "parts": [
+      {
+        "part": "hrv",
+        "points": 50.669,
+        "weight": 36,
+        "value": 58.5,
+        "from": "measured",
+        "kind": "sdnn",
+        "low": 56.11,
+        "high": 65.846
+      },
+      {
+        "part": "nightHr",
+        "points": 61.262,
+        "weight": 16,
+        "value": 53.4,
+        "from": "measured",
+        "kind": "night",
+        "low": 51.7,
+        "high": 54.7
+      },
+      {
+        "part": "sleep",
+        "points": 81,
+        "weight": 28,
+        "value": 81
+      },
+      {
+        "part": "body",
+        "points": 58.333,
+        "weight": 20
+      }
+    ],
+    "weighted": 62.389,
+    "warnings": [
+      {
+        "signal": "breathing",
+        "value": 17.4,
+        "fromMean": 3,
+        "points": 8,
+        "low": 14,
+        "high": 14.8
+      },
+      {
+        "signal": "temperature",
+        "value": 35.9,
+        "fromMean": -0.1,
+        "points": 0,
+        "low": 35.85,
+        "high": 36.15
+      },
+      {
+        "signal": "spo2",
+        "value": 96.5,
+        "fromMean": -0.205,
+        "points": 0,
+        "low": 96.205,
+        "high": 97.205
+      }
+    ],
+    "warningPoints": 8,
+    "level": "lighter",
+    "restFirst": true,
+    "line": "bodySignalsOff",
+    "lineFor": "Upper A"
+  },
+  "sleepDetails": {
+    "asleep": 402,
+    "needed": 505.775,
+    "band": "good",
+    "bedtime": 1394,
+    "wake": 371,
+    "usualBedtime": 1403,
+    "parts": [
+      {
+        "part": "timeAsleep",
+        "points": 58.893,
+        "weight": 30
+      },
+      {
+        "part": "efficiency",
+        "points": 92.442,
+        "weight": 15
+      },
+      {
+        "part": "continuity",
+        "points": 100,
+        "weight": 10
+      },
+      {
+        "part": "deep",
+        "points": 75.91,
+        "weight": 12.5
+      },
+      {
+        "part": "rem",
+        "points": 83.004,
+        "weight": 12.5
+      },
+      {
+        "part": "heartRateDip",
+        "points": 100,
+        "weight": 10
+      },
+      {
+        "part": "bedtime",
+        "points": 92.5,
+        "weight": 10
+      }
+    ],
+    "deepTarget": 76.406,
+    "remTarget": 101.2,
+    "bank": -153,
+    "bankNights": [
+      {
+        "minutes": -78,
+        "weight": 1.0
+      },
+      {
+        "minutes": -38,
+        "weight": 0.85
+      },
+      {
+        "minutes": -26,
+        "weight": 0.7
+      },
+      {
+        "minutes": -14,
+        "weight": 0.55
+      },
+      {
+        "minutes": -2,
+        "weight": 0.4
+      },
+      {
+        "minutes": -50,
+        "weight": 0.25
+      },
+      {
+        "minutes": -38,
+        "weight": 0.1
+      }
+    ],
+    "tonight": {
+      "needed": 527,
+      "goal": 480,
+      "training": 8.525,
+      "trainingPoints": 34.1,
+      "payback": 38.325,
+      "debt": 153.3
+    }
+  },
+  "strain": {
+    "value": 57,
+    "lifting": 16.5,
+    "cardio": 17.6,
+    "usualDay": 34.1,
+    "usualDayReads": 57,
+    "target": {
+      "low": 40,
+      "high": 60
+    },
+    "planned": 72,
+    "sessions": [
+      {
+        "workout": "workout-0",
+        "hardSets": 5,
+        "easySets": 1,
+        "lifting": 16.5,
+        "cardio": [
+          {
+            "exercise": "running",
+            "points": 17.6,
+            "minutes": 20,
+            "zones": [1, 9, 7, 3, 0]
+          }
+        ]
+      }
+    ]
+  },
+  "load": {
+    "status": "steady",
+    "lifting": 84,
+    "cardio": 37.6,
+    "usual": 113.017,
+    "ratio": 1.076,
+    "weeks": [
+      {
+        "lifting": 67.5,
+        "cardio": 37.6
+      },
+      {
+        "lifting": 90,
+        "cardio": 37.6
+      },
+      {
+        "lifting": 67.5,
+        "cardio": 17.6
+      },
+      {
+        "lifting": 96,
+        "cardio": 37.6
+      },
+      {
+        "lifting": 67.5,
+        "cardio": 37.6
+      },
+      {
+        "lifting": 84,
+        "cardio": 37.6
+      }
+    ]
+  },
+  "energy": {
+    "wokeAt": "2026-12-14T05:15:00.000Z",
+    "strain": 57,
+    "trainingPoints": 25.65,
+    "stress": 3,
+    "stressPoints": 4,
+    "course": [
+      {
+        "after": 0,
+        "value": 24
+      },
+      {
+        "after": 501,
+        "value": 23
+      },
+      {
+        "after": 525,
+        "value": 22
+      },
+      {
+        "after": 549,
+        "value": 21
+      },
+      {
+        "after": 573,
+        "value": 20
+      },
+      {
+        "after": 597,
+        "value": 19
+      },
+      {
+        "after": 621,
+        "value": 18
+      },
+      {
+        "after": 645,
+        "value": 17
+      },
+      {
+        "after": 669,
+        "value": 16
+      },
+      {
+        "after": 693,
+        "value": 15
+      },
+      {
+        "after": 717,
+        "value": 14
+      },
+      {
+        "after": 741,
+        "value": 13
+      },
+      {
+        "after": 765,
+        "value": 12
+      },
+      {
+        "after": 789,
+        "value": 11
+      },
+      {
+        "after": 813,
+        "value": 10
+      },
+      {
+        "after": 837,
+        "value": 9
+      },
+      {
+        "after": 861,
+        "value": 8
+      },
+      {
+        "after": 885,
+        "value": 7
+      },
+      {
+        "after": 909,
+        "value": 6
+      },
+      {
+        "after": 933,
+        "value": 5
+      },
+      {
+        "after": 957,
+        "value": 4
+      },
+      {
+        "after": 981,
+        "value": 3
+      },
+      {
+        "after": 1005,
+        "value": 2
+      },
+      {
+        "after": 1029,
+        "value": 1
+      },
+      {
+        "after": 1053,
+        "value": 0
+      }
+    ],
+    "tonight": 0,
+    "tonightStrain": 72,
+    "bedtime": "2026-12-14T22:20:00.000Z"
+  },
+  "markers": {
+    "hrv": {
+      "value": 58.5,
+      "kind": "sdnn",
+      "average": 60.429,
+      "low": 56.11,
+      "high": 65.846
+    },
+    "nightHr": {
+      "value": 53.4,
+      "kind": "night",
+      "average": 53.229,
+      "low": 51.7,
+      "high": 54.7
+    },
+    "breathing": {
+      "value": 17.4,
+      "average": 14.829,
+      "low": 14,
+      "high": 14.8,
+      "mark": "worse"
+    },
+    "spo2": {
+      "value": 96.5,
+      "average": 96.671,
+      "low": 96.205,
+      "high": 97.205
+    },
+    "temperature": {
+      "value": 35.9,
+      "kind": "celsius",
+      "average": 35.986,
+      "low": 35.85,
+      "high": 36.15
+    },
+    "timeAsleep": {
+      "value": 402,
+      "average": 444.857,
+      "low": 455.198,
+      "high": 632.219,
+      "mark": "worse",
+      "needed": 505.775
+    },
+    "vo2max": {
+      "value": 44.2,
+      "average": 44.2
+    },
+    "steps": {
+      "value": 7200,
+      "average": 8142.857
+    },
+    "activeEnergy": {
+      "value": 420,
+      "average": 467.143
+    }
+  },
+  "normals": {
+    "readiness": {
+      "low": 66.419,
+      "high": 77.509
+    },
+    "sleep": {
+      "low": 85.9,
+      "high": 90.742
+    },
+    "after": {
+      "readiness": {
+        "low": 65.025,
+        "high": 77.903
+      },
+      "sleep": {
+        "low": 85.248,
+        "high": 90.752
+      }
+    }
+  },
+  "age": {
+    "age": 36,
+    "estimate": 31.3,
+    "years": -4.66,
+    "nights": 30,
+    "heartDays": 30,
+    "checkIns": 21,
+    "factors": [
+      {
+        "factor": "activity",
+        "years": -1.5,
+        "input": 210
+      },
+      {
+        "factor": "nightHr",
+        "years": -1.31,
+        "input": 53.247
+      },
+      {
+        "factor": "strength",
+        "years": -1.0,
+        "input": 3.5
+      },
+      {
+        "factor": "sleep",
+        "years": -0.6,
+        "input": 7.551
+      },
+      {
+        "factor": "hrv",
+        "years": -0.45,
+        "input": 60.633,
+        "expected": 53.2
+      },
+      {
+        "factor": "stress",
+        "years": 0.2,
+        "input": 2.048
+      }
+    ]
+  },
+  "heartZones": {
+    "lowers": [131, 144, 157, 170],
+    "from": "reserve"
+  }
+}

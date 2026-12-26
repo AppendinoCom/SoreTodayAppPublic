@@ -1,0 +1,371 @@
+{
+  "about": "Skipping days of a program run and the leftover of a week (ADR 0007). A run holds skipped days per cycle; up next steps over them; a week begun in an earlier calendar week of the lifter and not finished is a leftover once a new calendar week starts. Positions read week/day. The app is the reference (app/lib/domain/run/run_progress.dart, week_leftover.dart, leftover_behavior.dart); the API keeps a copy (api/src/engine/plan/run-position.ts, week-leftover.ts). A case may bring its own `program`. Read by app/test/domain/run/program_skip_shared_test.dart and api/src/features/plan/program-skip.shared.test.ts.",
+  "program": {
+    "id": "p",
+    "name": "Four a week",
+    "days": [
+      { "id": "d1", "name": "Day 1", "slots": [{ "id": "d1.a", "exercise": "bench" }] },
+      { "id": "d2", "name": "Day 2", "slots": [{ "id": "d2.a", "exercise": "squat" }] },
+      { "id": "d3", "name": "Day 3", "slots": [{ "id": "d3.a", "exercise": "press" }] },
+      { "id": "d4", "name": "Day 4", "slots": [{ "id": "d4.a", "exercise": "deadlift" }] }
+    ],
+    "weeks": [{}, {}, {}]
+  },
+  "cases": [
+    {
+      "name": "the owner's week: three days last week, the fourth left on Monday",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-17T17:00:00Z", "day": "1/d3" }
+      ],
+      "skipped": [],
+      "next": "1/d4",
+      "status": { "1/d3": "done", "1/d4": "up_next", "2/d1": "planned" },
+      "leftover": { "week": 1, "days": ["1/d4"], "nextWeekDay": "2/d1" }
+    },
+    {
+      "name": "skipping the leftover starts the next week",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-17T17:00:00Z", "day": "1/d3" }
+      ],
+      "skipped": [{ "cycle": 1, "day": "1/d4" }],
+      "next": "2/d1",
+      "status": { "1/d4": "skipped", "2/d1": "up_next" },
+      "leftover": null
+    },
+    {
+      "name": "a day trained anyway is not skipped any more",
+      "now": "2026-12-21T19:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-17T17:00:00Z", "day": "1/d3" },
+        { "at": "2026-12-21T17:00:00Z", "day": "1/d4" }
+      ],
+      "skipped": [{ "cycle": 1, "day": "1/d4" }],
+      "next": "2/d1",
+      "status": { "1/d4": "done" },
+      "leftover": null
+    },
+    {
+      "name": "a skip of another cycle does not count",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-17T17:00:00Z", "day": "1/d3" }
+      ],
+      "skipped": [{ "cycle": 2, "day": "1/d4" }],
+      "next": "1/d4",
+      "status": { "1/d4": "up_next" },
+      "leftover": { "week": 1, "days": ["1/d4"], "nextWeekDay": "2/d1" }
+    },
+    {
+      "name": "a week begun in this calendar week leaves nothing over",
+      "now": "2026-12-23T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [{ "at": "2026-12-21T17:00:00Z", "day": "1/d1" }],
+      "skipped": [],
+      "next": "1/d2",
+      "status": { "1/d1": "done", "1/d2": "up_next" },
+      "leftover": null
+    },
+    {
+      "name": "a run never begun has no leftover",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [],
+      "skipped": [],
+      "next": "1/d1",
+      "status": { "1/d1": "up_next" },
+      "leftover": null
+    },
+    {
+      "name": "a late Sunday workout in CET is Monday, so the week began this week",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [{ "at": "2026-12-20T23:30:00Z", "day": "1/d1" }],
+      "skipped": [],
+      "next": "1/d2",
+      "status": { "1/d2": "up_next" },
+      "leftover": null
+    },
+    {
+      "name": "the same workout in UTC began the week on Sunday of last week",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 0,
+      "firstWeekday": 1,
+      "workouts": [{ "at": "2026-12-20T23:30:00Z", "day": "1/d1" }],
+      "skipped": [],
+      "next": "1/d2",
+      "status": { "1/d2": "up_next" },
+      "leftover": { "week": 1, "days": ["1/d2", "1/d3", "1/d4"], "nextWeekDay": "2/d1" }
+    },
+    {
+      "name": "weeks from Sunday: Sunday is already a new week",
+      "now": "2026-12-20T12:00:00Z",
+      "utcOffsetMinutes": 0,
+      "firstWeekday": 7,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-17T17:00:00Z", "day": "1/d3" }
+      ],
+      "skipped": [],
+      "next": "1/d4",
+      "status": { "1/d4": "up_next" },
+      "leftover": { "week": 1, "days": ["1/d4"], "nextWeekDay": "2/d1" }
+    },
+    {
+      "name": "the leftover lists a day left behind as well",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-16T17:00:00Z", "day": "1/d3" }
+      ],
+      "skipped": [],
+      "next": "1/d4",
+      "status": { "1/d2": "planned", "1/d4": "up_next" },
+      "leftover": { "week": 1, "days": ["1/d2", "1/d4"], "nextWeekDay": "2/d1" }
+    },
+    {
+      "name": "a skipped day in the middle of a week is stepped over",
+      "now": "2026-12-21T19:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [{ "at": "2026-12-21T17:00:00Z", "day": "1/d1" }],
+      "skipped": [{ "cycle": 1, "day": "1/d2" }],
+      "next": "1/d3",
+      "status": { "1/d2": "skipped", "1/d3": "up_next" },
+      "leftover": null
+    },
+    {
+      "name": "skipping the first day of a run",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [],
+      "skipped": [{ "cycle": 1, "day": "1/d1" }],
+      "next": "1/d2",
+      "status": { "1/d1": "skipped", "1/d2": "up_next" },
+      "leftover": null
+    },
+    {
+      "name": "a day begun and skipped reads skipped, and the run goes on",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2", "done": false }
+      ],
+      "skipped": [{ "cycle": 1, "day": "1/d2" }],
+      "next": "1/d3",
+      "status": { "1/d2": "skipped", "1/d3": "up_next" },
+      "leftover": { "week": 1, "days": ["1/d3", "1/d4"], "nextWeekDay": "2/d1" }
+    },
+    {
+      "name": "skipping the rest of the last week ends the cycle",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "weeks": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-17T17:00:00Z", "day": "1/d3" }
+      ],
+      "skipped": [{ "cycle": 1, "day": "1/d4" }],
+      "next": null,
+      "status": { "1/d4": "skipped" },
+      "leftover": null
+    },
+    {
+      "name": "the last week's leftover leads nowhere",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "weeks": 1,
+      "workouts": [
+        { "at": "2026-12-14T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-15T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-17T17:00:00Z", "day": "1/d3" }
+      ],
+      "skipped": [],
+      "next": "1/d4",
+      "status": { "1/d4": "up_next" },
+      "leftover": { "week": 1, "days": ["1/d4"], "nextWeekDay": null }
+    },
+    {
+      "name": "a day the week gives nothing to do is stepped over",
+      "now": "2026-12-15T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "program": {
+        "id": "p",
+        "name": "A week with a day off",
+        "days": [
+          { "id": "d1", "name": "Day 1", "slots": [{ "id": "d1.a", "exercise": "bench" }] },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [{ "id": "d2.a", "exercise": "squat", "weeks": [1, 3] }]
+          },
+          { "id": "rest", "name": "Rest" },
+          { "id": "d4", "name": "Day 4", "slots": [{ "id": "d4.a", "exercise": "deadlift" }] }
+        ],
+        "weeks": [{}, {}, {}]
+      },
+      "workouts": [
+        { "at": "2026-12-07T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-08T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-10T17:00:00Z", "day": "1/d4" },
+        { "at": "2026-12-14T17:00:00Z", "day": "2/d1" }
+      ],
+      "skipped": [],
+      "next": "2/d4",
+      "status": {
+        "1/d2": "done",
+        "2/d2": "rest",
+        "2/rest": "rest",
+        "2/d4": "up_next",
+        "3/d2": "planned"
+      },
+      "leftover": null
+    },
+    {
+      "name": "a week is done without the day it gives nothing to do",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "program": {
+        "id": "p",
+        "name": "A week with a day off",
+        "days": [
+          { "id": "d1", "name": "Day 1", "slots": [{ "id": "d1.a", "exercise": "bench" }] },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [{ "id": "d2.a", "exercise": "squat", "weeks": [1, 3] }]
+          },
+          { "id": "rest", "name": "Rest" },
+          { "id": "d4", "name": "Day 4", "slots": [{ "id": "d4.a", "exercise": "deadlift" }] }
+        ],
+        "weeks": [{}, {}, {}]
+      },
+      "workouts": [
+        { "at": "2026-12-07T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-08T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-10T17:00:00Z", "day": "1/d4" },
+        { "at": "2026-12-14T17:00:00Z", "day": "2/d1" },
+        { "at": "2026-12-16T17:00:00Z", "day": "2/d4" }
+      ],
+      "skipped": [],
+      "next": "3/d1",
+      "status": { "2/d2": "rest", "3/d1": "up_next" },
+      "leftover": null
+    },
+    {
+      "name": "a day with nothing to do is no part of what a week has left",
+      "now": "2026-12-21T09:00:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "program": {
+        "id": "p",
+        "name": "A week with a day off",
+        "days": [
+          { "id": "d1", "name": "Day 1", "slots": [{ "id": "d1.a", "exercise": "bench" }] },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [{ "id": "d2.a", "exercise": "squat", "weeks": [1, 3] }]
+          },
+          { "id": "rest", "name": "Rest" },
+          { "id": "d4", "name": "Day 4", "slots": [{ "id": "d4.a", "exercise": "deadlift" }] }
+        ],
+        "weeks": [{}, {}, {}]
+      },
+      "workouts": [
+        { "at": "2026-12-07T17:00:00Z", "day": "1/d1" },
+        { "at": "2026-12-08T17:00:00Z", "day": "1/d2" },
+        { "at": "2026-12-10T17:00:00Z", "day": "1/d4" },
+        { "at": "2026-12-14T17:00:00Z", "day": "2/d1" }
+      ],
+      "skipped": [],
+      "next": "2/d4",
+      "status": { "2/d2": "rest", "2/d4": "up_next" },
+      "leftover": { "week": 2, "days": ["2/d4"], "nextWeekDay": "3/d1" }
+    }
+  ],
+  "prompts": {
+    "about": "What Today does about a leftover of situation p:1:1, by the setting program.weekLeftover and the answer in program.weekLeftoverAnswer, on 2026-12-21.",
+    "cases": [
+      { "leftover": false, "behavior": "ask", "answer": null, "prompt": "none" },
+      { "leftover": true, "behavior": "ask", "answer": null, "prompt": "ask" },
+      { "leftover": true, "behavior": null, "answer": null, "prompt": "ask" },
+      { "leftover": true, "behavior": "sometimes", "answer": null, "prompt": "ask" },
+      {
+        "leftover": true,
+        "behavior": "ask",
+        "answer": { "key": "p:1:1", "answer": "later", "day": "2026-12-21" },
+        "prompt": "none"
+      },
+      {
+        "leftover": true,
+        "behavior": "ask",
+        "answer": { "key": "p:1:1", "answer": "later", "day": "2026-12-20" },
+        "prompt": "ask"
+      },
+      {
+        "leftover": true,
+        "behavior": "ask",
+        "answer": { "key": "p:1:1", "answer": "carry_on", "day": "2026-12-14" },
+        "prompt": "none"
+      },
+      {
+        "leftover": true,
+        "behavior": "ask",
+        "answer": { "key": "p:1:2", "answer": "carry_on", "day": "2026-12-21" },
+        "prompt": "ask"
+      },
+      { "leftover": true, "behavior": "carry_on", "answer": null, "prompt": "carried_on" },
+      {
+        "leftover": true,
+        "behavior": "carry_on",
+        "answer": { "key": "p:1:1", "answer": "carry_on", "day": "2026-12-21" },
+        "prompt": "none"
+      },
+      { "leftover": true, "behavior": "next_week", "answer": null, "prompt": "skip_rest" },
+      {
+        "leftover": true,
+        "behavior": "next_week",
+        "answer": { "key": "p:1:1", "answer": "carry_on", "day": "2026-12-21" },
+        "prompt": "none"
+      },
+      {
+        "leftover": true,
+        "behavior": "next_week",
+        "answer": { "key": "p:1:1", "answer": "later", "day": "2026-12-21" },
+        "prompt": "skip_rest"
+      }
+    ]
+  }
+}

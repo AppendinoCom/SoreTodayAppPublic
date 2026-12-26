@@ -1,0 +1,107 @@
+{
+  "about": "What easing for the day's Readiness changed in the cardio of a workout: the app's cardioEaseChangeOf, read by the app and the API. `slots` are the workout's slots as they are trained now, `cardio` the set lists its mark keeps from before, by slot id; expected is what the line about it names, or null.",
+  "cases": [
+    {
+      "name": "intervals became one steady part",
+      "slots": [
+        { "id": "a", "exercise": "bench", "sets": [{ "x": 3, "reps": "8" }] },
+        {
+          "id": "run",
+          "exercise": "running",
+          "input": "distance",
+          "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+          "sets": [
+            { "seconds": 420, "cardio": { "kind": "steady", "effort": 5 } },
+            { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 3 } }
+          ]
+        }
+      ],
+      "cardio": {
+        "run": {
+          "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+          "sets": [
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+            { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3, "block": 1 } },
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+            { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3, "block": 1 } },
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+            { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 3 } }
+          ],
+          "extensions": null
+        }
+      },
+      "expected": {
+        "intervals": { "rounds": 3, "seconds": 60 },
+        "secondsBefore": 300,
+        "secondsAfter": 420,
+        "zone": 2
+      }
+    },
+    {
+      "name": "an easy session only got shorter",
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "input": "distance",
+          "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+          "sets": [{ "seconds": 1560, "cardio": { "kind": "steady", "effort": 5 } }]
+        }
+      ],
+      "cardio": {
+        "run": {
+          "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+          "sets": [{ "seconds": 2100, "cardio": { "kind": "steady", "effort": 5 } }],
+          "extensions": null
+        }
+      },
+      "expected": {
+        "intervals": null,
+        "secondsBefore": 2100,
+        "secondsAfter": 1560,
+        "zone": 2
+      }
+    },
+    {
+      "name": "the lifter put it back by hand",
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "input": "distance",
+          "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+          "sets": [{ "seconds": 2100, "cardio": { "kind": "steady", "effort": 5 } }]
+        }
+      ],
+      "cardio": {
+        "run": {
+          "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+          "sets": [{ "seconds": 2100, "cardio": { "kind": "steady", "effort": 5 } }],
+          "extensions": null
+        }
+      },
+      "expected": null
+    },
+    {
+      "name": "plain sets of time name nothing",
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "input": "distance",
+          "sets": [{ "seconds": 900 }]
+        }
+      ],
+      "cardio": {
+        "run": { "warmups": null, "sets": [{ "seconds": 1200 }], "extensions": null }
+      },
+      "expected": null
+    },
+    {
+      "name": "no cardio was eased",
+      "slots": [{ "id": "a", "exercise": "bench", "sets": [{ "x": 3, "reps": "8" }] }],
+      "cardio": {},
+      "expected": null
+    }
+  ]
+}

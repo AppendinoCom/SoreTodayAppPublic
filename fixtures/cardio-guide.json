@@ -1,0 +1,377 @@
+{
+  "about": "A planned cardio session led part after part: how its stored sets are read (rounds, blocks, run/walk, goal) and what its clock says after each press. Times are in seconds from the start of the clock. `do` is what the lifter presses; `look` only looks: parts whose time is up end by themselves. Read by app/test/domain/cardio/cardio_guide_shared_test.dart, api/src/features/cardio/cardio-guide.shared.test.ts and web/src/live/cardio/partClock.shared.test.ts.",
+  "sessions": [
+    {
+      "name": "warm-up, three rounds, cool-down",
+      "sets": [
+        { "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } },
+        { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+        { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+        { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+        { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+        { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+        { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 3 } }
+      ],
+      "run_walk": false,
+      "goal": null,
+      "rounds": [null, [1, 3], [1, 3], [2, 3], [2, 3], [3, 3], null],
+      "blocks": [
+        [1, 3],
+        [2, 3],
+        [2, 3],
+        [2, 3],
+        [2, 3],
+        [2, 3],
+        [3, 3]
+      ],
+      "estimated": [300, 60, 90, 60, 90, 60, 300],
+      "clocks": [
+        {
+          "name": "timed parts end by themselves, looked at late too",
+          "steps": [
+            {
+              "at": 0,
+              "do": "look",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 0,
+                "left": 300,
+                "countdown": null,
+                "to_go": 960
+              }
+            },
+            {
+              "at": 0,
+              "do": "start",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 0,
+                "left": 300,
+                "countdown": null,
+                "to_go": 960
+              }
+            },
+            {
+              "at": 120,
+              "do": "look",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 120,
+                "left": 180,
+                "countdown": null,
+                "to_go": 840
+              }
+            },
+            {
+              "at": 297,
+              "do": "look",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 297,
+                "left": 3,
+                "countdown": 3,
+                "to_go": 663
+              }
+            },
+            {
+              "at": 400,
+              "do": "look",
+              "expect": {
+                "index": 2,
+                "done": [300, 60],
+                "elapsed": 400,
+                "left": 50,
+                "countdown": null,
+                "to_go": 560
+              }
+            },
+            {
+              "at": 958,
+              "do": "look",
+              "expect": {
+                "index": 6,
+                "done": [300, 60, 90, 60, 90, 60],
+                "elapsed": 958,
+                "left": 2,
+                "countdown": null,
+                "to_go": 2
+              }
+            },
+            {
+              "at": 5000,
+              "do": "look",
+              "expect": {
+                "index": 7,
+                "done": [300, 60, 90, 60, 90, 60, 300],
+                "elapsed": 5000,
+                "left": null,
+                "countdown": null,
+                "to_go": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "a pause is left out, next and finish end the part where it stands",
+          "steps": [
+            {
+              "at": 0,
+              "do": "start",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 0,
+                "left": 300,
+                "countdown": null,
+                "to_go": 960
+              }
+            },
+            {
+              "at": 100,
+              "do": "pause",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 100,
+                "left": 200,
+                "countdown": null,
+                "to_go": 860
+              }
+            },
+            {
+              "at": 700,
+              "do": "look",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 100,
+                "left": 200,
+                "countdown": null,
+                "to_go": 860
+              }
+            },
+            {
+              "at": 700,
+              "do": "resume",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 100,
+                "left": 200,
+                "countdown": null,
+                "to_go": 860
+              }
+            },
+            {
+              "at": 750,
+              "do": "next",
+              "expect": {
+                "index": 1,
+                "done": [150],
+                "elapsed": 150,
+                "left": 60,
+                "countdown": null,
+                "to_go": 660
+              }
+            },
+            {
+              "at": 830,
+              "do": "finish",
+              "expect": {
+                "index": 7,
+                "done": [150, 60, 20],
+                "elapsed": 230,
+                "left": null,
+                "countdown": null,
+                "to_go": null
+              }
+            },
+            {
+              "at": 900,
+              "do": "next",
+              "expect": {
+                "index": 7,
+                "done": [150, 60, 20],
+                "elapsed": 300,
+                "left": null,
+                "countdown": null,
+                "to_go": null
+              }
+            }
+          ]
+        },
+        {
+          "name": "finished while paused, it ends where it was paused",
+          "steps": [
+            {
+              "at": 0,
+              "do": "start",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 0,
+                "left": 300,
+                "countdown": null,
+                "to_go": 960
+              }
+            },
+            {
+              "at": 40,
+              "do": "pause",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 40,
+                "left": 260,
+                "countdown": null,
+                "to_go": 920
+              }
+            },
+            {
+              "at": 400,
+              "do": "finish",
+              "expect": {
+                "index": 7,
+                "done": [40],
+                "elapsed": 40,
+                "left": null,
+                "countdown": null,
+                "to_go": null
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "parts by distance wait for the lifter",
+      "sets": [
+        { "meters": 400, "cardio": { "kind": "work", "effort": 9, "pace": [230, 250] } },
+        { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2 } },
+        { "meters": 400, "cardio": { "kind": "work", "effort": 9, "pace": [230, 250] } },
+        { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2 } },
+        { "meters": 1000, "cardio": { "kind": "cooldown", "effort": 3 } }
+      ],
+      "run_walk": false,
+      "goal": null,
+      "rounds": [[1, 2], [1, 2], [2, 2], [2, 2], null],
+      "blocks": [
+        [1, 2],
+        [1, 2],
+        [1, 2],
+        [1, 2],
+        [2, 2]
+      ],
+      "estimated": [96, 90, 96, 90, 360],
+      "clocks": [
+        {
+          "name": "only pressing next ends the distance",
+          "steps": [
+            {
+              "at": 0,
+              "do": "start",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 0,
+                "left": null,
+                "countdown": null,
+                "to_go": 732
+              }
+            },
+            {
+              "at": 500,
+              "do": "look",
+              "expect": {
+                "index": 0,
+                "done": [],
+                "elapsed": 500,
+                "left": null,
+                "countdown": null,
+                "to_go": 732
+              }
+            },
+            {
+              "at": 501,
+              "do": "next",
+              "expect": {
+                "index": 1,
+                "done": [501],
+                "elapsed": 501,
+                "left": 90,
+                "countdown": null,
+                "to_go": 636
+              }
+            },
+            {
+              "at": 600,
+              "do": "look",
+              "expect": {
+                "index": 2,
+                "done": [501, 90],
+                "elapsed": 600,
+                "left": null,
+                "countdown": null,
+                "to_go": 546
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "runs between walks",
+      "sets": [
+        { "seconds": 120, "cardio": { "kind": "work", "effort": 5 } },
+        { "seconds": 60, "cardio": { "kind": "recovery", "effort": 2 } },
+        { "seconds": 120, "cardio": { "kind": "work", "effort": 5 } }
+      ],
+      "run_walk": true,
+      "goal": null,
+      "rounds": [
+        [1, 2],
+        [1, 2],
+        [2, 2]
+      ],
+      "blocks": [
+        [1, 1],
+        [1, 1],
+        [1, 1]
+      ],
+      "estimated": [120, 60, 120],
+      "clocks": []
+    }
+  ],
+  "goals": [
+    {
+      "name": "a time to reach",
+      "set": {
+        "seconds": 1800,
+        "cardio": { "kind": "steady", "effort": 4, "goal": { "kind": "time", "value": 1800 } }
+      },
+      "goal": { "kind": "time", "value": 1800 }
+    },
+    {
+      "name": "a distance to cover",
+      "set": {
+        "meters": 5000,
+        "cardio": { "kind": "steady", "effort": 4, "goal": { "kind": "distance", "value": 5000 } }
+      },
+      "goal": { "kind": "distance", "value": 5000 }
+    },
+    {
+      "name": "no goal",
+      "set": { "cardio": { "kind": "steady", "effort": 4, "goal": { "kind": "none" } } },
+      "goal": { "kind": "none", "value": null }
+    },
+    {
+      "name": "one part without a goal is a plain set",
+      "set": { "seconds": 1800, "cardio": { "kind": "steady", "effort": 4 } },
+      "goal": null
+    }
+  ]
+}

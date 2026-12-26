@@ -1,0 +1,311 @@
+{
+  "about": "How long a program day takes, in minutes rounded to five, and how many sets it counts. Read by app/test/domain/plan/day_estimate_shared_test.dart and api/src/features/stats/day-estimate.shared.test.ts.",
+  "cases": [
+    {
+      "name": "a rest day takes no time",
+      "slots": [],
+      "minutes": 0,
+      "sets": 0
+    },
+    {
+      "name": "sets, their rests and the setup, rounded to five",
+      "slots": [
+        {
+          "id": "squat",
+          "exercise": "squat",
+          "warmups": [
+            {
+              "x": 2,
+              "reps": "8-10",
+              "rest": 15
+            }
+          ],
+          "sets": [
+            {
+              "x": 2,
+              "reps": "6-8",
+              "rir": 1,
+              "rest": 180
+            },
+            {
+              "reps": "6-8",
+              "rir": 0,
+              "rest": 180
+            }
+          ],
+          "extensions": [
+            {
+              "x": 2,
+              "type": "drop",
+              "weightChange": "-25%"
+            }
+          ]
+        }
+      ],
+      "minutes": 15,
+      "sets": 5
+    },
+    {
+      "name": "the usual rest where the plan gives none",
+      "slots": [
+        {
+          "id": "curl",
+          "exercise": "curl",
+          "sets": [
+            {
+              "x": 4
+            }
+          ]
+        }
+      ],
+      "minutes": 10,
+      "sets": 4
+    },
+    {
+      "name": "a rest of nothing is no rest, not the usual one",
+      "slots": [
+        {
+          "id": "curl",
+          "exercise": "curl",
+          "sets": [
+            {
+              "x": 4,
+              "rest": 0
+            }
+          ]
+        }
+      ],
+      "minutes": 5,
+      "sets": 4
+    },
+    {
+      "name": "a hold as long as it says",
+      "slots": [
+        {
+          "id": "hang",
+          "exercise": "hang",
+          "extensions": [
+            {
+              "type": "hold",
+              "holdSeconds": 540
+            }
+          ]
+        }
+      ],
+      "minutes": 10,
+      "sets": 1
+    },
+    {
+      "name": "kinds mixed in one list, and several exercises",
+      "slots": [
+        {
+          "id": "row",
+          "exercise": "row",
+          "sets": [
+            {
+              "type": "warmup",
+              "reps": "10"
+            },
+            {
+              "reps": "8",
+              "rest": 90
+            },
+            {
+              "type": "partial",
+              "reps": "5"
+            },
+            {
+              "reps": "8",
+              "rest": 90
+            },
+            {
+              "type": "myoRep",
+              "reps": "4"
+            }
+          ]
+        },
+        {
+          "id": "press",
+          "exercise": "press",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8",
+              "rest": 150
+            }
+          ]
+        }
+      ],
+      "minutes": 20,
+      "sets": 7
+    },
+    {
+      "name": "a steady run lasts as long as it says",
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "input": "distance",
+          "sets": [
+            {
+              "seconds": 1800,
+              "cardio": {
+                "kind": "steady",
+                "effort": 5
+              }
+            }
+          ]
+        }
+      ],
+      "minutes": 30,
+      "sets": 0
+    },
+    {
+      "name": "the parts of an interval session follow one another",
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "input": "distance",
+          "sets": [
+            {
+              "seconds": 600,
+              "cardio": {
+                "kind": "warmup",
+                "effort": 5
+              }
+            },
+            {
+              "seconds": 240,
+              "cardio": {
+                "kind": "work",
+                "effort": 5
+              }
+            },
+            {
+              "seconds": 180,
+              "cardio": {
+                "kind": "recovery",
+                "effort": 5
+              }
+            },
+            {
+              "seconds": 240,
+              "cardio": {
+                "kind": "work",
+                "effort": 5
+              }
+            },
+            {
+              "seconds": 180,
+              "cardio": {
+                "kind": "recovery",
+                "effort": 5
+              }
+            },
+            {
+              "seconds": 300,
+              "cardio": {
+                "kind": "cooldown",
+                "effort": 5
+              }
+            }
+          ]
+        }
+      ],
+      "minutes": 30,
+      "sets": 0
+    },
+    {
+      "name": "a distance at its pace, and at six minutes a kilometre without one",
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "input": "distance",
+          "sets": [
+            {
+              "meters": 5000,
+              "cardio": {
+                "kind": "work",
+                "pace": [290, 310],
+                "effort": 5
+              }
+            },
+            {
+              "meters": 2500,
+              "cardio": {
+                "kind": "cooldown",
+                "effort": 5
+              }
+            }
+          ]
+        }
+      ],
+      "minutes": 40,
+      "sets": 0
+    },
+    {
+      "name": "lifting with an easy ride after it",
+      "slots": [
+        {
+          "id": "press",
+          "exercise": "press",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8",
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "bike",
+          "exercise": "bike",
+          "input": "distance",
+          "sets": [
+            {
+              "seconds": 900,
+              "cardio": {
+                "kind": "steady",
+                "effort": 5
+              }
+            }
+          ]
+        }
+      ],
+      "minutes": 25,
+      "sets": 3
+    },
+    {
+      "name": "a plain distance takes its time, a carry no less than a set",
+      "slots": [
+        {
+          "id": "row",
+          "exercise": "rower",
+          "input": "distance",
+          "sets": [
+            {
+              "meters": 5000,
+              "rest": 0
+            }
+          ]
+        },
+        {
+          "id": "carry",
+          "exercise": "carry",
+          "input": "distance",
+          "sets": [
+            {
+              "x": 4,
+              "meters": 40,
+              "rest": 60
+            }
+          ]
+        }
+      ],
+      "minutes": 40,
+      "sets": 5
+    }
+  ]
+}

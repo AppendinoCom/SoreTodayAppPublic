@@ -1,0 +1,1623 @@
+{
+  "about": "The routine a free workout amounts to and what is offered for it after the finish: `routineOfWorkout` and `hasOtherShape` of app/lib/domain/free_workout/free_plan.dart.",
+  "cases": [
+    {
+      "name": "trained as the routine says",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": null
+      }
+    },
+    {
+      "name": "other reps are no other shape",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "5"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "5"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": null
+      }
+    },
+    {
+      "name": "one more set",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 4,
+                  "reps": "8"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": "update"
+      }
+    },
+    {
+      "name": "another kind of set",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "partial"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "partial"
+                }
+              ]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": "update"
+      }
+    },
+    {
+      "name": "another order",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          },
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            },
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": "update"
+      }
+    },
+    {
+      "name": "another exercise done in a slot loses the note and the substitutes",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "dip",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 10,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "dip",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": "update"
+      }
+    },
+    {
+      "name": "the last exercise done in a slot counts",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "dip",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 10,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": null
+      }
+    },
+    {
+      "name": "a slot with nothing logged stays",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": null
+      }
+    },
+    {
+      "name": "one exercise fewer",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": "update"
+      }
+    },
+    {
+      "name": "trained without a plan",
+      "plan": null,
+      "stored": null,
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": null,
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": 20,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 7,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "run",
+          "slot": null,
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weightText": null,
+              "reps": null,
+              "meters": 5000
+            }
+          ]
+        },
+        {
+          "exercise": "band",
+          "slot": null,
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weightText": "Red",
+              "reps": 15,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "curl",
+          "slot": null,
+          "sets": []
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "n0",
+              "exercise": "press",
+              "warmups": [{}],
+              "sets": [
+                {
+                  "x": 2
+                }
+              ]
+            },
+            {
+              "id": "n1",
+              "exercise": "run",
+              "sets": [{}],
+              "input": "distance"
+            },
+            {
+              "id": "n2",
+              "exercise": "band",
+              "sets": [{}],
+              "input": "text"
+            }
+          ]
+        },
+        "offer": "save"
+      }
+    },
+    {
+      "name": "an exercise beside the plan",
+      "plan": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "stored": {
+        "id": "r",
+        "name": "Upper",
+        "progression": "linear",
+        "note": "Slowly",
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "press",
+            "note": "Pause",
+            "subs": ["dip"],
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop"
+              }
+            ]
+          }
+        ]
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weightText": null,
+              "reps": 8,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 40,
+              "weightText": null,
+              "reps": 10,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "curl",
+          "slot": null,
+          "sets": [
+            {
+              "type": "working",
+              "weight": 12,
+              "weightText": null,
+              "reps": 12,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine",
+          "slots": [
+            {
+              "id": "a",
+              "exercise": "press",
+              "warmups": [
+                {
+                  "x": 2
+                }
+              ],
+              "sets": [
+                {
+                  "x": 3,
+                  "reps": "8"
+                }
+              ],
+              "note": "Pause",
+              "subs": ["dip"]
+            },
+            {
+              "id": "b",
+              "exercise": "row",
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "10"
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "drop"
+                }
+              ]
+            },
+            {
+              "id": "n0",
+              "exercise": "curl",
+              "sets": [{}]
+            }
+          ],
+          "progression": "linear",
+          "note": "Slowly"
+        },
+        "offer": "update"
+      }
+    },
+    {
+      "name": "nothing at all",
+      "plan": null,
+      "stored": null,
+      "exercises": [],
+      "expected": {
+        "routine": {
+          "id": "new",
+          "name": "Mine"
+        },
+        "offer": null
+      }
+    }
+  ]
+}

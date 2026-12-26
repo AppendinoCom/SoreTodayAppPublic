@@ -1,0 +1,117 @@
+{
+  "about": "Which records each workout sets, per exercise. The app (app/lib/domain/stats/records.dart, recordsByWorkout) is the reference; the API's coach overview counts records with the same rule (api/src/engine/stats/records.ts). Sets: type, weight, reps, seconds, meters.",
+  "cases": [
+    {
+      "name": "the first session of an exercise sets nothing",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-01T09:00:00Z",
+          "exercises": [
+            { "exerciseId": "bench", "sets": [{ "type": "working", "weight": 80, "reps": 5 }] }
+          ]
+        }
+      ],
+      "expected": {}
+    },
+    {
+      "name": "a heavier set at the same reps beats every strength record",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-01T09:00:00Z",
+          "exercises": [
+            { "exerciseId": "bench", "sets": [{ "type": "working", "weight": 80, "reps": 5 }] }
+          ]
+        },
+        {
+          "id": "w2",
+          "startedAt": "2026-12-08T09:00:00Z",
+          "exercises": [
+            { "exerciseId": "bench", "sets": [{ "type": "working", "weight": 85, "reps": 5 }] }
+          ]
+        }
+      ],
+      "expected": { "w2": { "bench": ["oneRepMax", "reps", "volume", "weight"] } }
+    },
+    {
+      "name": "the same reps at a heavier weight is a reps record, a warm-up counts for nothing",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-01T09:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "sets": [
+                { "type": "working", "weight": 100, "reps": 8 },
+                { "type": "working", "weight": 60, "reps": 12 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "startedAt": "2026-12-08T09:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "sets": [
+                { "type": "warmup", "weight": 140, "reps": 15 },
+                { "type": "working", "weight": 70, "reps": 12 }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": { "w2": { "squat": ["reps"] } }
+    },
+    {
+      "name": "an exercise done twice in one workout counts as one session",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-01T09:00:00Z",
+          "exercises": [
+            { "exerciseId": "row", "sets": [{ "type": "working", "weight": 50, "reps": 10 }] }
+          ]
+        },
+        {
+          "id": "w2",
+          "startedAt": "2026-12-08T09:00:00Z",
+          "exercises": [
+            { "exerciseId": "row", "sets": [{ "type": "working", "weight": 40, "reps": 10 }] },
+            { "exerciseId": "row", "sets": [{ "type": "working", "weight": 40, "reps": 10 }] }
+          ]
+        }
+      ],
+      "expected": { "w2": { "row": ["volume"] } }
+    },
+    {
+      "name": "a longer, faster run beats distance, duration and pace",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-01T09:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "startedAt": "2026-12-08T09:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1900, "meters": 6000 }]
+            }
+          ]
+        }
+      ],
+      "expected": { "w2": { "run": ["distance", "duration", "pace"] } }
+    }
+  ]
+}

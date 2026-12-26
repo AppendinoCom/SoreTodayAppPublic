@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+api/openapi/openapi.json
+api/src/db/generated
+app/
+docs/
+db/
+*.md

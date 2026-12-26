@@ -1,0 +1,29 @@
+/* The page itself. Imported before desktop.css, which lays the page flat from lg up. */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)) fixed;
+  color: var(--tx);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Keyboard focus: one visible ring everywhere (docs/DESIGN_STANDARDS.md §4). */
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+/*
+ * A field shows focus by its border; the palette's field is the only thing in its dialog. A title
+ * takes the focus only to be read out.
+ */
+h1:focus-visible,
+.field:focus-visible,
+.field-bare:focus-visible {
+  outline: none;
+}

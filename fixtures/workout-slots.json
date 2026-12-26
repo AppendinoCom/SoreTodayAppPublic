@@ -1,0 +1,71 @@
+{
+  "about": "Which exercises of a workout's plan have nothing logged yet, and which rows are outside the plan: a row belongs to a slot by its slot id, never by its exercise. Read by the app (buildWorkoutSheets), the API and the web.",
+  "plan": [
+    {
+      "id": "s1",
+      "exercise": "bench"
+    },
+    {
+      "id": "s2",
+      "exercise": "row"
+    },
+    {
+      "id": "s3",
+      "exercise": "bench"
+    }
+  ],
+  "cases": [
+    {
+      "name": "nothing logged: every slot is open",
+      "rows": [],
+      "open": ["s1", "s2", "s3"],
+      "outside": []
+    },
+    {
+      "name": "a row of the slot closes it, not one of the same exercise elsewhere",
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1"
+        }
+      ],
+      "open": ["s2", "s3"],
+      "outside": []
+    },
+    {
+      "name": "a row without a slot is an exercise outside the plan, the slot stays open",
+      "rows": [
+        {
+          "exercise": "bench"
+        }
+      ],
+      "open": ["s1", "s2", "s3"],
+      "outside": ["bench"]
+    },
+    {
+      "name": "a slot swapped in the workout is not open",
+      "rows": [
+        {
+          "exercise": "pulldown",
+          "slot": "s2"
+        }
+      ],
+      "open": ["s1", "s3"],
+      "outside": []
+    },
+    {
+      "name": "the plan's exercise and one added",
+      "rows": [
+        {
+          "exercise": "row",
+          "slot": "s2"
+        },
+        {
+          "exercise": "curl"
+        }
+      ],
+      "open": ["s1", "s3"],
+      "outside": ["curl"]
+    }
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "about": "What stands in for an exercise of the bundled library (app/assets/library/exercises.json) in a gym, best first: app/lib/domain/gym/substitutes.dart, api/src/engine/library/substitutes.ts.",
+  "gyms": {
+    "any gym": null,
+    "home": ["dumbbell", "adjustable-bench", "pull-up-bar", "resistance-bands"],
+    "an older gym": ["barbell", "machine", "cable", "bench"],
+    "the body alone": ["exercise-mat"],
+    "racks and machines": [
+      "barbell",
+      "weight-plates",
+      "power-rack",
+      "flat-bench",
+      "leg-press",
+      "leg-extension",
+      "lat-pulldown",
+      "dual-cable",
+      "chest-press",
+      "kettlebell",
+      "stationary-bike"
+    ]
+  },
+  "trained": ["lib.0289", "machine-press", "lib.0577", "lib.0150"],
+  "own": [
+    {
+      "id": "machine-press",
+      "name": "Machine Press",
+      "muscles": ["Chest"],
+      "equipment": ["machine"],
+      "libraryId": "0577",
+      "source": "program"
+    },
+    {
+      "id": "band-chest-press",
+      "name": "Band Chest Press",
+      "muscles": ["Chest"],
+      "equipment": ["band"],
+      "source": "own"
+    },
+    {
+      "id": "my-row",
+      "name": "Old Row",
+      "muscles": ["Back"],
+      "equipment": ["cable"],
+      "source": "own",
+      "archived": true
+    },
+    {
+      "id": "mystery-raise",
+      "name": "Seal Raise",
+      "muscles": ["Shoulders"],
+      "source": "program"
+    }
+  ],
+  "cases": [
+    {
+      "of": "lib.0025",
+      "at": "any gym",
+      "best": ["lib.0289", "lib.0577", "machine-press", "lib.0047", "lib.0314", "lib.1274"]
+    },
+    {
+      "of": "lib.0025",
+      "at": "home",
+      "missing": ["barbell", "bench-press-station"],
+      "best": ["lib.0289", "lib.0314", "lib.1274", "lib.0321", "lib.0324", "lib.1624"]
+    },
+    {
+      "of": "lib.0025",
+      "at": "an older gym",
+      "missing": ["bench-press-station"],
+      "best": ["lib.0577", "machine-press", "lib.0662", "lib.0036", "lib.0151", "lib.0258"]
+    },
+    {
+      "of": "lib.0334",
+      "at": "any gym",
+      "best": ["lib.0376", "lib.0325", "lib.3542", "lib.3237", "lib.0396", "lib.0178"]
+    },
+    {
+      "of": "lib.0334",
+      "at": "an older gym",
+      "missing": ["dumbbell"],
+      "best": ["lib.0178", "lib.0584", "lib.0192", "lib.0091", "lib.3305", "lib.0120"]
+    },
+    {
+      "of": "lib.0334",
+      "at": "the body alone",
+      "missing": ["dumbbell"],
+      "best": []
+    },
+    {
+      "of": "lib.0652",
+      "at": "any gym",
+      "best": ["lib.1326", "lib.3418", "lib.0627", "lib.0678", "lib.1763", "lib.3019"]
+    },
+    {
+      "of": "lib.0652",
+      "at": "the body alone",
+      "missing": ["pull-up-bar"],
+      "best": ["lib.1355"]
+    },
+    {
+      "of": "lib.0652",
+      "at": "racks and machines",
+      "missing": ["pull-up-bar"],
+      "best": ["lib.3019", "lib.0150", "lib.0198", "lib.0579", "lib.1355", "lib.0073"]
+    },
+    {
+      "of": "lib.0585",
+      "at": "any gym",
+      "best": ["lib.3007", "lib.0739", "lib.0743", "lib.0770", "lib.0741", "lib.0042"]
+    },
+    {
+      "of": "lib.0585",
+      "at": "racks and machines",
+      "missing": [],
+      "best": ["lib.0739", "lib.0042", "lib.0043", "lib.0054", "lib.2368", "lib.1460"]
+    },
+    {
+      "of": "lib.0585",
+      "at": "home",
+      "missing": ["leg-extension"],
+      "best": ["lib.3007", "lib.1760", "lib.0336", "lib.0410", "lib.2368", "lib.1460"]
+    },
+    {
+      "of": "lib.0861",
+      "at": "any gym",
+      "best": ["lib.1350", "lib.0606", "lib.1324", "lib.0581", "lib.1313", "lib.1318"]
+    },
+    {
+      "of": "lib.0861",
+      "at": "home",
+      "missing": ["dual-cable"],
+      "best": ["lib.0293", "lib.0292", "lib.0499", "lib.0327", "lib.3166", "lib.2300"]
+    },
+    {
+      "of": "lib.0861",
+      "at": "an older gym",
+      "missing": [],
+      "best": ["lib.1350", "lib.0606", "lib.1324", "lib.0581", "lib.1313", "lib.1318"]
+    },
+    {
+      "of": "lib.0043",
+      "at": "any gym",
+      "best": ["lib.0042", "lib.1760", "lib.0413", "lib.0026", "lib.0046", "lib.0069"]
+    },
+    {
+      "of": "lib.0043",
+      "at": "an older gym",
+      "missing": ["squat-rack"],
+      "best": ["lib.0046", "lib.0739", "lib.0743", "lib.0053", "lib.1420", "lib.0127"]
+    },
+    {
+      "of": "lib.0043",
+      "at": "the body alone",
+      "missing": ["barbell", "squat-rack"],
+      "best": ["lib.3769", "lib.3119", "lib.1489", "lib.3132", "lib.1685", "lib.0514"]
+    },
+    {
+      "of": "lib.0739",
+      "at": "any gym",
+      "best": ["lib.0743", "lib.0770", "lib.0741", "lib.0042", "lib.0043", "lib.1760"]
+    },
+    {
+      "of": "lib.0739",
+      "at": "the body alone",
+      "missing": ["leg-press"],
+      "best": ["lib.3769", "lib.3119", "lib.1489", "lib.3132", "lib.1685", "lib.0514"]
+    },
+    {
+      "of": "lib.0739",
+      "at": "racks and machines",
+      "missing": [],
+      "best": ["lib.0042", "lib.0043", "lib.2287", "lib.2611", "lib.1425", "lib.0026"]
+    },
+    {
+      "of": "lib.0313",
+      "at": "any gym",
+      "best": ["lib.0031", "lib.0070", "lib.0294", "lib.0318", "lib.0447", "lib.0038"]
+    },
+    {
+      "of": "lib.0313",
+      "at": "racks and machines",
+      "missing": ["dumbbell"],
+      "best": ["lib.0031", "lib.0038", "lib.0080", "lib.2414", "lib.0636", "lib.0868"]
+    },
+    {
+      "of": "lib.0313",
+      "at": "home",
+      "missing": [],
+      "best": ["lib.0294", "lib.0318", "lib.0297", "lib.1664", "lib.0391", "lib.0439"]
+    },
+    {
+      "of": "lib.0201",
+      "at": "any gym",
+      "best": ["lib.0607", "lib.0860", "lib.0173", "lib.0061", "lib.0351", "lib.0200"]
+    },
+    {
+      "of": "lib.0201",
+      "at": "home",
+      "missing": ["dual-cable"],
+      "best": ["lib.0351", "lib.0333", "lib.0394", "lib.0420", "lib.0330", "lib.0373"]
+    },
+    {
+      "of": "lib.0201",
+      "at": "an older gym",
+      "missing": [],
+      "best": ["lib.0607", "lib.0860", "lib.0173", "lib.0061", "lib.0200", "lib.0152"]
+    },
+    {
+      "of": "lib.0472",
+      "at": "any gym",
+      "best": ["lib.0274", "lib.0276", "lib.0277", "lib.0872", "lib.0001", "lib.3016"]
+    },
+    {
+      "of": "lib.0472",
+      "at": "an older gym",
+      "missing": ["pull-up-bar"],
+      "best": ["lib.0274", "lib.0276", "lib.0277", "lib.0872", "lib.0001", "lib.3016"]
+    },
+    {
+      "of": "lib.0472",
+      "at": "the body alone",
+      "missing": ["pull-up-bar"],
+      "best": ["lib.0274", "lib.0276", "lib.0277", "lib.0872", "lib.0001", "lib.3016"]
+    },
+    {
+      "of": "lib.0085",
+      "at": "any gym",
+      "best": ["lib.1459", "lib.0044", "lib.0090", "lib.0116", "lib.0432", "lib.0434"]
+    },
+    {
+      "of": "lib.0085",
+      "at": "the body alone",
+      "missing": ["barbell"],
+      "best": ["lib.3193", "lib.0795", "lib.0555", "lib.0697", "lib.0016", "lib.0696"]
+    },
+    {
+      "of": "lib.0085",
+      "at": "racks and machines",
+      "missing": [],
+      "best": ["lib.0044", "lib.0090", "lib.0116", "lib.0115", "lib.0648", "lib.0535"]
+    },
+    {
+      "of": "lib.0594",
+      "at": "any gym",
+      "best": ["lib.0605", "lib.1383", "lib.2289", "lib.2315", "lib.0738", "lib.1375"]
+    },
+    {
+      "of": "lib.0594",
+      "at": "racks and machines",
+      "missing": ["seated-calf-raise"],
+      "best": ["lib.0605", "lib.2289", "lib.2315", "lib.0738", "lib.1375", "lib.1253"]
+    },
+    {
+      "of": "lib.0594",
+      "at": "home",
+      "missing": ["seated-calf-raise"],
+      "best": ["lib.1373", "lib.0417", "lib.1397", "lib.0284", "lib.1379", "lib.1490"]
+    },
+    {
+      "of": "lib.0188",
+      "at": "any gym",
+      "best": ["lib.0596", "lib.0155", "lib.0171", "lib.0179", "lib.0227", "lib.1270"]
+    },
+    {
+      "of": "lib.0188",
+      "at": "home",
+      "missing": ["cable-crossover"],
+      "best": ["lib.0308", "lib.0319", "lib.3234", "lib.0331", "lib.0302", "lib.0307"]
+    },
+    {
+      "of": "lib.0188",
+      "at": "an older gym",
+      "missing": [],
+      "best": ["lib.0596", "lib.0155", "lib.0171", "lib.0179", "lib.0227", "lib.1270"]
+    },
+    {
+      "of": "lib.2138",
+      "at": "any gym",
+      "best": [
+        "lib.cardio-air-bike",
+        "lib.cardio-elliptical",
+        "lib.cardio-rowing",
+        "lib.cardio-ski-erg",
+        "lib.cardio-stairs",
+        "lib.cardio-bike"
+      ]
+    },
+    {
+      "of": "lib.2138",
+      "at": "an older gym",
+      "missing": ["stationary-bike"],
+      "best": ["lib.3318", "lib.3655", "lib.3222", "lib.3220", "lib.3360", "lib.1160"]
+    },
+    {
+      "of": "lib.2138",
+      "at": "the body alone",
+      "missing": ["stationary-bike"],
+      "best": ["lib.3318", "lib.3655", "lib.3222", "lib.3220", "lib.3360", "lib.1160"]
+    },
+    {
+      "of": "lib.0383",
+      "at": "any gym",
+      "best": ["lib.0380", "lib.0386", "lib.0602", "lib.0378", "lib.0075", "lib.0076"]
+    },
+    {
+      "of": "lib.0383",
+      "at": "the body alone",
+      "missing": ["dumbbell"],
+      "best": []
+    },
+    {
+      "of": "lib.0383",
+      "at": "racks and machines",
+      "missing": ["dumbbell"],
+      "best": ["lib.0075", "lib.0076", "lib.0154", "lib.0240", "lib.0215", "lib.0225"]
+    },
+    {
+      "of": "lib.0095",
+      "at": "any gym",
+      "best": ["lib.0406", "lib.0329", "lib.0305", "lib.0304", "lib.0220", "lib.0604"]
+    },
+    {
+      "of": "lib.0095",
+      "at": "racks and machines",
+      "missing": [],
+      "best": ["lib.0220", "lib.0604", "lib.0580", "lib.1439", "lib.0548"]
+    },
+    {
+      "of": "lib.0095",
+      "at": "home",
+      "missing": ["barbell"],
+      "best": ["lib.0406", "lib.0329", "lib.0305", "lib.0304", "lib.1018", "lib.0688"]
+    },
+    {
+      "of": "lib.0814",
+      "at": "any gym",
+      "best": ["lib.0672", "lib.3287", "lib.1753", "lib.0812", "lib.0813", "lib.0639"]
+    },
+    {
+      "of": "lib.0814",
+      "at": "home",
+      "missing": ["dip-station"],
+      "best": ["lib.3287", "lib.1753", "lib.0129", "lib.0815", "lib.0830", "lib.1399"]
+    },
+    {
+      "of": "lib.0814",
+      "at": "an older gym",
+      "missing": ["dip-station"],
+      "best": ["lib.3287", "lib.1753", "lib.0129", "lib.0815", "lib.1399", "lib.1451"]
+    },
+    {
+      "of": "lib.0597",
+      "at": "any gym",
+      "best": ["lib.0710", "lib.1427", "lib.1774", "lib.3006"]
+    },
+    {
+      "of": "lib.0597",
+      "at": "an older gym",
+      "missing": [],
+      "best": ["lib.0710", "lib.1427", "lib.1774"]
+    },
+    {
+      "of": "lib.0597",
+      "at": "the body alone",
+      "missing": ["hip-abductor"],
+      "best": ["lib.0710", "lib.1427", "lib.1774"]
+    },
+    {
+      "of": "lib.0126",
+      "at": "any gym",
+      "best": ["lib.0455", "lib.1437", "lib.0082", "lib.0385", "lib.0125", "lib.0104"]
+    },
+    {
+      "of": "lib.0126",
+      "at": "the body alone",
+      "missing": ["barbell"],
+      "best": ["lib.1421"]
+    },
+    {
+      "of": "lib.0126",
+      "at": "racks and machines",
+      "missing": [],
+      "best": ["lib.0455", "lib.0082", "lib.0125", "lib.0104", "lib.0079", "lib.1411"]
+    },
+    {
+      "of": "lib.1460",
+      "at": "any gym",
+      "best": ["lib.2368", "lib.3470", "lib.0054", "lib.0336", "lib.0410", "lib.3582"]
+    },
+    {
+      "of": "lib.1460",
+      "at": "racks and machines",
+      "missing": [],
+      "best": ["lib.2368", "lib.3470", "lib.0054", "lib.3582", "lib.0114", "lib.1410"]
+    },
+    {
+      "of": "lib.1460",
+      "at": "home",
+      "missing": [],
+      "best": ["lib.2368", "lib.3470", "lib.0336", "lib.0410", "lib.3582", "lib.0431"]
+    },
+    {
+      "of": "mystery-raise",
+      "at": "any gym",
+      "best": ["lib.0178", "lib.0334", "lib.0584", "lib.0376", "lib.0325", "lib.3542"]
+    },
+    {
+      "of": "mystery-raise",
+      "at": "home",
+      "missing": [],
+      "best": ["lib.0334", "lib.0376", "lib.0325", "lib.3542", "lib.0396", "lib.1017"]
+    },
+    {
+      "of": "mystery-raise",
+      "at": "an older gym",
+      "missing": [],
+      "best": ["lib.0178", "lib.0584", "lib.0192", "lib.0091", "lib.0602", "lib.0603"]
+    },
+    {
+      "of": "machine-press",
+      "at": "any gym",
+      "best": ["lib.0577", "lib.0289", "lib.0151", "lib.0169", "lib.2144", "lib.1299"]
+    },
+    {
+      "of": "machine-press",
+      "at": "an older gym",
+      "missing": [],
+      "best": ["lib.0577", "lib.0151", "lib.0169", "lib.2144", "lib.1299", "lib.1301"]
+    },
+    {
+      "of": "machine-press",
+      "at": "the body alone",
+      "missing": ["machine"],
+      "best": ["lib.0662", "lib.0258", "lib.0493", "lib.3145", "lib.3216", "lib.1275"]
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "about": "How exercises are found and filed: app/lib/features/exercises/exercise_list_logic.dart and web/src/catalog/exerciseIndex.ts. With a query the order is each side's own, so ids are compared as a set.",
+  "words": [
+    ["Incline DB Curl", ["curl", "dumbbell", "incline"]],
+    ["dumbbell incline curls", ["curl", "dumbbell", "incline"]],
+    ["A1: Machine Hip Adduction (heavy)", ["adduction", "hip", "machine"]],
+    ["RDL w/ KB", ["deadlift", "kettlebell", "romanian"]],
+    ["Single-Arm Lat Pull Down", ["arm", "lat", "one", "pulldown"]],
+    ["EZ-Bar Skull Crushers", ["ezbar", "skullcrusher"]],
+    ["Lever Triceps Pressdowns", ["machine", "pushdown", "triceps"]],
+    ["Bench Press and Flyes of the Chest", ["bench", "chest", "fly", "press"]],
+    ["Ťažké Drepy", ["drepy", "tazke"]],
+    ["Crunches 2x", ["2x", "crunch"]]
+  ],
+  "exercises": [
+    {
+      "id": "lib.1",
+      "name": "Barbell Bench Press",
+      "muscles": ["Chest"],
+      "equipment": ["barbell"],
+      "source": "library",
+      "library_id": "1"
+    },
+    {
+      "id": "lib.2",
+      "name": "Dumbbell Biceps Curl",
+      "muscles": ["Biceps"],
+      "equipment": ["dumbbell"],
+      "source": "library",
+      "library_id": "2"
+    },
+    {
+      "id": "lib.3",
+      "name": "Pull-Up",
+      "muscles": ["Lats"],
+      "equipment": ["bodyweight", "pull-up-bar"],
+      "source": "library",
+      "library_id": "3"
+    },
+    {
+      "id": "lib.4",
+      "name": "Barbell Romanian Deadlift",
+      "muscles": ["Hamstrings"],
+      "equipment": ["barbell"],
+      "source": "library",
+      "library_id": "4"
+    },
+    {
+      "id": "lib.5",
+      "name": "Cable Row",
+      "muscles": ["Mid Back"],
+      "equipment": ["cable"],
+      "source": "library",
+      "library_id": "5"
+    },
+    {
+      "id": "bench",
+      "name": "Bench Press",
+      "muscles": ["Chest"],
+      "equipment": ["barbell"],
+      "source": "program",
+      "library_id": "1"
+    },
+    {
+      "id": "row",
+      "name": "Seated Row",
+      "muscles": ["back"],
+      "equipment": ["cable"],
+      "source": "program",
+      "library_id": "5"
+    },
+    {
+      "id": "loose",
+      "name": "Pullups",
+      "muscles": ["Lats", "Biceps"],
+      "equipment": ["bodyweight"],
+      "source": "program",
+      "library_id": "-"
+    },
+    {
+      "id": "own.1",
+      "name": "Žeriav",
+      "muscles": [],
+      "equipment": [],
+      "source": "own",
+      "library_id": null
+    },
+    {
+      "id": "own.2",
+      "name": "21s",
+      "muscles": ["Weak Point"],
+      "equipment": ["ez-bar"],
+      "source": "own",
+      "library_id": null
+    },
+    {
+      "id": "gone",
+      "name": "Abandoned",
+      "muscles": ["Chest"],
+      "equipment": [],
+      "source": "own",
+      "library_id": null,
+      "is_archived": true
+    }
+  ],
+  "cases": [
+    {
+      "name": "by letter, digits last, one that is of the library too once, archived ones never",
+      "groups": [
+        ["B", ["lib.4", "bench"]],
+        ["D", ["lib.2"]],
+        ["P", ["lib.3", "loose"]],
+        ["S", ["row"]],
+        ["Z", ["own.1"]],
+        ["#", ["own.2"]]
+      ]
+    },
+    {
+      "name": "a library exercise trained under its own name stays beside its twin",
+      "used": ["lib.1"],
+      "filter": { "muscles": ["Chest"] },
+      "groups": [["B", ["lib.1", "bench"]]]
+    },
+    {
+      "name": "by muscle, head to toe, unknown names after them, none last",
+      "grouping": "muscle",
+      "groups": [
+        ["Chest", ["bench"]],
+        ["Back", ["row"]],
+        ["Lats", ["lib.3", "loose"]],
+        ["Biceps", ["lib.2"]],
+        ["Hamstrings", ["lib.4"]],
+        ["Weak Point", ["own.2"]],
+        ["", ["own.1"]]
+      ]
+    },
+    {
+      "name": "a whole region finds its muscles, filed under what was asked for",
+      "filter": { "muscles": ["Back"] },
+      "grouping": "muscle",
+      "groups": [["Back", ["lib.3", "loose", "row"]]]
+    },
+    {
+      "name": "any of several muscles, each under the first one it answers to",
+      "filter": { "muscles": ["Biceps", "Lats"] },
+      "grouping": "muscle",
+      "groups": [
+        ["Lats", ["lib.3", "loose"]],
+        ["Biceps", ["lib.2"]]
+      ]
+    },
+    {
+      "name": "any of several pieces of equipment",
+      "filter": { "equipment": ["cable", "pull-up-bar"] },
+      "groups": [
+        ["P", ["lib.3"]],
+        ["S", ["row"]]
+      ]
+    },
+    {
+      "name": "used",
+      "used": ["loose", "lib.2"],
+      "filter": { "scope": "used" },
+      "groups": [
+        ["D", ["lib.2"]],
+        ["P", ["loose"]]
+      ]
+    },
+    {
+      "name": "mine",
+      "filter": { "scope": "mine" },
+      "groups": [
+        ["Z", ["own.1"]],
+        ["#", ["own.2"]]
+      ]
+    },
+    {
+      "name": "of the library, also where a program brought it, not one unpaired by hand",
+      "filter": { "scope": "library" },
+      "groups": [
+        ["B", ["lib.4", "bench"]],
+        ["D", ["lib.2"]],
+        ["P", ["lib.3"]],
+        ["S", ["row"]]
+      ]
+    },
+    { "name": "short names", "filter": { "query": "rdl" }, "groups": [["", ["lib.4"]]] },
+    {
+      "name": "words in any order and part of them",
+      "filter": { "query": "CURL dumb" },
+      "groups": [["", ["lib.2"]]]
+    },
+    {
+      "name": "other spellings of a joined word",
+      "filter": { "query": "pullup" },
+      "groups": [["", ["lib.3", "loose"]]]
+    },
+    { "name": "accents aside", "filter": { "query": "zeriav" }, "groups": [["", ["own.1"]]] },
+    {
+      "name": "a query with a filter",
+      "filter": { "query": "press", "equipment": ["barbell"] },
+      "groups": [["", ["bench"]]]
+    },
+    { "name": "nothing", "filter": { "query": "zzz" }, "groups": [] }
+  ]
+}

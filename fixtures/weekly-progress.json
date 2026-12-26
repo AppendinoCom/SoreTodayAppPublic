@@ -1,0 +1,103 @@
+{
+  "about": "The last of two planned working sets of an exercise against the same day of the last normal week: app/lib/domain/workout_sheet/weekly_progress.dart, api/src/engine/workout/weekly-progress.ts, web/src/live/weeklyProgress.ts. `earlier` stands in the order it was trained; `weights` are its working sets.",
+  "cases": [
+    {
+      "name": "the last working set against the same day a week before",
+      "weeks": [{}, {}, {}],
+      "now": { "week": 3, "cycle": 1, "day": "d1" },
+      "earlier": [{ "week": 2, "cycle": 1, "day": "d1", "weights": [80, 80] }],
+      "today": [82.5, 82.5],
+      "then": { "week": 2, "weight": 80, "kind": "normal", "percent": 3.1 }
+    },
+    {
+      "name": "waits for the last planned working set",
+      "weeks": [{}, {}, {}],
+      "now": { "week": 3, "cycle": 1, "day": "d1" },
+      "earlier": [{ "week": 2, "cycle": 1, "day": "d1", "weights": [80, 80] }],
+      "today": [82.5, null],
+      "then": null
+    },
+    {
+      "name": "a step back",
+      "weeks": [{}, {}, {}],
+      "now": { "week": 3, "cycle": 1, "day": "d1" },
+      "earlier": [{ "week": 2, "cycle": 1, "day": "d1", "weights": [85, 80] }],
+      "today": [80, 75],
+      "then": { "week": 2, "weight": 80, "kind": "normal", "percent": -6.3 }
+    },
+    {
+      "name": "another day, cycle or an older week does not count",
+      "weeks": [{}, {}, {}],
+      "now": { "week": 3, "cycle": 1, "day": "d1" },
+      "earlier": [
+        { "week": 1, "cycle": 1, "day": "d1", "weights": [80] },
+        { "week": 2, "cycle": 1, "day": "d2", "weights": [80] },
+        { "week": 2, "cycle": 2, "day": "d1", "weights": [80] }
+      ],
+      "today": [75, 75],
+      "then": null
+    },
+    {
+      "name": "a deload week in between is passed over",
+      "weeks": [{}, { "label": "Deload week" }, {}],
+      "now": { "week": 3, "cycle": 1, "day": "d1" },
+      "earlier": [
+        { "week": 1, "cycle": 1, "day": "d1", "weights": [80, 82.5] },
+        { "week": 2, "cycle": 1, "day": "d1", "weights": [50, 50] }
+      ],
+      "today": [85, 85],
+      "then": { "week": 1, "weight": 82.5, "kind": "normal", "percent": 3 }
+    },
+    {
+      "name": "a deload week says what it is",
+      "weeks": [{}, {}, { "label": "Deload" }],
+      "now": { "week": 3, "cycle": 1, "day": "d1" },
+      "earlier": [{ "week": 2, "cycle": 1, "day": "d1", "weights": [80, 80] }],
+      "today": [60, 60],
+      "then": { "week": 2, "weight": 80, "kind": "deload", "percent": -25 }
+    },
+    {
+      "name": "only an intro week before it",
+      "weeks": [{ "label": "Intro week" }, {}],
+      "now": { "week": 2, "cycle": 1, "day": "d1" },
+      "earlier": [{ "week": 1, "cycle": 1, "day": "d1", "weights": [60, 60] }],
+      "today": [80, 80],
+      "then": null
+    },
+    {
+      "name": "the day done twice counts the later time",
+      "weeks": [{}, {}],
+      "now": { "week": 2, "cycle": 1, "day": "d1" },
+      "earlier": [
+        { "week": 1, "cycle": 1, "day": "d1", "weights": [70, 70] },
+        { "week": 1, "cycle": 1, "day": "d1", "weights": [75, 72.5] }
+      ],
+      "today": [75, 75],
+      "then": { "week": 1, "weight": 72.5, "kind": "normal", "percent": 3.4 }
+    },
+    {
+      "name": "sets without a weight say nothing",
+      "weeks": [{}, {}],
+      "now": { "week": 2, "cycle": 1, "day": "d1" },
+      "earlier": [{ "week": 1, "cycle": 1, "day": "d1", "weights": [70, 0] }],
+      "today": [70, 70],
+      "then": { "week": 1, "weight": 70, "kind": "normal", "percent": 0 }
+    },
+    {
+      "name": "nothing in the first week",
+      "weeks": [{}, {}],
+      "now": { "week": 1, "cycle": 1, "day": "d1" },
+      "earlier": [],
+      "today": [75, 75],
+      "then": null
+    },
+    {
+      "name": "nothing outside a program",
+      "weeks": [{}, {}],
+      "now": null,
+      "earlier": [{ "week": 1, "cycle": 1, "day": "d1", "weights": [70, 70] }],
+      "today": [75, 75],
+      "then": null
+    }
+  ]
+}

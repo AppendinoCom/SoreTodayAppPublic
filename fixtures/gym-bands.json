@@ -1,0 +1,400 @@
+{
+  "about": "The values a set is picked from at the gym trained at: `withGymBands` of app/lib/domain/bands/band_scale.dart, read by app/test/domain/bands/gym_bands_shared_test.dart and api/src/features/gyms/gym-bands.shared.test.ts. `choices` is null where the load is typed.",
+  "cases": [
+    {
+      "name": "a band that is the load",
+      "exercise": {
+        "name": "Band Pull-Apart",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x"
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#d94141",
+            "name": "Light",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "label": "Yellow",
+          "color": "#F9D648",
+          "aka": []
+        },
+        {
+          "label": "Light",
+          "color": "#D94141",
+          "aka": ["Red"]
+        },
+        {
+          "label": "Black",
+          "color": "#2B2B2B",
+          "aka": []
+        }
+      ]
+    },
+    {
+      "name": "a band that helps: no band is the hardest",
+      "exercise": {
+        "name": "Band Assisted Pull-Up",
+        "equipment": ["band", "pull-up-bar"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x"
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#d94141",
+            "name": "Light",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "label": "No band",
+          "color": null,
+          "aka": []
+        },
+        {
+          "label": "Yellow",
+          "color": "#F9D648",
+          "aka": []
+        },
+        {
+          "label": "Light",
+          "color": "#D94141",
+          "aka": ["Red"]
+        },
+        {
+          "label": "Black",
+          "color": "#2B2B2B",
+          "aka": []
+        }
+      ]
+    },
+    {
+      "name": "a band beside a bar is logged by the weight",
+      "exercise": {
+        "name": "Banded Squat",
+        "equipment": ["barbell", "band"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x"
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#d94141",
+            "name": "Light",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "choices": null
+    },
+    {
+      "name": "a gym without bands gives plain colours",
+      "exercise": {
+        "name": "Band Pull-Apart",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x"
+      },
+      "weights": null,
+      "choices": [
+        {
+          "label": "Yellow",
+          "color": "#F9D648",
+          "aka": []
+        },
+        {
+          "label": "Red",
+          "color": "#D94141",
+          "aka": []
+        },
+        {
+          "label": "Green",
+          "color": "#3E9B4F",
+          "aka": []
+        },
+        {
+          "label": "Blue",
+          "color": "#3C6FD1",
+          "aka": []
+        },
+        {
+          "label": "Black",
+          "color": "#2B2B2B",
+          "aka": []
+        },
+        {
+          "label": "Purple",
+          "color": "#7B4FC4",
+          "aka": []
+        }
+      ]
+    },
+    {
+      "name": "an exercise without a band",
+      "exercise": {
+        "name": "Bench Press",
+        "equipment": ["barbell", "bench"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x"
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#d94141",
+            "name": "Light",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "choices": null
+    },
+    {
+      "name": "a slot logged by time says otherwise",
+      "exercise": {
+        "name": "Band Pull-Apart",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x",
+        "input": "time"
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#d94141",
+            "name": "Light",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "choices": null
+    },
+    {
+      "name": "the names of the plan's list still find the band of their colour",
+      "exercise": {
+        "name": "Dip",
+        "equipment": ["dip-station"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x",
+        "input": "choice",
+        "choices": {
+          "laterIs": "easier",
+          "source": "gymBands",
+          "band": "assistance",
+          "values": [
+            {
+              "label": "Gelb",
+              "color": "#F9D648"
+            },
+            {
+              "label": "Rot",
+              "color": "#D94141",
+              "aka": ["Rouge"]
+            }
+          ]
+        }
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#d94141",
+            "name": "Light",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "label": "No band",
+          "color": null,
+          "aka": []
+        },
+        {
+          "label": "Yellow",
+          "color": "#F9D648",
+          "aka": ["Gelb"]
+        },
+        {
+          "label": "Light",
+          "color": "#D94141",
+          "aka": ["Red", "Rot", "Rouge"]
+        },
+        {
+          "label": "Black",
+          "color": "#2B2B2B",
+          "aka": []
+        }
+      ]
+    },
+    {
+      "name": "a list of its own stays as it is",
+      "exercise": {
+        "name": "Lat Pulldown",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x",
+        "input": "choice",
+        "choices": {
+          "laterIs": "harder",
+          "values": [
+            {
+              "label": "Pin 1"
+            },
+            {
+              "label": "Pin 2",
+              "color": "#D94141"
+            }
+          ]
+        }
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 2,
+            "maxKg": 7
+          },
+          {
+            "color": "#d94141",
+            "name": "Light",
+            "minKg": 7,
+            "maxKg": 16
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "label": "Pin 1",
+          "color": null,
+          "aka": []
+        },
+        {
+          "label": "Pin 2",
+          "color": "#D94141",
+          "aka": []
+        }
+      ]
+    },
+    {
+      "name": "two bands of one name are numbered",
+      "exercise": {
+        "name": "Band Pull-Apart",
+        "equipment": ["band"]
+      },
+      "slot": {
+        "id": "s",
+        "exercise": "x"
+      },
+      "weights": {
+        "bands": [
+          {
+            "color": "#D94141"
+          },
+          {
+            "color": "#D94141"
+          },
+          {
+            "color": "#123456"
+          }
+        ]
+      },
+      "choices": [
+        {
+          "label": "Red",
+          "color": "#D94141",
+          "aka": []
+        },
+        {
+          "label": "Red 2",
+          "color": "#D94141",
+          "aka": ["Red"]
+        },
+        {
+          "label": "Band",
+          "color": "#123456",
+          "aka": []
+        }
+      ]
+    }
+  ]
+}

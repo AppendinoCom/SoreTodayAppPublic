@@ -1,0 +1,1374 @@
+{
+  "about": "Sets planned as a percentage of a one-rep max in a workout: rule 12 of the weight tips (app/lib/domain/tips/percent_tips.dart, api/src/engine/tips/percent-tips.ts) and what the plan puts in the empty fields (`planned`, as [kilograms, reps]; app/lib/domain/workout_sheet/percent_references.dart, api/src/engine/workout/percent-sheet.ts). Written like weight-tips.json; a session with `exercise` is of another exercise than the one done. The app is the reference.",
+  "cases": [
+    {
+      "name": "a set goes at its percentage, whatever was done last time",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          },
+          {
+            "reps": "3",
+            "percent": "80"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "working1": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 95,
+            "reps": [3, 3],
+            "percent": "80",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5],
+          "working1": [95, 3]
+        }
+      }
+    },
+    {
+      "name": "a range starts at its lower end",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75-80"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75-80",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "rounded down to what the plates make",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "3",
+            "percent": "82.5"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 97.5,
+            "reps": [3, 3],
+            "percent": "82.5",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [97.5, 3]
+        }
+      }
+    },
+    {
+      "name": "in pounds, on the lifter's step",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "coarse"
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90.719,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90.719, 5]
+        }
+      }
+    },
+    {
+      "name": "no maximum known: the percentage alone",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [],
+      "expected": {
+        "lines": {
+          "working0": null
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "a maximum older than 120 days says nothing",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 200,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": null
+        },
+        "next": "working0",
+        "breakDays": 199
+      }
+    },
+    {
+      "name": "only sets of 12 reps or fewer give a maximum",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["working0 80x15", "working1 70x12"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 72.5,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 98
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [72.5, 5]
+        }
+      }
+    },
+    {
+      "name": "nothing before a new reference counts",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        },
+        {
+          "ago": 2,
+          "slot": "a",
+          "sets": ["working0 90x5"]
+        }
+      ],
+      "reset": 3,
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "the maximum of another exercise",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "percentOf": "y",
+        "sets": [
+          {
+            "reps": "4",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        },
+        {
+          "ago": 6,
+          "exercise": "y",
+          "sets": ["working0 140x5"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 122.5,
+            "reps": [4, 4],
+            "percent": "75",
+            "oneRepMax": 163.3333
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [122.5, 4]
+        }
+      }
+    },
+    {
+      "name": "another exercise never trained",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "percentOf": "y",
+        "sets": [
+          {
+            "reps": "4",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": null
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "standing in for the slot's own goes by its own maximum",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "exercise": "z",
+        "percentOf": "y",
+        "sets": [
+          {
+            "reps": "4",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        },
+        {
+          "ago": 6,
+          "exercise": "y",
+          "sets": ["working0 140x5"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [4, 4],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 4]
+        }
+      }
+    },
+    {
+      "name": "a bodyweight exercise is given no weight",
+      "exercise": {
+        "name": "Pull-up",
+        "equipment": ["bodyweight"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["working0 20x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": null
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "warm-ups lead up to it",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "reps": "8"
+          },
+          {
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 45,
+            "reps": [8, 8],
+            "factor": 0.5
+          },
+          "warmup1": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 62.5,
+            "reps": [5, 5],
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "warmup0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "warm-ups with percentages of their own",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "reps": "5",
+            "percent": "40"
+          },
+          {
+            "reps": "3",
+            "percent": "60"
+          }
+        ],
+        "sets": [
+          {
+            "reps": "3",
+            "percent": "80"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 47.5,
+            "reps": [5, 5],
+            "percent": "40",
+            "oneRepMax": 120
+          },
+          "warmup1": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 70,
+            "reps": [3, 3],
+            "percent": "60",
+            "oneRepMax": 120
+          },
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 95,
+            "reps": [3, 3],
+            "percent": "80",
+            "oneRepMax": 120
+          }
+        },
+        "next": "warmup0",
+        "planned": {
+          "warmup0": [47.5, 5],
+          "warmup1": [70, 3],
+          "working0": [95, 3]
+        }
+      }
+    },
+    {
+      "name": "the lifter's own warm-up moved to it",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "reps": "8"
+          }
+        ],
+        "sets": [
+          {
+            "reps": "2",
+            "percent": "90"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 65,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "baseReps": 8,
+            "factor": 1.075
+          },
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 107.5,
+            "reps": [2, 2],
+            "percent": "90",
+            "oneRepMax": 120
+          }
+        },
+        "next": "warmup0",
+        "planned": {
+          "working0": [107.5, 2]
+        }
+      }
+    },
+    {
+      "name": "no progression rule beside a percentage",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          },
+          {
+            "reps": "5-8"
+          }
+        ]
+      },
+      "routineRule": "linear",
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "working1": null
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "a set without a percentage goes by its own history",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          },
+          {
+            "reps": "5-8"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["working0 100x6", "working1 80x8"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "working1": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 82.5,
+            "reps": [5, 8],
+            "baseWeight": 80,
+            "baseReps": 8,
+            "repsOff": 0
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "today's sets do not move it",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          },
+          {
+            "reps": "5",
+            "percent": "75"
+          },
+          {
+            "reps": "5",
+            "percent": "80"
+          }
+        ]
+      },
+      "today": ["working0 95x9"],
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "working1": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "working2": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 95,
+            "reps": [5, 5],
+            "percent": "80",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working1",
+        "planned": {
+          "working0": [90, 5],
+          "working1": [90, 5],
+          "working2": [95, 5]
+        }
+      }
+    },
+    {
+      "name": "nothing is taken off in a deload",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "reps": "8"
+          }
+        ],
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "60",
+            "rir": 4
+          }
+        ]
+      },
+      "week": {
+        "kind": "deload",
+        "isKindSet": true
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 42.5,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "baseReps": 8,
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 70,
+            "reps": [5, 5],
+            "percent": "60",
+            "oneRepMax": 120
+          }
+        },
+        "next": "warmup0",
+        "easyWeek": "deload",
+        "deloadRir": 4,
+        "planned": {
+          "working0": [70, 5]
+        }
+      }
+    },
+    {
+      "name": "eased on a lighter Readiness day",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          },
+          {
+            "reps": "5",
+            "percent": "75",
+            "rir": 2
+          }
+        ]
+      },
+      "ease": "lighter",
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "steady",
+            "weight": 85,
+            "reps": [5, 5],
+            "factor": 0.9444,
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "working1": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5],
+          "working1": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "not raised and not lowered on a day to hold",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "ease": "hold",
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "a drop set by its own percentage, partials after it",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ],
+        "extensions": [
+          {
+            "type": "drop",
+            "reps": "10",
+            "percent": "50"
+          },
+          {
+            "type": "partial",
+            "reps": "10"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "drop0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [10, 10],
+            "percent": "50",
+            "oneRepMax": 120
+          },
+          "partial0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [10, 10],
+            "baseWeight": 90,
+            "factor": 0.6667
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5],
+          "drop0": [60, 10]
+        }
+      }
+    },
+    {
+      "name": "a drop set logged today passes on its weight",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ],
+        "extensions": [
+          {
+            "type": "drop",
+            "reps": "10",
+            "percent": "50"
+          },
+          {
+            "type": "drop",
+            "reps": "10"
+          }
+        ]
+      },
+      "today": ["working0 90x5", "drop0 65x10"],
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "drop0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [10, 10],
+            "percent": "50",
+            "oneRepMax": 120
+          },
+          "drop1": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 42.5,
+            "reps": [10, 10],
+            "baseWeight": 90,
+            "factor": 0.4722
+          }
+        },
+        "next": "drop1",
+        "planned": {
+          "working0": [90, 5],
+          "drop0": [60, 10]
+        }
+      }
+    },
+    {
+      "name": "last time's reps held in the range",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5-8",
+            "percent": "70"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["working0 100x12"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 97.5,
+            "reps": [5, 8],
+            "percent": "70",
+            "oneRepMax": 140
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [97.5, 8]
+        }
+      }
+    },
+    {
+      "name": "as many as possible keeps last time's reps",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "AMRAP",
+            "percent": "70"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 82.5,
+            "percent": "70",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [82.5, 6]
+        }
+      }
+    },
+    {
+      "name": "an added set follows the last one",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "extra": true,
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          },
+          "working1": null
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5],
+          "working1": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "tips switched off leave the plan",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "settings": {
+        "showProgressTips": false
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": null
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "effort hidden",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75",
+            "rir": 2
+          }
+        ]
+      },
+      "effort": "off",
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "after a break the plan stands",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "lastTrained": 20,
+      "sessions": [
+        {
+          "ago": 20,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "75",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "breakDays": 20,
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    },
+    {
+      "name": "logged by time there are no percentages",
+      "exercise": {
+        "name": "Barbell Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "input": "time",
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "75"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": null
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "the weights of the gym",
+      "exercise": {
+        "name": "Leg Press",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "reps": "5",
+            "percent": "77"
+          }
+        ]
+      },
+      "gym": {
+        "equipment": ["machine"]
+      },
+      "sessions": [
+        {
+          "ago": 4,
+          "slot": "a",
+          "sets": ["warmup0 60x8", "working0 100x6"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "percent",
+            "trend": "steady",
+            "weight": 90,
+            "reps": [5, 5],
+            "percent": "77",
+            "oneRepMax": 120
+          }
+        },
+        "next": "working0",
+        "planned": {
+          "working0": [90, 5]
+        }
+      }
+    }
+  ]
+}

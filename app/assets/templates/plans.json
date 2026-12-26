@@ -1,0 +1,899 @@
+{
+ "version": 1,
+ "routines": [
+  {
+   "id": "full-body-a",
+   "name": {
+    "en": "Full Body A"
+   },
+   "summary": {
+    "en": "Squat, bench press and row: the whole body around three big lifts."
+   },
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0043",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "6-8",
+       "rest": 180
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0025",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "6-8",
+       "rest": 180
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0027",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-10",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0405",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "8-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0599",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-15",
+       "rest": 90
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0472",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-15",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "full-body-b",
+   "name": {
+    "en": "Full Body B"
+   },
+   "summary": {
+    "en": "A hinge day: Romanian deadlift, incline press and pulldown."
+   },
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0085",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-10",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0314",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0150",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0739",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0334",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "12-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0031",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0201",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "full-body-c",
+   "name": {
+    "en": "Full Body C"
+   },
+   "summary": {
+    "en": "A lighter day on machines and dumbbells."
+   },
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0739",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-12",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0289",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0861",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0336",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 90
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0334",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "12-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0313",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0060",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "upper",
+   "name": {
+    "en": "Upper Body"
+   },
+   "summary": {
+    "en": "Chest, back, shoulders and arms in one session."
+   },
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0025",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "6-8",
+       "rest": 180
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0027",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-10",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0405",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0150",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0334",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "12-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0031",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0201",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lower",
+   "name": {
+    "en": "Lower Body"
+   },
+   "summary": {
+    "en": "Quads, hamstrings, glutes and calves, with some core work."
+   },
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0043",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "6-8",
+       "rest": 180
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0085",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-10",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0739",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0599",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-15",
+       "rest": 90
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0605",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0175",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-15",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "push",
+   "name": {
+    "en": "Push"
+   },
+   "summary": {
+    "en": "Chest, shoulders and triceps."
+   },
+   "levels": [
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0025",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "6-8",
+       "rest": 180
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0405",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-10",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0314",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0334",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "12-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0201",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0194",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-15",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pull",
+   "name": {
+    "en": "Pull"
+   },
+   "summary": {
+    "en": "Back, rear delts and biceps."
+   },
+   "levels": [
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0652",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "6-10",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0027",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-10",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0861",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0602",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "12-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0031",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-12",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0313",
+     "sets": [
+      {
+       "x": 2,
+       "reps": "10-12",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "legs",
+   "name": {
+    "en": "Legs"
+   },
+   "summary": {
+    "en": "A full leg day, from squats to calves."
+   },
+   "levels": [
+    "intermediate"
+   ],
+   "slots": [
+    {
+     "exercise": "lib.0043",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "6-8",
+       "rest": 180
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0085",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "8-10",
+       "rest": 150
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0739",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-12",
+       "rest": 120
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0585",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "12-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0599",
+     "sets": [
+      {
+       "x": 3,
+       "reps": "10-15",
+       "rest": 60
+      }
+     ]
+    },
+    {
+     "exercise": "lib.0605",
+     "sets": [
+      {
+       "x": 4,
+       "reps": "10-15",
+       "rest": 60
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "id": "full-body-3",
+   "name": {
+    "en": "Full Body · 3 days"
+   },
+   "summary": {
+    "en": "Three different full body sessions a week. A simple way to start or to come back."
+   },
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "days": [
+    {
+     "routine": "full-body-a"
+    },
+    {
+     "routine": "full-body-b"
+    },
+    {
+     "routine": "full-body-c"
+    }
+   ]
+  },
+  {
+   "id": "upper-lower-4",
+   "name": {
+    "en": "Upper / Lower · 4 days"
+   },
+   "summary": {
+    "en": "Each half of the body twice a week over six weeks. The effort target tightens from 3 reps in reserve to 1."
+   },
+   "levels": [
+    "intermediate"
+   ],
+   "days": [
+    {
+     "name": {
+      "en": "Upper A"
+     },
+     "routine": "upper"
+    },
+    {
+     "name": {
+      "en": "Lower A"
+     },
+     "routine": "lower"
+    },
+    {
+     "name": {
+      "en": "Upper B"
+     },
+     "slots": [
+      {
+       "exercise": "lib.0047",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "6-10",
+         "rest": 180
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0652",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "6-10",
+         "rest": 150
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0091",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "8-10",
+         "rest": 150
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0861",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "10-12",
+         "rest": 120
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0596",
+       "sets": [
+        {
+         "x": 2,
+         "reps": "12-15",
+         "rest": 60
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0318",
+       "sets": [
+        {
+         "x": 2,
+         "reps": "10-12",
+         "rest": 60
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0060",
+       "sets": [
+        {
+         "x": 2,
+         "reps": "10-12",
+         "rest": 60
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": {
+      "en": "Lower B"
+     },
+     "slots": [
+      {
+       "exercise": "lib.0032",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "5-6",
+         "rest": 210
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0739",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "10-12",
+         "rest": 150
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0410",
+       "sets": [
+        {
+         "x": 2,
+         "reps": "8-12",
+         "rest": 120
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0585",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "12-15",
+         "rest": 60
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0594",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "12-15",
+         "rest": 60
+        }
+       ]
+      },
+      {
+       "exercise": "lib.0472",
+       "sets": [
+        {
+         "x": 3,
+         "reps": "10-15",
+         "rest": 60
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "weeks": [
+    {
+     "rir": 3
+    },
+    {
+     "rir": 3
+    },
+    {
+     "rir": 2
+    },
+    {
+     "rir": 2
+    },
+    {
+     "rir": 1
+    },
+    {
+     "rir": 1
+    }
+   ]
+  },
+  {
+   "id": "push-pull-legs-6",
+   "name": {
+    "en": "Push / Pull / Legs · 6 days"
+   },
+   "summary": {
+    "en": "The classic split, run twice a week. Needs time and good recovery."
+   },
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "days": [
+    {
+     "name": {
+      "en": "Push 1"
+     },
+     "routine": "push"
+    },
+    {
+     "name": {
+      "en": "Pull 1"
+     },
+     "routine": "pull"
+    },
+    {
+     "name": {
+      "en": "Legs 1"
+     },
+     "routine": "legs"
+    },
+    {
+     "name": {
+      "en": "Push 2"
+     },
+     "routine": "push"
+    },
+    {
+     "name": {
+      "en": "Pull 2"
+     },
+     "routine": "pull"
+    },
+    {
+     "name": {
+      "en": "Legs 2"
+     },
+     "routine": "legs"
+    }
+   ]
+  }
+ ]
+}

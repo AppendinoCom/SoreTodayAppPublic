@@ -1,0 +1,401 @@
+{
+  "about": "The CSV export of the app (app/lib/domain/export/csv_export.dart) and of the API (api/src/engine/export/). `backup` is a backup file whose moments stand on the lifter’s clock, without a zone. Files are lists of records; a record ends with CRLF and the file starts with a byte order mark.",
+  "backup": {
+    "format": "soretoday.backup",
+    "version": 3,
+    "exportedAt": "2026-01-20T10:00:00",
+    "settings": {},
+    "exercises": [
+      {
+        "id": "own.bench",
+        "name": "Bench Press, \"paused\"",
+        "custom": true
+      },
+      {
+        "id": "own.pullapart",
+        "name": " Band Pull-Apart",
+        "custom": true
+      },
+      {
+        "id": "own.run",
+        "name": "Run",
+        "custom": true
+      },
+      {
+        "id": "own.swim",
+        "name": "Swim",
+        "custom": true
+      }
+    ],
+    "programs": [
+      {
+        "program": {
+          "id": "prog",
+          "name": "Upper/Lower",
+          "days": [
+            {
+              "id": "day1",
+              "name": "Upper A",
+              "slots": []
+            },
+            {
+              "id": "day2",
+              "name": "Lower A",
+              "slots": []
+            }
+          ],
+          "weeks": [{}, {}]
+        }
+      },
+      {
+        "program": {
+          "id": "split",
+          "name": "Plain split",
+          "days": [
+            {
+              "id": "day1",
+              "name": "Push",
+              "slots": []
+            }
+          ]
+        }
+      }
+    ],
+    "routines": [],
+    "routineFolders": [],
+    "workouts": [
+      {
+        "id": "w1",
+        "startedAt": "2026-01-07T18:20:05",
+        "completedAt": "2026-01-07T19:25:05",
+        "pausedSeconds": 125,
+        "position": {
+          "program": "prog",
+          "cycle": 1,
+          "week": 2,
+          "day": "day1"
+        },
+        "readiness": {
+          "level": "hold",
+          "band": "low",
+          "score": 41
+        },
+        "exercises": [
+          {
+            "exercise": "own.bench",
+            "sets": [
+              {
+                "type": "warmup",
+                "index": 0,
+                "weight": 40,
+                "reps": 10,
+                "at": "2026-01-07T18:20:05"
+              },
+              {
+                "type": "working",
+                "index": 0,
+                "weight": 82.5,
+                "reps": 8,
+                "rir": 2,
+                "rest": 150,
+                "at": "2026-01-07T18:20:05"
+              },
+              {
+                "type": "working",
+                "index": 1,
+                "weight": 83.333,
+                "reps": 7,
+                "rir": 0,
+                "at": "2026-01-07T18:20:05"
+              },
+              {
+                "type": "drop",
+                "index": 0,
+                "weight": 60,
+                "reps": 10,
+                "at": "2026-01-07T18:20:05"
+              },
+              {
+                "type": "myoRep",
+                "index": 0,
+                "weight": 60,
+                "reps": 4,
+                "rir": 1.5,
+                "at": "2026-01-07T18:20:05"
+              }
+            ]
+          },
+          {
+            "exercise": "own.pullapart",
+            "sets": [
+              {
+                "type": "working",
+                "index": 0,
+                "weightText": "Red band",
+                "reps": 15,
+                "at": "2026-01-07T18:20:05"
+              },
+              {
+                "type": "partial",
+                "index": 0,
+                "weightText": "Red, doubled",
+                "reps": 6,
+                "rir": 0.5,
+                "at": "2026-01-07T18:20:05"
+              },
+              {
+                "type": "hold",
+                "index": 0,
+                "seconds": 30,
+                "at": "2026-01-07T18:20:05"
+              },
+              {
+                "type": "extension",
+                "index": 0,
+                "reps": 3,
+                "at": "2026-01-07T18:20:05"
+              }
+            ]
+          },
+          {
+            "exercise": "own.run",
+            "skipped": true,
+            "sets": []
+          }
+        ]
+      },
+      {
+        "id": "w2",
+        "startedAt": "2026-01-08T07:00:00",
+        "completedAt": "2026-01-08T07:40:30",
+        "name": "Cardio",
+        "exercises": [
+          {
+            "exercise": "own.run",
+            "sets": [
+              {
+                "type": "working",
+                "index": 0,
+                "seconds": 1500,
+                "meters": 5000,
+                "cardio": {
+                  "incline": 1.5,
+                  "hr": 152,
+                  "cadence": 170,
+                  "kcal": 380,
+                  "elev": 42,
+                  "effort": 7
+                },
+                "at": "2026-01-08T07:00:00"
+              }
+            ]
+          },
+          {
+            "exercise": "own.swim",
+            "sets": [
+              {
+                "type": "working",
+                "index": 0,
+                "seconds": 900,
+                "meters": 751.25,
+                "cardio": {
+                  "pool": 25,
+                  "laps": 30,
+                  "stroke": "freestyle",
+                  "level": 3
+                },
+                "at": "2026-01-08T07:00:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "w3",
+        "startedAt": "2026-01-10T12:00:00",
+        "name": "Nothing logged",
+        "exercises": [
+          {
+            "exercise": "own.bench",
+            "skipped": true,
+            "sets": []
+          }
+        ]
+      },
+      {
+        "id": "w4",
+        "startedAt": "2026-01-12T17:30:00",
+        "completedAt": "2026-01-12T18:10:00",
+        "pausedAt": "2026-01-12T18:00:00",
+        "position": {
+          "program": "split",
+          "cycle": 1,
+          "week": 1,
+          "day": "day1"
+        },
+        "readiness": {
+          "level": "lighter"
+        },
+        "exercises": [
+          {
+            "exercise": "gone.exercise",
+            "sets": [
+              {
+                "type": "working",
+                "index": 0,
+                "weight": 20,
+                "reps": 12,
+                "at": "2026-01-12T17:30:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "w5",
+        "startedAt": "2026-01-14T17:30:00",
+        "plan": {
+          "id": "r1",
+          "name": "Routine “A”",
+          "slots": []
+        },
+        "exercises": [
+          {
+            "exercise": "own.bench",
+            "sets": [
+              {
+                "type": "working",
+                "index": 0,
+                "weight": 100,
+                "reps": 5,
+                "at": "2026-01-14T17:30:00"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      {
+        "exercise": "own.bench",
+        "text": "Elbows in, \"slow\" down\nnext time: 85",
+        "createdAt": "2026-01-07T18:30:05"
+      },
+      {
+        "exercise": "own.bench",
+        "text": "Old note",
+        "createdAt": "2026-01-04T18:20:05"
+      },
+      {
+        "exercise": "own.bench",
+        "text": "Of the program day",
+        "createdAt": "2026-01-05T09:00:00",
+        "position": {
+          "program": "prog",
+          "cycle": 1,
+          "week": 2,
+          "day": "day1"
+        }
+      }
+    ],
+    "progressResets": {},
+    "gyms": [],
+    "weekPlan": {},
+    "dayMoves": [],
+    "weighIns": [
+      {
+        "id": "b2",
+        "day": "2026-01-08",
+        "kg": 80.4
+      },
+      {
+        "id": "b1",
+        "day": "2026-01-01",
+        "kg": 81.35
+      }
+    ],
+    "bodyMeasurements": [
+      {
+        "id": "m2",
+        "day": "2026-01-02",
+        "kind": "waist",
+        "value": 84.26
+      },
+      {
+        "id": "m3",
+        "day": "2026-01-02",
+        "kind": "body_fat",
+        "value": 17.25
+      },
+      {
+        "id": "m1",
+        "day": "2026-01-01",
+        "kind": "biceps_left",
+        "value": 38
+      }
+    ],
+    "plannedSessions": []
+  },
+  "cases": [
+    {
+      "name": "kilograms and kilometres",
+      "weightUnit": "kg",
+      "distanceUnit": "km",
+      "files": {
+        "workouts.csv": [
+          "workout_id,start_time,end_time,duration_seconds,workout_name,program,program_week,exercise,set_type,set_order,weight,weight_unit,weight_text,reps,rir,rpe,seconds,distance,distance_unit,rest_seconds,incline_percent,level,cadence,heart_rate,calories,elevation_m,pool_length_m,laps,stroke,effort,exercise_notes,readiness",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",warmup,1,40,kg,,10,,,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",working,1,82.5,kg,,8,2,8,,,,150,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",working,2,83.333,kg,,7,0,10,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",drop,1,60,kg,,10,,,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",myo_rep,1,60,kg,,4,1.5,8.5,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",working,1,,,Red band,15,,,,,,,,,,,,,,,,,,hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",partial,1,,,\"Red, doubled\",6,0.5,9.5,,,,,,,,,,,,,,,,hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",hold,1,,,,,,,30,,,,,,,,,,,,,,,hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",extension,1,,,,3,,,,,,,,,,,,,,,,,,hold",
+          "w2,2026-01-08 07:00:00,2026-01-08 07:40:30,2430,Cardio,,,Run,working,1,,,,,,,1500,5,km,,1.5,,170,152,380,42,,,,7,,",
+          "w2,2026-01-08 07:00:00,2026-01-08 07:40:30,2430,Cardio,,,Swim,working,1,,,,,,,900,0.75125,km,,,3,,,,,25,30,freestyle,,,",
+          "w4,2026-01-12 17:30:00,2026-01-12 18:10:00,1800,Push,Plain split,,gone.exercise,working,1,20,kg,,12,,,,,,,,,,,,,,,,,,lighter",
+          "w5,2026-01-14 17:30:00,,,Routine “A”,,,\"Bench Press, \"\"paused\"\"\",working,1,100,kg,,5,,,,,,,,,,,,,,,,,,"
+        ],
+        "body_weight.csv": ["date,weight,unit", "2026-01-01,81.35,kg", "2026-01-08,80.4,kg"],
+        "measurements.csv": [
+          "date,kind,value,unit",
+          "2026-01-01,biceps_left,38,cm",
+          "2026-01-02,body_fat,17.3,%",
+          "2026-01-02,waist,84.3,cm"
+        ]
+      }
+    },
+    {
+      "name": "pounds and miles",
+      "weightUnit": "lb",
+      "distanceUnit": "mi",
+      "files": {
+        "workouts.csv": [
+          "workout_id,start_time,end_time,duration_seconds,workout_name,program,program_week,exercise,set_type,set_order,weight,weight_unit,weight_text,reps,rir,rpe,seconds,distance,distance_unit,rest_seconds,incline_percent,level,cadence,heart_rate,calories,elevation_m,pool_length_m,laps,stroke,effort,exercise_notes,readiness",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",warmup,1,88.2,lb,,10,,,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",working,1,181.9,lb,,8,2,8,,,,150,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",working,2,183.7,lb,,7,0,10,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",drop,1,132.3,lb,,10,,,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\"Bench Press, \"\"paused\"\"\",myo_rep,1,132.3,lb,,4,1.5,8.5,,,,,,,,,,,,,,,\"Elbows in, \"\"slow\"\" down\nnext time: 85\nOf the program day\",hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",working,1,,,Red band,15,,,,,,,,,,,,,,,,,,hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",partial,1,,,\"Red, doubled\",6,0.5,9.5,,,,,,,,,,,,,,,,hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",hold,1,,,,,,,30,,,,,,,,,,,,,,,hold",
+          "w1,2026-01-07 18:20:05,2026-01-07 19:25:05,3775,Upper A,Upper/Lower,2,\" Band Pull-Apart\",extension,1,,,,3,,,,,,,,,,,,,,,,,,hold",
+          "w2,2026-01-08 07:00:00,2026-01-08 07:40:30,2430,Cardio,,,Run,working,1,,,,,,,1500,3.106856,mi,,1.5,,170,152,380,42,,,,7,,",
+          "w2,2026-01-08 07:00:00,2026-01-08 07:40:30,2430,Cardio,,,Swim,working,1,,,,,,,900,0.466805,mi,,,3,,,,,25,30,freestyle,,,",
+          "w4,2026-01-12 17:30:00,2026-01-12 18:10:00,1800,Push,Plain split,,gone.exercise,working,1,44.1,lb,,12,,,,,,,,,,,,,,,,,,lighter",
+          "w5,2026-01-14 17:30:00,,,Routine “A”,,,\"Bench Press, \"\"paused\"\"\",working,1,220.5,lb,,5,,,,,,,,,,,,,,,,,,"
+        ],
+        "body_weight.csv": ["date,weight,unit", "2026-01-01,179.3,lb", "2026-01-08,177.3,lb"],
+        "measurements.csv": [
+          "date,kind,value,unit",
+          "2026-01-01,biceps_left,15,in",
+          "2026-01-02,body_fat,17.3,%",
+          "2026-01-02,waist,33.2,in"
+        ]
+      }
+    }
+  ]
+}

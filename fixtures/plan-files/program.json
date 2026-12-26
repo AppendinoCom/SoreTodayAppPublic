@@ -1,0 +1,146 @@
+{
+  "format": "soretoday.plan",
+  "kind": "program",
+  "version": 1,
+  "exportedAt": "2026-12-21T10:00:00.000Z",
+  "name": "Upper / Lower 2x",
+  "exercises": [
+    {
+      "id": "own.landmine-press",
+      "name": "Landmine Press",
+      "muscles": ["Front Delts"],
+      "secondaryMuscles": ["Chest", "Triceps"],
+      "equipment": ["barbell"],
+      "custom": true,
+      "steps": [
+        "Hold the end of the bar at the shoulder",
+        "Press up and forward until the arm is long"
+      ]
+    },
+    {
+      "id": "own.towel-row",
+      "name": "Towel Inverted Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Lats", "Biceps"],
+      "equipment": ["bodyweight"],
+      "note": "Towels over the bar, heels on the floor",
+      "custom": true
+    }
+  ],
+  "programs": [
+    {
+      "program": {
+        "id": "own.upper-lower",
+        "name": "Upper / Lower 2x",
+        "days": [
+          {
+            "id": "u",
+            "name": "Upper",
+            "slots": [
+              {
+                "id": "u.lib.0025",
+                "exercise": "lib.0025",
+                "sets": [
+                  {
+                    "rir": 2,
+                    "x": 3,
+                    "reps": "6-8",
+                    "rest": 150
+                  }
+                ]
+              },
+              {
+                "id": "u.lib.0027",
+                "exercise": "lib.0027",
+                "sets": [
+                  {
+                    "rir": 2,
+                    "x": 3,
+                    "reps": "8-10",
+                    "rest": 120
+                  }
+                ]
+              },
+              {
+                "id": "u.own.landmine-press",
+                "exercise": "own.landmine-press",
+                "sets": [
+                  {
+                    "rir": 1,
+                    "x": 2,
+                    "reps": "10-12",
+                    "rest": 90
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "l",
+            "name": "Lower",
+            "slots": [
+              {
+                "id": "l.lib.0032",
+                "exercise": "lib.0032",
+                "sets": [
+                  {
+                    "rir": 2,
+                    "x": 3,
+                    "reps": "5",
+                    "rest": 180
+                  }
+                ]
+              },
+              {
+                "id": "l.lib.1459",
+                "exercise": "lib.1459",
+                "sets": [
+                  {
+                    "rir": 2,
+                    "x": 3,
+                    "reps": "10",
+                    "rest": 90
+                  }
+                ]
+              },
+              {
+                "id": "l.lib.0472",
+                "exercise": "lib.0472",
+                "sets": [
+                  {
+                    "rir": 1,
+                    "x": 3,
+                    "reps": "12",
+                    "rest": 60
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "weeks": [
+          {
+            "label": "Week 1"
+          },
+          {
+            "label": "Week 2",
+            "patches": {
+              "u.lib.0027": {
+                "exercise": "own.towel-row"
+              }
+            }
+          },
+          {
+            "label": "Week 3"
+          },
+          {
+            "label": "Deload",
+            "kind": "deload"
+          }
+        ],
+        "schema": 3,
+        "shortDescription": "Two days for busy weeks"
+      }
+    }
+  ]
+}

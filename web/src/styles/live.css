@@ -1,0 +1,282 @@
+/* The page of a workout in progress: a set on a row, its fields in columns, the rest below. */
+@layer components {
+  .set-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) repeat(var(--fields, 2), var(--field, 54px)) 40px;
+    /* The details of a set stand on a line of their own below the first. */
+    grid-template-rows: minmax(50px, auto);
+    align-items: center;
+    column-gap: 6px;
+  }
+  /* The number of a set says which group it is of; only extensions are named over their rows. */
+  .set-row + .set-row,
+  .set-group + .set-group > ol:first-child > .set-row:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .set-heads {
+    grid-template-rows: minmax(26px, auto);
+    font-size: 12px;
+    color: var(--mu);
+  }
+  .set-section {
+    padding-top: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--mu);
+  }
+  .set-tag {
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  /* On the phone the number of a set opens its options; there is no room for a column of its own. */
+  button.set-tag {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-left: -2px;
+  }
+  .set-goal {
+    display: grid;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .set-details {
+    grid-column: 2 / -1;
+    margin-top: -5px;
+    padding-bottom: 7px;
+    font-size: 12px;
+    color: var(--mu);
+  }
+
+  /* Where the numbers in the fields come from, under the set to do next. */
+  .set-tip {
+    grid-column: 2 / -1;
+    display: flex;
+    gap: 6px;
+    margin-top: -3px;
+    padding-bottom: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--mu);
+  }
+
+  /* 16 px on the phone: a smaller field makes iOS zoom the page in. */
+  .set-field {
+    width: 100%;
+    height: 40px;
+    /* Clear of the header above and the rest below when the keyboard moves on to it. */
+    scroll-margin-block: 80px 100px;
+    padding-inline: 2px;
+    border: 1px solid var(--bd);
+    border-radius: 10px;
+    background-color: var(--input-bg);
+    color: var(--tx);
+    font: inherit;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    outline: none;
+  }
+  .set-field::placeholder {
+    color: var(--mu);
+    opacity: 1;
+  }
+  .set-field:focus {
+    border-color: var(--ac);
+    background-color: var(--card);
+  }
+  /* What is logged reads as text; it is still a field to correct it in. */
+  .set-field-done:not(:focus, :hover) {
+    border-color: transparent;
+    background-color: transparent;
+  }
+  .set-choice {
+    position: relative;
+    display: block;
+    min-width: 0;
+  }
+  .set-choice .set-field {
+    appearance: none;
+    text-align-last: center;
+    text-overflow: ellipsis;
+  }
+  .set-choice .set-field[data-colored] {
+    padding-left: 18px;
+  }
+  .set-swatch {
+    position: absolute;
+    top: 50%;
+    left: 7px;
+    width: 10px;
+    height: 10px;
+    border: 1px solid var(--bds);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .set-check {
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--bds);
+    border-radius: 10px;
+    color: var(--li);
+  }
+  .set-check:hover {
+    border-color: var(--gr);
+    color: var(--gr);
+  }
+  .set-check[aria-checked='true'] {
+    border-color: var(--gr);
+    background: var(--gr);
+    color: var(--card);
+  }
+  .set-menu {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 28px;
+    border-radius: 7px;
+    color: var(--li);
+  }
+  .set-menu:hover,
+  .set-menu[aria-expanded='true'] {
+    color: var(--tx);
+  }
+  .set-plates {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 5px;
+    min-height: 28px;
+    padding-inline: 6px;
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--mu);
+  }
+  .set-plates:hover {
+    color: var(--tx);
+  }
+  .set-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    font-size: 13px;
+    color: var(--mu);
+  }
+  .set-add:hover {
+    color: var(--tx);
+  }
+
+  /* The time of a cardio session: read from a machine away. */
+  .guide-time {
+    /* Room for 10:00, so nothing beside it moves as the time runs down. */
+    min-width: 2.7em;
+    font-size: 44px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Under the sets of plain cardio, on one line. */
+  .guide-plain {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding-block: 6px;
+  }
+  .guide-plain .guide-time {
+    font-size: 22px;
+  }
+
+  .rest-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0 -16px -112px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--page);
+  }
+  .rest-progress {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--ac);
+    transform-origin: left;
+  }
+
+  /* On the smallest phones the goal of a set needs the room more than its fields do. */
+  @media (max-width: 379px) {
+    .set-row {
+      --field: 47px;
+      column-gap: 4px;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .rest-bar {
+      margin-inline: -24px;
+      padding-inline: 24px;
+    }
+  }
+
+  @media (min-width: 860px) {
+    .set-row {
+      grid-template-columns:
+        28px minmax(90px, 1.6fr) minmax(74px, 1fr) repeat(var(--fields, 2), var(--field, 54px))
+        34px 26px;
+      grid-template-rows: minmax(40px, auto);
+      column-gap: 8px;
+    }
+    .set-heads {
+      position: absolute;
+      inset: auto 0 8px 52px;
+      grid-template-rows: minmax(20px, auto);
+      pointer-events: none;
+    }
+    /* What the plan asks and last time stand in columns of their own. */
+    .set-goal {
+      display: contents;
+    }
+    .set-field {
+      height: 30px;
+      border-radius: 7px;
+      font-size: 13.5px;
+    }
+    .set-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+    .rest-bar {
+      margin: 0 -32px -48px;
+      padding: 10px 32px;
+    }
+  }
+
+  /* Not where the side column has only just come in and the sets are narrow again. */
+  @media (min-width: 1000px) and (max-width: 1179px), (min-width: 1280px) {
+    .set-row {
+      --field: 76px;
+      column-gap: 10px;
+      grid-template-columns:
+        28px minmax(90px, 1.2fr) minmax(90px, 1fr) repeat(var(--fields, 2), var(--field))
+        34px 26px;
+    }
+  }
+}

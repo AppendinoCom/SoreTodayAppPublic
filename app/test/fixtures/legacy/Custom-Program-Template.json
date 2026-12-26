@@ -1,0 +1,475 @@
+{
+  "program_name": "My Custom Program",
+  "version": "2.2.0",
+  "program_id": "custom-id",
+  "short_description": "This is a short description shown below the program name in the application",
+  "program_description": "This is a template for creating your own custom workout program with the new flexible set structure.\n\n**New Structure Features:**\n• Warm-up sets with individual rep ranges and intensity levels\n• Working sets with individual rep ranges and RIR values\n• Last-intensity sets with universal, behavior-driven attributes\n• Supersets and tri-sets support via superset-group\n• All set types support extra options for maximum flexibility\n\n**Superset Attributes:**\n• superset-group: Unique identifier to group exercises (e.g. \"ss-1\", \"tri-1\")\n• superset-rest-seconds: Rest after this exercise within the superset (0 = no rest, move immediately to next exercise)\n\n**Universal Last-Intensity-Set Attributes:**\n• rep-range: Rep range for the set (e.g. \"8-12\", \"to failure\", \"max\")\n• reps: Fixed number of reps\n• rir: Reps in reserve\n• weight-change: Weight modification (\"-25%\", \"+10%\", \"same\")\n• rest-seconds: Rest before this set (seconds)\n• hold-seconds: Static hold duration at end\n• hold-position: Position for hold (\"stretched\", \"contracted\", \"mid\")\n• rom: Range of motion (\"full\", \"partial-stretched\", \"partial-contracted\")\n• tempo: Movement tempo (e.g. \"3-1-1-0\")\n• allow-extra-sets: Allow adding more sets (true/false)\n• position-change: Body position change for mechanical advantage",
+  "Last-Set Intensity Techniques": [
+    {
+      "Name": "Two Drop Sets",
+      "Description": "After reaching failure on your main set, immediately reduce the weight by approximately 25% and perform repetitions to failure again. Then, reduce the weight by another ~25% and go to failure one last time."
+    },
+    {
+      "Name": "Lengthened Partials",
+      "Description": "After reaching failure using a full Range of Motion (ROM), immediately continue the set by performing partial repetitions in the stretched position (the bottom of the rep) until you reach failure again."
+    },
+    {
+      "Name": "Myo-reps",
+      "Description": "Take your set to failure. Rest for 5 seconds. Attempt to complete 2 more reps. Repeat this cycle (5 seconds rest, 2 reps) until you fail to complete the 2 full-ROM reps."
+    },
+    {
+      "Name": "Static Hold",
+      "Description": "After reaching failure on the exercise, hold the weight in the stretched position under full tension for 30 seconds."
+    },
+    {
+      "Name": "Dropset",
+      "Description": "After reaching failure on the main set, immediately reduce the weight (typically around 20-30%) and perform additional repetitions to failure without resting."
+    }
+  ],
+  "weekly_schedule": [
+      {
+      "day": "Monday",
+      "type": "workout",
+      "workout_day": "Day 1: Full Body"
+      },
+      {
+      "day": "Tuesday",
+      "type": "rest"
+      },
+      {
+      "day": "Wednesday",
+      "type": "workout",
+      "workout_day": "Day 2: Upper Body"
+      },
+      {
+      "day": "Thursday",
+      "type": "rest"
+      },        
+      {
+      "day": "Friday",
+      "type": "workout",
+      "workout_day": "Day 3: Lower Body"
+      },
+      {
+      "day": "Saturday",
+      "type": "rest"
+      },
+      {
+      "day": "Sunday",
+      "type": "rest"
+      }
+  ],    
+  "weeks": {
+    "Week 1": {
+      "subtitle": "Introduction Week",
+      "Day 1: Upper Body": [
+        {
+          "exercise name": "Bench Press",
+          "muscle_group": "Chest",
+          "superset-group": null,
+          "superset-rest-seconds": null,
+          "warm-up-sets": [
+            {
+              "reps": "8-10",
+              "intensity": "light",
+              "rest-seconds": 15
+            },
+            {
+              "reps": "5-6",
+              "intensity": "moderate",
+              "rest-seconds": 45
+            }
+          ],
+          "working-sets": [
+            {
+              "rep-range": "8-12",
+              "rir": 2,
+              "rest-seconds": 120
+            },
+            {
+              "rep-range": "8-12",
+              "rir": 1,
+              "rest-seconds": 120
+            },
+            {
+              "rep-range": "8-12",
+              "rir": 0,
+              "rest-seconds": 120
+            }
+          ],
+          "last-intensity-technique": null,
+          "last-intensity-sets": [],
+          "rest": "2-3 min",
+          "notes": "Focus on controlled movement and proper form. Pause briefly at the bottom of each rep.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Pull-ups/Lat Pulldown",
+          "muscle_group": "Back",
+          "superset-group": null,
+          "superset-rest-seconds": null,
+          "warm-up-sets": [
+            {
+              "reps": "5-8",
+              "intensity": "light",
+              "rest-seconds": 45
+            }
+          ],
+          "working-sets": [
+            {
+              "rep-range": "6-10",
+              "rir": 2,
+              "rest-seconds": 120
+            },
+            {
+              "rep-range": "6-10",
+              "rir": 1,
+              "rest-seconds": 120
+            },
+            {
+              "rep-range": "6-10",
+              "rir": 0,
+              "rest-seconds": 120
+            }
+          ],
+          "last-intensity-technique": "Lengthened Partials",
+          "last-intensity-sets": [
+            {
+              "rep-range": "to failure",
+              "rom": "partial-stretched",
+              "rest-seconds": 0
+            }
+          ],
+          "rest": "2-3 min",
+          "notes": "Full range of motion. Control the negative portion of the movement.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "text",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Overhead Cable Triceps Extension",
+          "muscle_group": "Triceps",
+          "superset-group": null,
+          "superset-rest-seconds": null,
+          "warm-up-sets": [
+            {
+              "reps": "10-12",
+              "intensity": "light",
+              "rest-seconds": 45
+            }
+          ],
+          "working-sets": [
+            {
+              "rep-range": "8-10",
+              "rir": 1,
+              "rest-seconds": 60
+            },
+            {
+              "rep-range": "8-10",
+              "rir": 0,
+              "rest-seconds": 60
+            }
+          ],
+          "last-intensity-technique": "Two Drop Sets",
+          "last-intensity-sets": [
+            {
+              "rep-range": "to failure",
+              "weight-change": "-25%",
+              "rest-seconds": 0
+            },
+            {
+              "rep-range": "to failure",
+              "weight-change": "-25%",
+              "rest-seconds": 0
+            }
+          ],
+          "rest": "1-2 min",
+          "notes": "Feel a deep stretch on the triceps throughout the entire negative.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Cable Lateral Raise",
+          "muscle_group": "Side Delts",
+          "superset-group": "ss-1",
+          "superset-rest-seconds": 0,
+          "warm-up-sets": [],
+          "working-sets": [
+            {
+              "rep-range": "10-12",
+              "rir": 1,
+              "rest-seconds": 60
+            },
+            {
+              "rep-range": "10-12",
+              "rir": 0,
+              "rest-seconds": 60
+            }
+          ],
+          "last-intensity-technique": "Myo-reps",
+          "last-intensity-sets": [
+            {
+              "reps": 2,
+              "rest-seconds": 5,
+              "allow-extra-sets": true
+            }
+          ],
+          "rest": "1-2 min",
+          "notes": "SUPERSET with Face Pulls. Focus on squeezing your side delt to move the weight.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Face Pulls",
+          "muscle_group": "Rear Delts",
+          "superset-group": "ss-1",
+          "superset-rest-seconds": 90,
+          "warm-up-sets": [],
+          "working-sets": [
+            {
+              "rep-range": "12-15",
+              "rir": 1,
+              "rest-seconds": 60
+            },
+            {
+              "rep-range": "12-15",
+              "rir": 0,
+              "rest-seconds": 60
+            }
+          ],
+          "last-intensity-technique": null,
+          "last-intensity-sets": [],
+          "rest": "1-2 min",
+          "notes": "SUPERSET with Cable Lateral Raise. Pull towards your face, externally rotate at the end.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Machine Chest Press",
+          "muscle_group": "Chest",
+          "superset-group": null,
+          "superset-rest-seconds": null,
+          "warm-up-sets": [
+            {
+              "reps": "8-10",
+              "intensity": "light",
+              "rest-seconds": 45
+            }
+          ],
+          "working-sets": [
+            {
+              "rep-range": "8-10",
+              "rir": 1,
+              "rest-seconds": 120
+            },
+            {
+              "rep-range": "8-10",
+              "rir": 0,
+              "rest-seconds": 120
+            }
+          ],
+          "last-intensity-technique": "Static Hold",
+          "last-intensity-sets": [
+            {
+              "hold-seconds": 30,
+              "hold-position": "stretched",
+              "rest-seconds": 0
+            }
+          ],
+          "rest": "2-3 min",
+          "notes": "After the last set, hold the weight in the stretched position for 30 seconds.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Triceps Pressdown",
+          "muscle_group": "Triceps",
+          "superset-group": null,
+          "superset-rest-seconds": null,
+          "warm-up-sets": [],
+          "working-sets": [
+            {
+              "rep-range": "8-10",
+              "rir": 1,
+              "rest-seconds": 60
+            },
+            {
+              "rep-range": "8-10",
+              "rir": 0,
+              "rest-seconds": 60
+            }
+          ],
+          "last-intensity-technique": "Dropset",
+          "last-intensity-sets": [
+            {
+              "rep-range": "to failure",
+              "weight-change": "-25%",
+              "rest-seconds": 0
+            }
+          ],
+          "rest": "1-2 min",
+          "notes": "These are meant to be fairly heavy. Aim to add weight week to week.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        }
+      ],
+      "Day 2: Lower Body": [
+        {
+          "exercise name": "Hack Squat",
+          "muscle_group": "Quads",
+          "superset-group": null,
+          "superset-rest-seconds": null,
+          "warm-up-sets": [
+            {
+              "reps": "8-10",
+              "intensity": "light",
+              "rest-seconds": 15
+            },
+            {
+              "reps": "5-6",
+              "intensity": "moderate",
+              "rest-seconds": 15
+            },
+            {
+              "reps": "3-4",
+              "intensity": "heavy",
+              "rest-seconds": 45
+            }
+          ],
+          "working-sets": [
+            {
+              "rep-range": "4",
+              "rir": 1,
+              "rest-seconds": 180
+            },
+            {
+              "rep-range": "6",
+              "rir": 1,
+              "rest-seconds": 180
+            },
+            {
+              "rep-range": "8",
+              "rir": 1,
+              "rest-seconds": 180
+            }
+          ],
+          "last-intensity-technique": null,
+          "last-intensity-sets": [],
+          "rest": "3-5 min",
+          "notes": "Reverse pyramid: Set 1 heaviest (4 reps). Set 2 drop weight 10-15% (6 reps). Set 3 drop another 10-15% (8 reps).",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Romanian Deadlift",
+          "muscle_group": "Hamstrings",
+          "superset-group": null,
+          "superset-rest-seconds": null,
+          "warm-up-sets": [
+            {
+              "reps": "8-10",
+              "intensity": "light",
+              "rest-seconds": 15
+            },
+            {
+              "reps": "5-6",
+              "intensity": "moderate",
+              "rest-seconds": 45
+            }
+          ],
+          "working-sets": [
+            {
+              "rep-range": "8-12",
+              "rir": 2,
+              "rest-seconds": 120
+            },
+            {
+              "rep-range": "8-12",
+              "rir": 1,
+              "rest-seconds": 120
+            }
+          ],
+          "last-intensity-technique": null,
+          "last-intensity-sets": [],
+          "rest": "2-3 min",
+          "notes": "Focus on hip hinge movement. Feel the stretch in hamstrings at the bottom.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Leg Press Calf Press",
+          "muscle_group": "Calves",
+          "superset-group": "ss-2",
+          "superset-rest-seconds": 0,
+          "warm-up-sets": [
+            {
+              "reps": "10-12",
+              "intensity": "light",
+              "rest-seconds": 45
+            }
+          ],
+          "working-sets": [
+            {
+              "rep-range": "12-15",
+              "rir": 1,
+              "rest-seconds": 60
+            },
+            {
+              "rep-range": "12-15",
+              "rir": 0,
+              "rest-seconds": 60
+            }
+          ],
+          "last-intensity-technique": "Static Hold",
+          "last-intensity-sets": [
+            {
+              "hold-seconds": 30,
+              "hold-position": "stretched",
+              "rest-seconds": 0
+            }
+          ],
+          "rest": "1-2 min",
+          "notes": "SUPERSET with Dead Hang. 1-2 second pause at the bottom of each rep. After last set, hold in stretched position for 30 seconds.",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "numeric",
+          "alternatives": []
+        },
+        {
+          "exercise name": "Dead Hang",
+          "muscle_group": "Forearms",
+          "superset-group": "ss-2",
+          "superset-rest-seconds": 90,
+          "warm-up-sets": [],
+          "working-sets": [
+            {
+              "rep-range": "max",
+              "rir": 0,
+              "rest-seconds": 60
+            },
+            {
+              "rep-range": "max",
+              "rir": 0,
+              "rest-seconds": 60
+            }
+          ],
+          "last-intensity-technique": null,
+          "last-intensity-sets": [],
+          "rest": "1-2 min",
+          "notes": "SUPERSET with Leg Press Calf Press. Try to add a few more seconds each week!",
+          "youtube url": "https://www.youtube.com/watch?v=example",
+          "sets_input_mode": "time",
+          "alternatives": []
+        }
+      ]
+    }
+  }
+}

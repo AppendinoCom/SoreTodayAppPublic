@@ -1,0 +1,1061 @@
+{
+  "schema": 3,
+  "id": "home-dumbbells",
+  "name": "Home Dumbbells",
+  "version": "2026-12-24",
+  "shortDescription": "Full body days at home with dumbbells and a chair, for beginners and anyone who left the gym.",
+  "description": "The whole body three times a week, in your living room.\n\n**Time:** 55 to 65 minutes a workout, with the rests.\n\n**What you need:** Dumbbells you can load, or a light and a heavy pair, and a chair or a sofa that cannot slide. You don’t need a bench.\n\n**Days off:** Keep at least one between two workouts. Which weekdays you train is up to you.\n\n**Effort:** RIR is how many more reps you could have done. It stands next to the last set of an exercise only. RIR 2 means you stop that set when two more would still have worked; the sets before it are done with the same weight and feel easier.\n\n**Getting stronger:** Keep your weight until all sets come in at the highest number of the range. Then take the next one up and work your way from the lowest number again. The app keeps count and tells you when it is time.\n\n**When your dumbbells get too light:** Lower for three seconds, wait for a second at the bottom, and only then add reps. For the legs take the one-leg swap.\n\n**Pairs:** Exercises with the same letter take turns: a set of the first, a short rest, a set of the second. It saves time: one muscle rests while the other works.\n\n**Warm-up:** Three to five minutes: march on the spot, circle your arms, then ten slow squats without a weight.\n\n**Sore is fine, pain is not:** Swap an exercise that hurts a joint. If the pain stays, stop and ask a doctor.\n\n**Afterwards:** Repeat Block 2 with more weight, or take the four routines of Upper/Lower 4x: Dumbbells.",
+  "schedule": [
+    {"weekday": 1, "day": "d1"},
+    {"weekday": 2},
+    {"weekday": 3, "day": "d2"},
+    {"weekday": 4},
+    {"weekday": 5, "day": "d3"},
+    {"weekday": 6},
+    {"weekday": 7}
+  ],
+  "exercises": [
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Weight at your chest, elbows between the knees at the bottom. Heels down.",
+      "subs": ["db-squat", "db-static-lunge", "bodyweight-split-squat"],
+      "libraryId": "1760"
+    },
+    {
+      "id": "dumbbell-floor-press",
+      "name": "Dumbbell Floor Press",
+      "muscles": ["Chest", "Triceps"],
+      "equipment": ["dumbbell"],
+      "note": "Lower until the upper arms touch the floor, wait for a moment, press.",
+      "subs": ["push-up", "incline-push-up", "close-grip-push-up"]
+    },
+    {
+      "id": "two-arm-db-row",
+      "name": "Two-Arm DB Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "Hinge over with a flat back and let the arms hang. Pull both elbows past your ribs.",
+      "subs": ["single-arm-db-row", "elbows-in-1-arm-db-row"],
+      "libraryId": "0293"
+    },
+    {
+      "id": "db-rdl",
+      "name": "DB RDL",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Glutes", "Lower Back"],
+      "equipment": ["dumbbell"],
+      "note": "Dumbbells slide down the front of your legs. Hips go back, back stays flat, knees soft.",
+      "subs": ["single-leg-db-rdl", "db-glute-bridge"],
+      "libraryId": "1459"
+    },
+    {
+      "id": "single-leg-db-rdl",
+      "name": "Single-Leg DB RDL",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Lower Back"],
+      "equipment": ["dumbbell"],
+      "note": "Stand on one leg and hinge while the other goes back. Hips stay level, back flat.",
+      "subs": ["db-rdl", "single-leg-glute-bridge"],
+      "libraryId": "1757"
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "muscles": ["Side Delts"],
+      "secondaryMuscles": ["Traps"],
+      "equipment": ["dumbbell"],
+      "note": "Lift out wide with slightly bent elbows, to shoulder height. Lower slower than you lift.",
+      "subs": ["lean-away-lateral-raise", "1-arm-dumbbell-upright-row"],
+      "libraryId": "0334"
+    },
+    {
+      "id": "db-curl",
+      "name": "DB Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "Elbows by your sides. Turn the palms up on the way and lower to straight arms.",
+      "subs": ["db-hammer-curl", "db-concentration-curl", "reverse-grip-db-curl"],
+      "libraryId": "0294"
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "muscles": ["Abs"],
+      "equipment": ["bodyweight"],
+      "video": "https://www.youtube.com/watch?v=kL_NJAkCQBg",
+      "note": "Elbows under the shoulders, hips tucked. Stop when the lower back starts to sag.",
+      "subs": ["side-plank", "long-lever-plank"]
+    },
+    {
+      "id": "db-reverse-lunge",
+      "name": "DB Reverse Lunge",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Step back and lower the knee. The front leg does the work on the way up.",
+      "subs": ["db-static-lunge", "db-step-up", "db-walking-lunge"],
+      "libraryId": "0381"
+    },
+    {
+      "id": "standing-db-shoulder-press",
+      "name": "Standing DB Shoulder Press",
+      "muscles": ["Shoulders"],
+      "secondaryMuscles": ["Triceps", "Mid Back"],
+      "equipment": ["dumbbell"],
+      "note": "Glutes tight, ribs down. Press up from ear height.",
+      "subs": ["standing-db-arnold-press", "dumbbell-single-arm-shoulder-press"],
+      "libraryId": "0426"
+    },
+    {
+      "id": "floor-db-pullover",
+      "name": "Floor DB Pullover",
+      "muscles": ["Lats"],
+      "secondaryMuscles": ["Triceps"],
+      "equipment": ["dumbbell"],
+      "note": "On your back, knees bent, one dumbbell in both hands. Reach back until the upper arms touch the floor.",
+      "subs": ["elbows-in-1-arm-db-row", "two-arm-db-row"],
+      "libraryId": "0375"
+    },
+    {
+      "id": "db-glute-bridge",
+      "name": "DB Glute Bridge",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Abs"],
+      "equipment": ["dumbbell"],
+      "note": "Dumbbell across your hips, feet close to them. Lift until hips and knees are in line, and squeeze.",
+      "subs": ["single-leg-glute-bridge", "single-leg-db-hip-thrust"],
+      "libraryId": "3013"
+    },
+    {
+      "id": "push-up",
+      "name": "Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders", "Abs"],
+      "equipment": ["bodyweight"],
+      "note": "One line from head to heels. Chest to the floor, elbows at about 45°.",
+      "subs": ["incline-push-up", "kneeling-push-up", "decline-push-up"],
+      "libraryId": "0662"
+    },
+    {
+      "id": "bent-over-reverse-db-flye",
+      "name": "Bent-Over Reverse DB Flye",
+      "muscles": ["Rear Delts"],
+      "secondaryMuscles": ["Traps", "Mid Back"],
+      "equipment": ["dumbbell"],
+      "note": "Hinge over and let the arms hang. Lift them out wide, with the hands no higher than the shoulders.",
+      "subs": ["floor-db-rear-delt-raise", "floor-y-raise"],
+      "libraryId": "0383"
+    },
+    {
+      "id": "overhead-db-triceps-extension",
+      "name": "Overhead DB Triceps Extension",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Shoulders"],
+      "equipment": ["dumbbell"],
+      "note": "Hold one dumbbell with both hands. Lower it behind your head with narrow elbows.",
+      "subs": ["db-skull-crusher", "db-triceps-kickback", "close-grip-push-up"],
+      "libraryId": "2188"
+    },
+    {
+      "id": "standing-db-calf-raise",
+      "name": "Standing DB Calf Raise",
+      "muscles": ["Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Balls of the feet on a step. Heels low, stop, then up high.",
+      "subs": ["single-leg-db-calf-raise", "single-leg-calf-raise"],
+      "libraryId": "0417"
+    },
+    {
+      "id": "db-bulgarian-split-squat",
+      "name": "DB Bulgarian Split Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Back foot on the bench, front foot far enough that its heel stays down. Go straight down.",
+      "subs": ["db-static-lunge", "db-step-up", "db-reverse-lunge"],
+      "libraryId": "0410"
+    },
+    {
+      "id": "single-arm-db-row",
+      "name": "Single-Arm DB Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "One hand on the bench. Elbow to your hip, shoulder stretched at the bottom.",
+      "subs": ["two-arm-db-row", "elbows-in-1-arm-db-row"],
+      "libraryId": "0292"
+    },
+    {
+      "id": "db-hammer-curl",
+      "name": "DB Hammer Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "Palms face each other from start to end. Elbows still, no leaning back.",
+      "subs": ["db-curl", "db-concentration-curl"],
+      "libraryId": "0313"
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead Bug",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors", "Lower Back"],
+      "equipment": ["bodyweight"],
+      "note": "Lower back pressed to the floor. Reach one arm and the opposite leg away, come back, change sides.",
+      "subs": ["reverse-crunch", "bicycle-crunch", "bodyweight-crunch"],
+      "libraryId": "0276"
+    },
+    {
+      "id": "db-squat",
+      "name": "DB Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "A dumbbell in each hand beside your legs. Sit down between the knees, heels flat.",
+      "libraryId": "0413"
+    },
+    {
+      "id": "db-static-lunge",
+      "name": "DB Static Lunge",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Feet stay where they are for the whole set. Straight down, straight up.",
+      "libraryId": "0336"
+    },
+    {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["bodyweight"],
+      "note": "One foot in front, one behind, and both stay there. Straight down, straight up.",
+      "libraryId": "2368"
+    },
+    {
+      "id": "incline-push-up",
+      "name": "Incline Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hands on a table or a sofa that cannot slide. Chest to the edge, body in one line.",
+      "libraryId": "0493"
+    },
+    {
+      "id": "close-grip-push-up",
+      "name": "Close-Grip Push Up",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Chest", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hands under your chest, elbows along the body. Hips don’t sag.",
+      "libraryId": "0259"
+    },
+    {
+      "id": "elbows-in-1-arm-db-row",
+      "name": "Elbows-In 1-Arm DB Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "The elbow brushes past your side and ends near your hip, so the lats do the work.",
+      "libraryId": "0292"
+    },
+    {
+      "id": "single-leg-glute-bridge",
+      "name": "Single-Leg Glute Bridge",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Quads"],
+      "equipment": ["bodyweight"],
+      "note": "One foot on the floor, the other leg long. Push through the heel and keep the hips level.",
+      "libraryId": "3645"
+    },
+    {
+      "id": "lean-away-lateral-raise",
+      "name": "Lean-Away Lateral Raise",
+      "muscles": ["Side Delts"],
+      "secondaryMuscles": ["Traps"],
+      "equipment": ["dumbbell"],
+      "note": "Hold on to a post and lean out. Raise the free arm to shoulder height.",
+      "libraryId": "0355"
+    },
+    {
+      "id": "1-arm-dumbbell-upright-row",
+      "name": "1-Arm Dumbbell Upright Row",
+      "muscles": ["Shoulders"],
+      "secondaryMuscles": ["Traps", "Biceps"],
+      "equipment": ["dumbbell"],
+      "note": "Lift the elbow out to the side, no higher than the shoulder. The dumbbell stays close to your body.",
+      "libraryId": "0363"
+    },
+    {
+      "id": "db-concentration-curl",
+      "name": "DB Concentration Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "Elbow against the inside of your thigh. Curl without moving the shoulder.",
+      "libraryId": "0297"
+    },
+    {
+      "id": "reverse-grip-db-curl",
+      "name": "Reverse-Grip DB Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "Palms down, elbows still. The wrists stay straight.",
+      "libraryId": "0382"
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "muscles": ["Obliques"],
+      "secondaryMuscles": ["Glutes"],
+      "equipment": ["bodyweight"],
+      "note": "Elbow under the shoulder, body in one line. Hips forward and up.",
+      "libraryId": "0705"
+    },
+    {
+      "id": "long-lever-plank",
+      "name": "Long-Lever Plank",
+      "muscles": ["Abs"],
+      "equipment": ["bodyweight"],
+      "video": "https://youtu.be/9rFS1gg0vJM",
+      "note": "Elbows further forward than in a normal plank. Squeeze glutes and abs."
+    },
+    {
+      "id": "db-step-up",
+      "name": "DB Step-Up",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Put the whole foot on the box. Rise with that leg and don’t push off with the other.",
+      "libraryId": "0431"
+    },
+    {
+      "id": "db-walking-lunge",
+      "name": "DB Walking Lunge",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Long, even steps. The back knee nearly touches the floor.",
+      "libraryId": "0336"
+    },
+    {
+      "id": "standing-db-arnold-press",
+      "name": "Standing DB Arnold Press",
+      "muscles": ["Shoulders"],
+      "secondaryMuscles": ["Triceps", "Chest"],
+      "equipment": ["dumbbell"],
+      "note": "Start with the palms towards you and turn them out as you press.",
+      "libraryId": "2137"
+    },
+    {
+      "id": "dumbbell-single-arm-shoulder-press",
+      "name": "Dumbbell Single-Arm Shoulder Press",
+      "muscles": ["Shoulders"],
+      "secondaryMuscles": ["Triceps", "Mid Back"],
+      "equipment": ["dumbbell"],
+      "note": "Squeeze the free fist and the glutes, so your torso doesn’t lean. Press straight up.",
+      "libraryId": "0361"
+    },
+    {
+      "id": "single-leg-db-hip-thrust",
+      "name": "Single-Leg DB Hip Thrust",
+      "muscles": ["Glutes"],
+      "equipment": ["dumbbell"],
+      "video": "https://youtu.be/V8uasBf-Es8",
+      "note": "Upper back on the bench, one foot down. Hips stay level."
+    },
+    {
+      "id": "kneeling-push-up",
+      "name": "Kneeling Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Knees on the floor, one line from knees to head. Chest all the way down.",
+      "libraryId": "3211"
+    },
+    {
+      "id": "decline-push-up",
+      "name": "Decline Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Feet on a chair, hands on the floor. Hips stay in line with the shoulders.",
+      "libraryId": "0279"
+    },
+    {
+      "id": "floor-db-rear-delt-raise",
+      "name": "Floor DB Rear Delt Raise",
+      "muscles": ["Rear Delts"],
+      "secondaryMuscles": ["Traps", "Mid Back"],
+      "equipment": ["dumbbell"],
+      "note": "Face down on the floor, light dumbbells. Lift the arms out wide and keep the chest down.",
+      "libraryId": "2470"
+    },
+    {
+      "id": "floor-y-raise",
+      "name": "Floor Y-Raise",
+      "muscles": ["Traps", "Rear Delts"],
+      "equipment": ["bodyweight"],
+      "note": "Face down, arms long in a Y, thumbs up. Lift the arms and hold for a second."
+    },
+    {
+      "id": "db-skull-crusher",
+      "name": "DB Skull Crusher",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Shoulders"],
+      "equipment": ["dumbbell"],
+      "note": "Upper arms tilted slightly back. Lower the dumbbells beside your ears and straighten the arms.",
+      "libraryId": "0351"
+    },
+    {
+      "id": "db-triceps-kickback",
+      "name": "DB Triceps Kickback",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Shoulders"],
+      "equipment": ["dumbbell"],
+      "note": "Upper arm along your body and still. Straighten the elbow, then bend it slowly.",
+      "libraryId": "0333"
+    },
+    {
+      "id": "single-leg-db-calf-raise",
+      "name": "Single-Leg DB Calf Raise",
+      "muscles": ["Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Stand on a step with one foot, dumbbell on the same side. Heel low, then high.",
+      "libraryId": "0409"
+    },
+    {
+      "id": "single-leg-calf-raise",
+      "name": "Single-Leg Calf Raise",
+      "muscles": ["Calves"],
+      "equipment": ["bodyweight"],
+      "note": "On one foot, a hand on the wall. All the way up, then slowly down.",
+      "libraryId": "1387"
+    },
+    {
+      "id": "reverse-crunch",
+      "name": "Reverse Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors"],
+      "equipment": ["bodyweight"],
+      "note": "Bring the knees in and roll the hips off the floor. Lower them slowly.",
+      "libraryId": "0872"
+    },
+    {
+      "id": "bicycle-crunch",
+      "name": "Bicycle Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors"],
+      "equipment": ["bodyweight"],
+      "note": "Bring the shoulder, not just the elbow, to the opposite knee. Slow turns count, fast ones don’t.",
+      "libraryId": "0003"
+    },
+    {
+      "id": "bodyweight-crunch",
+      "name": "Bodyweight Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors"],
+      "equipment": ["bodyweight"],
+      "note": "Curl up until the shoulder blades leave the floor. The lower back stays down.",
+      "libraryId": "0274"
+    }
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "name": "Day 1: Squat and Press",
+      "slots": [
+        {
+          "id": "d1.goblet-squat",
+          "exercise": "goblet-squat",
+          "warmups": [
+            {"reps": "6-10", "rest": 15, "intensity": "light"},
+            {"reps": "4-6", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min",
+          "subs": ["db-squat", "db-static-lunge", "bodyweight-split-squat"]
+        },
+        {
+          "id": "d1.dumbbell-floor-press",
+          "exercise": "dumbbell-floor-press",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min",
+          "subs": ["push-up", "incline-push-up", "close-grip-push-up"]
+        },
+        {
+          "id": "d1.two-arm-db-row",
+          "exercise": "two-arm-db-row",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min",
+          "subs": ["single-arm-db-row", "elbows-in-1-arm-db-row"]
+        },
+        {
+          "id": "d1.db-rdl",
+          "exercise": "db-rdl",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min",
+          "subs": ["single-leg-db-rdl", "db-glute-bridge"],
+          "weeks": [1, 2, 3, 4, 5, 6]
+        },
+        {
+          "id": "d1.single-leg-db-rdl",
+          "exercise": "single-leg-db-rdl",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "note": "Each leg.\n\nStand on one leg and hinge while the other goes back. Hips stay level, back flat.",
+          "restNote": "2-3 min",
+          "subs": ["db-rdl", "single-leg-glute-bridge"],
+          "weeks": [7, 8, 9, 10]
+        },
+        {
+          "id": "d1.db-lateral-raise",
+          "exercise": "db-lateral-raise",
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["lean-away-lateral-raise", "1-arm-dumbbell-upright-row"]
+        },
+        {
+          "id": "d1.db-curl",
+          "exercise": "db-curl",
+          "sets": [
+            {"x": 2, "reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["db-hammer-curl", "db-concentration-curl", "reverse-grip-db-curl"]
+        },
+        {
+          "id": "d1.plank",
+          "exercise": "plank",
+          "sets": [
+            {"x": 2, "reps": "30-45 sec", "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "input": "time",
+          "subs": ["side-plank", "long-lever-plank"]
+        }
+      ],
+      "progression": "double"
+    },
+    {
+      "id": "d2",
+      "name": "Day 2: Lunge and Shoulders",
+      "slots": [
+        {
+          "id": "d2.db-reverse-lunge",
+          "exercise": "db-reverse-lunge",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "note": "Each leg.\n\nStep back and lower the knee. The front leg does the work on the way up.",
+          "restNote": "2-3 min",
+          "subs": ["db-static-lunge", "db-step-up", "db-walking-lunge"]
+        },
+        {
+          "id": "d2.standing-db-shoulder-press",
+          "exercise": "standing-db-shoulder-press",
+          "warmups": [
+            {"reps": "6-10", "rest": 15, "intensity": "light"},
+            {"reps": "4-6", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "6-10", "rest": 120},
+            {"reps": "6-10", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min",
+          "subs": ["standing-db-arnold-press", "dumbbell-single-arm-shoulder-press"]
+        },
+        {
+          "id": "d2.floor-db-pullover",
+          "exercise": "floor-db-pullover",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-15", "rest": 90},
+            {"reps": "10-15", "rir": 2, "rest": 90}
+          ],
+          "restNote": "90-120 sec",
+          "subs": ["elbows-in-1-arm-db-row", "two-arm-db-row"]
+        },
+        {
+          "id": "d2.db-glute-bridge",
+          "exercise": "db-glute-bridge",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 90},
+            {"reps": "12-20", "rir": 1, "rest": 90}
+          ],
+          "restNote": "90-120 sec",
+          "subs": ["single-leg-glute-bridge", "single-leg-db-hip-thrust"]
+        },
+        {
+          "id": "d2.push-up",
+          "exercise": "push-up",
+          "sets": [
+            {"x": 2, "reps": "6-15", "rest": 90},
+            {"reps": "6-15", "rir": 1, "rest": 90}
+          ],
+          "note": "Take the kneeling swap if you don’t get six.\n\nOne line from head to heels. Chest to the floor, elbows at about 45°.",
+          "restNote": "90-120 sec",
+          "subs": ["incline-push-up", "kneeling-push-up", "decline-push-up"]
+        },
+        {
+          "id": "d2.bent-over-reverse-db-flye",
+          "exercise": "bent-over-reverse-db-flye",
+          "sets": [
+            {"reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["floor-db-rear-delt-raise", "floor-y-raise"]
+        },
+        {
+          "id": "d2.overhead-db-triceps-extension",
+          "exercise": "overhead-db-triceps-extension",
+          "sets": [
+            {"reps": "10-15", "rest": 45},
+            {"reps": "10-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["db-skull-crusher", "db-triceps-kickback", "close-grip-push-up"]
+        },
+        {
+          "id": "d2.standing-db-calf-raise",
+          "exercise": "standing-db-calf-raise",
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "subs": ["single-leg-db-calf-raise", "single-leg-calf-raise"]
+        }
+      ],
+      "progression": "double"
+    },
+    {
+      "id": "d3",
+      "name": "Day 3: Split Squat and Row",
+      "slots": [
+        {
+          "id": "d3.db-bulgarian-split-squat",
+          "exercise": "db-bulgarian-split-squat",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "note": "Each leg. A chair or a sofa holds the back foot.\n\nBack foot on the bench, front foot far enough that its heel stays down. Go straight down.",
+          "restNote": "2-3 min",
+          "subs": ["db-static-lunge", "db-step-up", "db-reverse-lunge"]
+        },
+        {
+          "id": "d3.single-arm-db-row",
+          "exercise": "single-arm-db-row",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 90},
+            {"reps": "8-12", "rir": 1, "rest": 90}
+          ],
+          "note": "Each arm. Lean on a chair or a sofa.\n\nOne hand on the bench. Elbow to your hip, shoulder stretched at the bottom.",
+          "restNote": "90-120 sec",
+          "subs": ["two-arm-db-row", "elbows-in-1-arm-db-row"]
+        },
+        {
+          "id": "d3.dumbbell-floor-press",
+          "exercise": "dumbbell-floor-press",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 1, "rest": 120}
+          ],
+          "restNote": "2-3 min",
+          "subs": ["push-up", "incline-push-up", "close-grip-push-up"]
+        },
+        {
+          "id": "d3.db-rdl",
+          "exercise": "db-rdl",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min",
+          "subs": ["single-leg-db-rdl", "db-glute-bridge"]
+        },
+        {
+          "id": "d3.db-lateral-raise",
+          "exercise": "db-lateral-raise",
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["lean-away-lateral-raise", "1-arm-dumbbell-upright-row"]
+        },
+        {
+          "id": "d3.db-hammer-curl",
+          "exercise": "db-hammer-curl",
+          "sets": [
+            {"x": 2, "reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["db-curl", "db-concentration-curl"]
+        },
+        {
+          "id": "d3.dead-bug",
+          "exercise": "dead-bug",
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 45}
+          ],
+          "note": "Each side.\n\nLower back pressed to the floor. Reach one arm and the opposite leg away, come back, change sides.",
+          "restNote": "45-60 sec",
+          "subs": ["reverse-crunch", "bicycle-crunch", "bodyweight-crunch"]
+        }
+      ],
+      "progression": "double"
+    }
+  ],
+  "weeks": [
+    {
+      "label": "Intro Week",
+      "note": "Look for your weights. Every set ends well before it gets hard, so write down what you used and start week 2 a little above it.",
+      "patches": {
+        "d1.goblet-squat": {
+          "sets": [
+            {"reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.dumbbell-floor-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.two-arm-db-row": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.db-lateral-raise": {
+          "sets": [
+            {"reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d1.db-curl": {
+          "sets": [
+            {"reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d1.plank": {
+          "sets": [
+            {"reps": "30-45 sec", "rest": 45}
+          ]
+        },
+        "d2.db-reverse-lunge": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.standing-db-shoulder-press": {
+          "sets": [
+            {"reps": "6-10", "rest": 120},
+            {"reps": "6-10", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.floor-db-pullover": {
+          "sets": [
+            {"reps": "10-15", "rest": 90},
+            {"reps": "10-15", "rir": 4, "rest": 90}
+          ]
+        },
+        "d2.db-glute-bridge": {
+          "sets": [
+            {"reps": "12-20", "rest": 90},
+            {"reps": "12-20", "rir": 3, "rest": 90}
+          ]
+        },
+        "d2.push-up": {
+          "sets": [
+            {"reps": "6-15", "rest": 90},
+            {"reps": "6-15", "rir": 3, "rest": 90}
+          ]
+        },
+        "d2.bent-over-reverse-db-flye": {
+          "sets": [
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d2.overhead-db-triceps-extension": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d2.standing-db-calf-raise": {
+          "sets": [
+            {"reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-bulgarian-split-squat": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.single-arm-db-row": {
+          "sets": [
+            {"reps": "8-12", "rest": 90},
+            {"reps": "8-12", "rir": 3, "rest": 90}
+          ]
+        },
+        "d3.dumbbell-floor-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 3, "rest": 120}
+          ]
+        },
+        "d3.db-rdl": {
+          "sets": [
+            {"reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.db-lateral-raise": {
+          "sets": [
+            {"reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-hammer-curl": {
+          "sets": [
+            {"reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.dead-bug": {
+          "sets": [
+            {"reps": "8-12", "rest": 45}
+          ]
+        }
+      }
+    },
+    {"label": "Block 1"},
+    {"label": "Block 1"},
+    {"label": "Block 1"},
+    {"label": "Block 1"},
+    {
+      "label": "Deload Week",
+      "note": "The weights of last week with a set less for each exercise. You should leave every workout fresh.",
+      "patches": {
+        "d1.goblet-squat": {
+          "sets": [
+            {"reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.dumbbell-floor-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.two-arm-db-row": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.db-lateral-raise": {
+          "sets": [
+            {"reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d1.db-curl": {
+          "sets": [
+            {"reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d1.plank": {
+          "sets": [
+            {"reps": "30-45 sec", "rest": 45}
+          ]
+        },
+        "d2.db-reverse-lunge": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.standing-db-shoulder-press": {
+          "sets": [
+            {"reps": "6-10", "rest": 120},
+            {"reps": "6-10", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.floor-db-pullover": {
+          "sets": [
+            {"reps": "10-15", "rest": 90},
+            {"reps": "10-15", "rir": 4, "rest": 90}
+          ]
+        },
+        "d2.db-glute-bridge": {
+          "sets": [
+            {"reps": "12-20", "rest": 90},
+            {"reps": "12-20", "rir": 3, "rest": 90}
+          ]
+        },
+        "d2.push-up": {
+          "sets": [
+            {"reps": "6-15", "rest": 90},
+            {"reps": "6-15", "rir": 3, "rest": 90}
+          ]
+        },
+        "d2.bent-over-reverse-db-flye": {
+          "sets": [
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d2.overhead-db-triceps-extension": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d2.standing-db-calf-raise": {
+          "sets": [
+            {"reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-bulgarian-split-squat": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.single-arm-db-row": {
+          "sets": [
+            {"reps": "8-12", "rest": 90},
+            {"reps": "8-12", "rir": 3, "rest": 90}
+          ]
+        },
+        "d3.dumbbell-floor-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 3, "rest": 120}
+          ]
+        },
+        "d3.db-rdl": {
+          "sets": [
+            {"reps": "10-15", "rest": 120},
+            {"reps": "10-15", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.db-lateral-raise": {
+          "sets": [
+            {"reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-hammer-curl": {
+          "sets": [
+            {"reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.dead-bug": {
+          "sets": [
+            {"reps": "8-12", "rest": 45}
+          ]
+        }
+      }
+    },
+    {"label": "Block 2", "note": "The leg exercises get harder, not just heavier: more of them are done on one leg."},
+    {"label": "Block 2"},
+    {"label": "Block 2"},
+    {"label": "Block 2"}
+  ]
+}

@@ -1,0 +1,286 @@
+{
+  "about": "Shared cases of how recovered each muscle is at `now`. The app is the reference (app/lib/domain/recovery/recovery.dart); the API (api/src/engine/stats/recovery.ts, cardio-load.ts) must give the same. Read by app/test/domain/recovery/muscle_recovery_shared_test.dart and api/src/features/stats/progress.shared.test.ts. Muscles not in `expected` are fully fresh; a set with `times` stands for as many alike.",
+  "now": "2026-04-26T18:00:00Z",
+  "exercises": {
+    "bench": { "primaryMuscles": ["Chest"], "secondaryMuscles": ["Triceps", "Front Delts"] },
+    "squat": { "primaryMuscles": ["Quads", "Glutes"], "secondaryMuscles": ["Lower Back"] },
+    "row": { "primaryMuscles": ["Back"], "secondaryMuscles": ["Biceps"] },
+    "curl": { "primaryMuscles": ["Biceps"], "secondaryMuscles": [] },
+    "raise": { "primaryMuscles": ["Side Delts"], "secondaryMuscles": [] },
+    "pullup": { "primaryMuscles": ["Lats"], "secondaryMuscles": ["Biceps"] },
+    "calf": { "primaryMuscles": ["Calves"], "secondaryMuscles": [] },
+    "run": {
+      "primaryMuscles": ["Cardio"],
+      "secondaryMuscles": [],
+      "name": "Run (Outdoor)",
+      "inputMode": "distance"
+    },
+    "bike": {
+      "primaryMuscles": ["Cardio"],
+      "secondaryMuscles": [],
+      "name": "Stationary Bike",
+      "inputMode": "distance"
+    }
+  },
+  "cases": [
+    {
+      "name": "nothing trained",
+      "workouts": [],
+      "expected": {},
+      "parts": [
+        { "part": "legs", "freshness": 1, "readyAt": null },
+        { "part": "push", "freshness": 1, "readyAt": null },
+        { "part": "pull", "freshness": 1, "readyAt": null }
+      ]
+    },
+    {
+      "name": "a hard session a day ago, its secondary muscles half",
+      "workouts": [
+        {
+          "id": "w112",
+          "startedAt": "2026-04-25T18:00:00Z",
+          "completedAt": "2026-04-25T19:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 6, "type": "working", "weight": 80, "reps": 8, "rir": 1 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 5, "type": "working", "weight": 120, "reps": 5, "rir": 1 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "Chest": {
+          "freshness": 0.5833333333333333,
+          "isReady": false,
+          "readyAt": "2026-04-28T00:00:00.000Z"
+        },
+        "Lower Back": {
+          "freshness": 0.9375,
+          "isReady": true,
+          "readyAt": "2026-04-27T00:00:00.000Z"
+        },
+        "Front Delts": {
+          "freshness": 0.9583333333333333,
+          "isReady": true,
+          "readyAt": "2026-04-26T21:01:00.000Z"
+        },
+        "Quads": { "freshness": 0.625, "isReady": false, "readyAt": "2026-04-28T06:00:00.000Z" },
+        "Glutes": { "freshness": 0.625, "isReady": false, "readyAt": "2026-04-28T06:00:00.000Z" }
+      },
+      "parts": [
+        { "part": "legs", "freshness": 0.8928571428571429, "readyAt": "2026-04-28T06:00:00.000Z" },
+        { "part": "push", "freshness": 0.7847222222222221, "readyAt": "2026-04-28T00:00:00.000Z" },
+        { "part": "pull", "freshness": 0.99375, "readyAt": null }
+      ]
+    },
+    {
+      "name": "easy sets far from failure count less",
+      "workouts": [
+        {
+          "id": "w113",
+          "startedAt": "2026-04-26T06:00:00Z",
+          "completedAt": "2026-04-26T07:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 6, "type": "working", "weight": 60, "reps": 8, "rir": 5 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 4, "type": "working", "weight": 15, "reps": 12, "rir": 4 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "Chest": {
+          "freshness": 0.7916666666666666,
+          "isReady": false,
+          "readyAt": "2026-04-27T09:00:00.000Z"
+        },
+        "Front Delts": {
+          "freshness": 0.9791666666666666,
+          "isReady": true,
+          "readyAt": "2026-04-26T19:31:00.000Z"
+        }
+      },
+      "parts": [
+        { "part": "legs", "freshness": 1, "readyAt": null },
+        { "part": "push", "freshness": 0.892361111111111, "readyAt": "2026-04-27T09:00:00.000Z" },
+        { "part": "pull", "freshness": 1, "readyAt": null }
+      ]
+    },
+    {
+      "name": "sessions add up on what is left, never over exhaustion",
+      "workouts": [
+        {
+          "id": "w114",
+          "startedAt": "2026-04-23T12:00:00Z",
+          "completedAt": "2026-04-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 7, "type": "working", "weight": 70, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 9, "type": "working", "weight": 60, "reps": 15, "rir": 0 }]
+            }
+          ]
+        },
+        {
+          "id": "w115",
+          "startedAt": "2026-04-24T12:00:00Z",
+          "completedAt": "2026-04-24T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 7, "type": "working", "weight": 70, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 9, "type": "working", "weight": 60, "reps": 15, "rir": 0 }]
+            }
+          ]
+        },
+        {
+          "id": "w116",
+          "startedAt": "2026-04-25T12:00:00Z",
+          "completedAt": "2026-04-25T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 7, "type": "working", "weight": 70, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 9, "type": "working", "weight": 60, "reps": 15, "rir": 0 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "Lats": {
+          "freshness": 0.41666666666666674,
+          "isReady": false,
+          "readyAt": "2026-04-28T12:00:00.000Z"
+        },
+        "Mid Back": {
+          "freshness": 0.41666666666666674,
+          "isReady": false,
+          "readyAt": "2026-04-28T12:00:00.000Z"
+        },
+        "Lower Back": { "freshness": 0.5, "isReady": false, "readyAt": "2026-04-28T18:00:00.000Z" },
+        "Traps": {
+          "freshness": 0.7708333333333333,
+          "isReady": false,
+          "readyAt": "2026-04-27T10:31:00.000Z"
+        },
+        "Calves": { "freshness": 0.625, "isReady": false, "readyAt": "2026-04-27T12:00:00.000Z" }
+      },
+      "parts": [
+        { "part": "legs", "freshness": 0.9464285714285714, "readyAt": "2026-04-27T12:00:00.000Z" },
+        { "part": "push", "freshness": 1, "readyAt": null },
+        { "part": "pull", "freshness": 0.8104166666666667, "readyAt": "2026-04-28T18:00:00.000Z" }
+      ]
+    },
+    {
+      "name": "older than two weeks is forgotten",
+      "workouts": [
+        {
+          "id": "w117",
+          "startedAt": "2026-04-12T17:00:00Z",
+          "completedAt": "2026-04-12T18:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 20, "type": "working", "weight": 120, "reps": 5, "rir": 0 }]
+            }
+          ]
+        },
+        {
+          "id": "w118",
+          "startedAt": "2026-04-20T10:00:00Z",
+          "completedAt": "2026-04-20T11:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 8, "type": "working", "weight": 9, "reps": 15, "rir": 1 }]
+            }
+          ]
+        }
+      ],
+      "expected": {},
+      "parts": [
+        { "part": "legs", "freshness": 1, "readyAt": null },
+        { "part": "push", "freshness": 1, "readyAt": null },
+        { "part": "pull", "freshness": 1, "readyAt": null }
+      ]
+    },
+    {
+      "name": "cardio tires the legs by its time and heart rate",
+      "workouts": [
+        {
+          "id": "w119",
+          "startedAt": "2026-04-26T07:00:00Z",
+          "completedAt": "2026-04-26T08:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [
+                { "type": "working", "seconds": 3000, "meters": 8500, "cardio": { "hr": 168 } }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w120",
+          "startedAt": "2026-04-25T07:00:00Z",
+          "completedAt": "2026-04-25T08:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bike",
+              "sets": [{ "type": "working", "seconds": 2400, "meters": 6800 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "Quads": {
+          "freshness": 0.5833333333333333,
+          "isReady": false,
+          "readyAt": "2026-04-28T10:00:00.000Z"
+        },
+        "Hamstrings": {
+          "freshness": 0.7427083333333333,
+          "isReady": false,
+          "readyAt": "2026-04-27T18:42:00.000Z"
+        },
+        "Glutes": {
+          "freshness": 0.7427083333333333,
+          "isReady": false,
+          "readyAt": "2026-04-27T18:42:00.000Z"
+        },
+        "Hip Flexors": {
+          "freshness": 0.8871527777777778,
+          "isReady": false,
+          "readyAt": "2026-04-27T02:08:00.000Z"
+        },
+        "Calves": {
+          "freshness": 0.6979166666666666,
+          "isReady": false,
+          "readyAt": "2026-04-27T08:31:00.000Z"
+        }
+      },
+      "parts": [
+        { "part": "legs", "freshness": 0.807688492063492, "readyAt": "2026-04-28T10:00:00.000Z" },
+        { "part": "push", "freshness": 1, "readyAt": null },
+        { "part": "pull", "freshness": 1, "readyAt": null }
+      ]
+    }
+  ]
+}

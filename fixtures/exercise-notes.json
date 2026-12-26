@@ -1,0 +1,124 @@
+{
+  "about": "How the notes on an exercise stand (app/lib/domain/notes/note_order.dart) and which of them belong to a workout (app/lib/domain/stats/workout_notes.dart). `placed` is what is saved so the notes stand as in `want`.",
+  "order": [
+    {
+      "name": "never placed: newest first",
+      "notes": [
+        { "id": "a", "at": 1, "order": null },
+        { "id": "b", "at": 3, "order": null },
+        { "id": "c", "at": 2, "order": null }
+      ],
+      "expected": ["b", "c", "a"]
+    },
+    {
+      "name": "placed ones go first, by their place",
+      "notes": [
+        { "id": "new", "at": 9, "order": null },
+        { "id": "second", "at": 2, "order": 1 },
+        { "id": "first", "at": 1, "order": 0 }
+      ],
+      "expected": ["first", "second", "new"]
+    },
+    {
+      "name": "two at one place: newest first",
+      "notes": [
+        { "id": "old", "at": 1, "order": 0 },
+        { "id": "new", "at": 2, "order": 0 }
+      ],
+      "expected": ["new", "old"]
+    }
+  ],
+  "place": [
+    {
+      "name": "none was placed: all are",
+      "notes": [
+        { "id": "a", "at": 3, "order": null },
+        { "id": "b", "at": 2, "order": null },
+        { "id": "c", "at": 1, "order": null }
+      ],
+      "want": ["c", "a", "b"],
+      "placed": { "c": 0, "a": 1, "b": 2 }
+    },
+    {
+      "name": "only those that moved",
+      "notes": [
+        { "id": "a", "at": 1, "order": 0 },
+        { "id": "b", "at": 2, "order": 1 },
+        { "id": "c", "at": 3, "order": 2 }
+      ],
+      "want": ["b", "a", "c"],
+      "placed": { "b": 0, "a": 1 }
+    },
+    {
+      "name": "in order already",
+      "notes": [
+        { "id": "a", "at": 1, "order": 0 },
+        { "id": "b", "at": 2, "order": 1 }
+      ],
+      "want": ["a", "b"],
+      "placed": {}
+    }
+  ],
+  "workout": [
+    {
+      "name": "at the same place of the program, whatever the day",
+      "position": { "program": "p", "cycle": 1, "week": 2, "day": "d" },
+      "day": 5,
+      "exercises": ["bench"],
+      "notes": [
+        {
+          "id": "here",
+          "exercise": "bench",
+          "at": 9,
+          "position": { "program": "p", "cycle": 1, "week": 2, "day": "d" }
+        },
+        {
+          "id": "last-week",
+          "exercise": "bench",
+          "at": 5,
+          "position": { "program": "p", "cycle": 1, "week": 1, "day": "d" }
+        },
+        {
+          "id": "other-cycle",
+          "exercise": "bench",
+          "at": 5,
+          "position": { "program": "p", "cycle": 2, "week": 2, "day": "d" }
+        },
+        {
+          "id": "other-exercise",
+          "exercise": "row",
+          "at": 5,
+          "position": { "program": "p", "cycle": 1, "week": 2, "day": "d" }
+        }
+      ],
+      "expected": ["here"]
+    },
+    {
+      "name": "a note without a place: on the same day",
+      "position": { "program": "p", "cycle": 1, "week": 2, "day": "d" },
+      "day": 5,
+      "exercises": ["bench"],
+      "notes": [
+        { "id": "that-day", "exercise": "bench", "at": 5, "position": null },
+        { "id": "day-after", "exercise": "bench", "at": 6, "position": null }
+      ],
+      "expected": ["that-day"]
+    },
+    {
+      "name": "a workout without a place: on the same day",
+      "position": null,
+      "day": 5,
+      "exercises": ["bench"],
+      "notes": [
+        {
+          "id": "that-day",
+          "exercise": "bench",
+          "at": 5,
+          "position": { "program": "p", "cycle": 1, "week": 2, "day": "d" }
+        },
+        { "id": "day-before", "exercise": "bench", "at": 4, "position": null }
+      ],
+      "expected": ["that-day"]
+    }
+  ]
+}

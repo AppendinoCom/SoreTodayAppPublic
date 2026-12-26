@@ -1,0 +1,1929 @@
+{
+  "about": "Shared cases of a program run on the calendar: which of its weeks a calendar week belongs to (`week`), the days its schedule puts into that week after the lifter's moves (`scheduled`), the days still ahead in it (`ahead`) and the ones the planner has to place, each with its weekday (`candidates`). A program may have weeks of a different number of days. `done` holds workouts by `week/day`, finished unless `open`; days are the lifter's own. The app is the reference (app/lib/domain/run/run_calendar.dart, app/lib/domain/today/upcoming_sources.dart, app/lib/domain/week_planner/program_week.dart, strength_sources.dart); the API keeps a copy (api/src/engine/plan/run-calendar.ts, api/src/engine/week-planner/program-ahead.ts, candidates.ts) and must agree. Written by app/test/domain/run/run_calendar_shared_test.dart with WRITE_SHARED_CASES set.",
+  "programs": {
+    "alternating": {
+      "id": "p",
+      "name": "Alternating",
+      "days": [
+        {
+          "id": "d1",
+          "name": "Day 1",
+          "slots": [
+            {
+              "id": "d1.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "name": "Day 2",
+          "slots": [
+            {
+              "id": "d2.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "name": "Day 3",
+          "slots": [
+            {
+              "id": "d3.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d4",
+          "name": "Day 4",
+          "slots": [
+            {
+              "id": "d4.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d5",
+          "name": "Day 5",
+          "slots": [
+            {
+              "id": "d5.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d6",
+          "name": "Day 6",
+          "slots": [
+            {
+              "id": "d6.lift",
+              "exercise": "lift",
+              "weeks": [2, 4],
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d7",
+          "name": "Rest",
+          "slots": []
+        }
+      ],
+      "weeks": [
+        {
+          "label": "Block"
+        },
+        {
+          "label": "Block"
+        },
+        {
+          "label": "Block"
+        },
+        {
+          "label": "Block"
+        }
+      ],
+      "schedule": [
+        {
+          "weekday": 1,
+          "day": "d1"
+        },
+        {
+          "weekday": 2,
+          "day": "d2"
+        },
+        {
+          "weekday": 3,
+          "day": "d3"
+        },
+        {
+          "weekday": 4,
+          "day": "d4"
+        },
+        {
+          "weekday": 5,
+          "day": "d5"
+        },
+        {
+          "weekday": 6,
+          "day": "d6"
+        },
+        {
+          "weekday": 7
+        }
+      ]
+    },
+    "shrinking": {
+      "id": "p",
+      "name": "Shrinking",
+      "days": [
+        {
+          "id": "d1",
+          "name": "Day 1",
+          "slots": [
+            {
+              "id": "d1.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "name": "Day 2",
+          "slots": [
+            {
+              "id": "d2.lift",
+              "exercise": "lift",
+              "weeks": [1, 2],
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "name": "Day 3",
+          "slots": [
+            {
+              "id": "d3.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d4",
+          "name": "Day 4",
+          "slots": [
+            {
+              "id": "d4.lift",
+              "exercise": "lift",
+              "weeks": [1, 2],
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [{}, {}, {}, {}],
+      "schedule": [
+        {
+          "weekday": 1,
+          "day": "d1"
+        },
+        {
+          "weekday": 2,
+          "day": "d2"
+        },
+        {
+          "weekday": 3
+        },
+        {
+          "weekday": 4,
+          "day": "d3"
+        },
+        {
+          "weekday": 5,
+          "day": "d4"
+        },
+        {
+          "weekday": 6
+        },
+        {
+          "weekday": 7
+        }
+      ]
+    },
+    "steady": {
+      "id": "p",
+      "name": "Steady",
+      "days": [
+        {
+          "id": "a",
+          "name": "A",
+          "slots": [
+            {
+              "id": "a.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "slots": [
+            {
+              "id": "b.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "name": "C",
+          "slots": [
+            {
+              "id": "c.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [
+        {},
+        {
+          "label": "Deload"
+        }
+      ],
+      "schedule": [
+        {
+          "weekday": 1,
+          "day": "a"
+        },
+        {
+          "weekday": 3,
+          "day": "b"
+        },
+        {
+          "weekday": 5,
+          "day": "c"
+        }
+      ]
+    },
+    "in_order": {
+      "id": "p",
+      "name": "In order",
+      "days": [
+        {
+          "id": "a",
+          "name": "A",
+          "slots": [
+            {
+              "id": "a.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "slots": [
+            {
+              "id": "b.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "name": "C",
+          "slots": [
+            {
+              "id": "c.lift",
+              "exercise": "lift",
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [{}, {}]
+    },
+    "off_schedule": {
+      "id": "p",
+      "name": "Off schedule",
+      "days": [
+        {
+          "id": "a",
+          "name": "A",
+          "slots": [
+            {
+              "id": "a.lift",
+              "exercise": "lift",
+              "weeks": [1],
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "name": "B",
+          "slots": [
+            {
+              "id": "b.lift",
+              "exercise": "lift",
+              "weeks": [2],
+              "sets": [
+                {
+                  "reps": "5",
+                  "rir": 2
+                },
+                {
+                  "reps": "5",
+                  "rir": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [{}, {}],
+      "schedule": [
+        {
+          "weekday": 2,
+          "day": "a"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "the first day of a run",
+      "program": "steady",
+      "today": "2026-12-07",
+      "trained_today": false,
+      "done": [],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-07": "1/a",
+          "2026-12-09": "1/b",
+          "2026-12-11": "1/c"
+        },
+        "candidates": [
+          {
+            "day": "1/a",
+            "weekday": 1
+          },
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "a rest day between two",
+      "program": "steady",
+      "today": "2026-12-08",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-09": "1/b",
+          "2026-12-11": "1/c"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "today is done, the rest of the week is ahead",
+      "program": "steady",
+      "today": "2026-12-07",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-09": "1/b",
+          "2026-12-11": "1/c"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "something else was trained today: the day up next waits",
+      "program": "steady",
+      "today": "2026-12-09",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-11": "1/b"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "the workout of today is still open",
+      "program": "steady",
+      "today": "2026-12-09",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/b",
+          "on": "2026-12-09",
+          "open": true
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-09": "1/b",
+          "2026-12-11": "1/c"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "a missed day comes first and moves the others on",
+      "program": "steady",
+      "today": "2026-12-09",
+      "trained_today": false,
+      "done": [],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-09": "1/a",
+          "2026-12-11": "1/b"
+        },
+        "candidates": [
+          {
+            "day": "1/a",
+            "weekday": 1
+          },
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "a day skipped is stepped over",
+      "program": "steady",
+      "today": "2026-12-09",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": ["1/b"],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-09": "1/c",
+          "2026-12-11": "2/a"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "begun in the middle of a week: the next week has days left of this one",
+      "program": "steady",
+      "today": "2026-12-14",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-11"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-14": "a",
+          "2026-12-16": "b",
+          "2026-12-18": "c"
+        },
+        "ahead": {
+          "2026-12-14": "1/b",
+          "2026-12-16": "1/c",
+          "2026-12-18": "2/a"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 3
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "two weeks of the program in one calendar week",
+      "program": "steady",
+      "today": "2026-12-11",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/b",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/c",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "2/a",
+          "on": "2026-12-10"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 2,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-11": "2/b"
+        },
+        "candidates": [
+          {
+            "day": "2/b",
+            "weekday": 3
+          },
+          {
+            "day": "2/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "the cycle is done",
+      "program": "steady",
+      "today": "2026-12-18",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/b",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/c",
+          "on": "2026-12-11"
+        },
+        {
+          "at": "2/a",
+          "on": "2026-12-14"
+        },
+        {
+          "at": "2/b",
+          "on": "2026-12-16"
+        },
+        {
+          "at": "2/c",
+          "on": "2026-12-18"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 2,
+        "scheduled": {
+          "2026-12-14": "a",
+          "2026-12-16": "b",
+          "2026-12-18": "c"
+        },
+        "ahead": {},
+        "candidates": []
+      }
+    },
+    {
+      "name": "no schedule: the day up next is today",
+      "program": "in_order",
+      "today": "2026-12-09",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {},
+        "ahead": {
+          "2026-12-09": "1/b"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": null
+          },
+          {
+            "day": "1/c",
+            "weekday": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "no schedule and trained today",
+      "program": "in_order",
+      "today": "2026-12-09",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/b",
+          "on": "2026-12-09"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {},
+        "ahead": {},
+        "candidates": [
+          {
+            "day": "1/c",
+            "weekday": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "no schedule, moves mean nothing",
+      "program": "in_order",
+      "today": "2026-12-09",
+      "trained_today": false,
+      "done": [],
+      "skipped": [],
+      "moves": [
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-11",
+          "movedAt": "2026-12-07T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "week": 1,
+        "scheduled": {},
+        "ahead": {
+          "2026-12-09": "1/a"
+        },
+        "candidates": [
+          {
+            "day": "1/a",
+            "weekday": null
+          },
+          {
+            "day": "1/b",
+            "weekday": null
+          },
+          {
+            "day": "1/c",
+            "weekday": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "five days and six by turns: the free Saturday of the first week",
+      "program": "alternating",
+      "today": "2026-12-12",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d5",
+          "on": "2026-12-11"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "d1",
+          "2026-12-08": "d2",
+          "2026-12-09": "d3",
+          "2026-12-10": "d4",
+          "2026-12-11": "d5"
+        },
+        "ahead": {},
+        "candidates": [
+          {
+            "day": "2/d1",
+            "weekday": 1
+          },
+          {
+            "day": "2/d2",
+            "weekday": 2
+          },
+          {
+            "day": "2/d3",
+            "weekday": 3
+          },
+          {
+            "day": "2/d4",
+            "weekday": 4
+          },
+          {
+            "day": "2/d5",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "the free Saturday while a day of the week is left",
+      "program": "alternating",
+      "today": "2026-12-12",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "d1",
+          "2026-12-08": "d2",
+          "2026-12-09": "d3",
+          "2026-12-10": "d4",
+          "2026-12-11": "d5"
+        },
+        "ahead": {},
+        "candidates": [
+          {
+            "day": "1/d5",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Friday of the week of five",
+      "program": "alternating",
+      "today": "2026-12-11",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "d1",
+          "2026-12-08": "d2",
+          "2026-12-09": "d3",
+          "2026-12-10": "d4",
+          "2026-12-11": "d5"
+        },
+        "ahead": {
+          "2026-12-11": "1/d5"
+        },
+        "candidates": [
+          {
+            "day": "1/d5",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "Friday trained: nothing more this week",
+      "program": "alternating",
+      "today": "2026-12-11",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d5",
+          "on": "2026-12-11"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "d1",
+          "2026-12-08": "d2",
+          "2026-12-09": "d3",
+          "2026-12-10": "d4",
+          "2026-12-11": "d5"
+        },
+        "ahead": {},
+        "candidates": [
+          {
+            "day": "2/d1",
+            "weekday": 1
+          },
+          {
+            "day": "2/d2",
+            "weekday": 2
+          },
+          {
+            "day": "2/d3",
+            "weekday": 3
+          },
+          {
+            "day": "2/d4",
+            "weekday": 4
+          },
+          {
+            "day": "2/d5",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "the week of six has its Saturday",
+      "program": "alternating",
+      "today": "2026-12-19",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d5",
+          "on": "2026-12-11"
+        },
+        {
+          "at": "2/d1",
+          "on": "2026-12-14"
+        },
+        {
+          "at": "2/d2",
+          "on": "2026-12-15"
+        },
+        {
+          "at": "2/d3",
+          "on": "2026-12-16"
+        },
+        {
+          "at": "2/d4",
+          "on": "2026-12-17"
+        },
+        {
+          "at": "2/d5",
+          "on": "2026-12-18"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 2,
+        "scheduled": {
+          "2026-12-14": "d1",
+          "2026-12-15": "d2",
+          "2026-12-16": "d3",
+          "2026-12-17": "d4",
+          "2026-12-18": "d5",
+          "2026-12-19": "d6"
+        },
+        "ahead": {
+          "2026-12-19": "2/d6"
+        },
+        "candidates": [
+          {
+            "day": "2/d6",
+            "weekday": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "Monday of the week of six",
+      "program": "alternating",
+      "today": "2026-12-14",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d5",
+          "on": "2026-12-11"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 2,
+        "scheduled": {
+          "2026-12-14": "d1",
+          "2026-12-15": "d2",
+          "2026-12-16": "d3",
+          "2026-12-17": "d4",
+          "2026-12-18": "d5",
+          "2026-12-19": "d6"
+        },
+        "ahead": {
+          "2026-12-14": "2/d1",
+          "2026-12-15": "2/d2",
+          "2026-12-16": "2/d3",
+          "2026-12-17": "2/d4",
+          "2026-12-18": "2/d5",
+          "2026-12-19": "2/d6"
+        },
+        "candidates": [
+          {
+            "day": "2/d1",
+            "weekday": 1
+          },
+          {
+            "day": "2/d2",
+            "weekday": 2
+          },
+          {
+            "day": "2/d3",
+            "weekday": 3
+          },
+          {
+            "day": "2/d4",
+            "weekday": 4
+          },
+          {
+            "day": "2/d5",
+            "weekday": 5
+          },
+          {
+            "day": "2/d6",
+            "weekday": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "a week of six begun early, in the week of five",
+      "program": "alternating",
+      "today": "2026-12-12",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d5",
+          "on": "2026-12-11"
+        },
+        {
+          "at": "2/d1",
+          "on": "2026-12-12"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 2,
+        "scheduled": {
+          "2026-12-07": "d1",
+          "2026-12-08": "d2",
+          "2026-12-09": "d3",
+          "2026-12-10": "d4",
+          "2026-12-11": "d5",
+          "2026-12-12": "d6"
+        },
+        "ahead": {},
+        "candidates": [
+          {
+            "day": "2/d2",
+            "weekday": 2
+          },
+          {
+            "day": "2/d3",
+            "weekday": 3
+          },
+          {
+            "day": "2/d4",
+            "weekday": 4
+          },
+          {
+            "day": "2/d5",
+            "weekday": 5
+          },
+          {
+            "day": "2/d6",
+            "weekday": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "four days shrink to two: Monday",
+      "program": "shrinking",
+      "today": "2026-12-21",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-11"
+        },
+        {
+          "at": "2/d1",
+          "on": "2026-12-14"
+        },
+        {
+          "at": "2/d2",
+          "on": "2026-12-15"
+        },
+        {
+          "at": "2/d3",
+          "on": "2026-12-17"
+        },
+        {
+          "at": "2/d4",
+          "on": "2026-12-18"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 3,
+        "scheduled": {
+          "2026-12-21": "d1",
+          "2026-12-24": "d3"
+        },
+        "ahead": {
+          "2026-12-21": "3/d1",
+          "2026-12-24": "3/d3"
+        },
+        "candidates": [
+          {
+            "day": "3/d1",
+            "weekday": 1
+          },
+          {
+            "day": "3/d3",
+            "weekday": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "four days shrink to two: the free Tuesday",
+      "program": "shrinking",
+      "today": "2026-12-22",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-11"
+        },
+        {
+          "at": "2/d1",
+          "on": "2026-12-14"
+        },
+        {
+          "at": "2/d2",
+          "on": "2026-12-15"
+        },
+        {
+          "at": "2/d3",
+          "on": "2026-12-17"
+        },
+        {
+          "at": "2/d4",
+          "on": "2026-12-18"
+        },
+        {
+          "at": "3/d1",
+          "on": "2026-12-21"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 3,
+        "scheduled": {
+          "2026-12-21": "d1",
+          "2026-12-24": "d3"
+        },
+        "ahead": {
+          "2026-12-24": "3/d3"
+        },
+        "candidates": [
+          {
+            "day": "3/d3",
+            "weekday": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "four days shrink to two: Friday after both",
+      "program": "shrinking",
+      "today": "2026-12-25",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-11"
+        },
+        {
+          "at": "2/d1",
+          "on": "2026-12-14"
+        },
+        {
+          "at": "2/d2",
+          "on": "2026-12-15"
+        },
+        {
+          "at": "2/d3",
+          "on": "2026-12-17"
+        },
+        {
+          "at": "2/d4",
+          "on": "2026-12-18"
+        },
+        {
+          "at": "3/d1",
+          "on": "2026-12-21"
+        },
+        {
+          "at": "3/d3",
+          "on": "2026-12-24"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 3,
+        "scheduled": {
+          "2026-12-21": "d1",
+          "2026-12-24": "d3"
+        },
+        "ahead": {},
+        "candidates": [
+          {
+            "day": "4/d1",
+            "weekday": 1
+          },
+          {
+            "day": "4/d3",
+            "weekday": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "a week with none of its days on the schedule keeps the others' weekdays",
+      "program": "off_schedule",
+      "today": "2026-12-15",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-08"
+        }
+      ],
+      "skipped": [],
+      "moves": [],
+      "expected": {
+        "week": 2,
+        "scheduled": {
+          "2026-12-15": "a"
+        },
+        "ahead": {
+          "2026-12-15": "2/b"
+        },
+        "candidates": [
+          {
+            "day": "2/b",
+            "weekday": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "a day moved onto a rest day",
+      "program": "steady",
+      "today": "2026-12-08",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": [],
+      "moves": [
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "movedAt": "2026-12-07T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-10": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-10": "1/b",
+          "2026-12-11": "1/c"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 4
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "two days traded: today has the other one",
+      "program": "steady",
+      "today": "2026-12-09",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": [],
+      "moves": [
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-11",
+          "movedAt": "2026-12-07T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "c",
+          "2026-12-11": "b"
+        },
+        "ahead": {
+          "2026-12-09": "1/c",
+          "2026-12-11": "1/b"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 5
+          },
+          {
+            "day": "1/c",
+            "weekday": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "two days traded in the week of five",
+      "program": "alternating",
+      "today": "2026-12-10",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        }
+      ],
+      "skipped": [],
+      "moves": [
+        {
+          "from": "2026-12-10",
+          "to": "2026-12-11",
+          "movedAt": "2026-12-07T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "d1",
+          "2026-12-08": "d2",
+          "2026-12-09": "d3",
+          "2026-12-10": "d5",
+          "2026-12-11": "d4"
+        },
+        "ahead": {
+          "2026-12-10": "1/d5",
+          "2026-12-11": "1/d4"
+        },
+        "candidates": [
+          {
+            "day": "1/d4",
+            "weekday": 5
+          },
+          {
+            "day": "1/d5",
+            "weekday": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "a moved week that is done: the free Saturday",
+      "program": "alternating",
+      "today": "2026-12-12",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/d1",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/d2",
+          "on": "2026-12-08"
+        },
+        {
+          "at": "1/d3",
+          "on": "2026-12-09"
+        },
+        {
+          "at": "1/d4",
+          "on": "2026-12-10"
+        },
+        {
+          "at": "1/d5",
+          "on": "2026-12-11"
+        }
+      ],
+      "skipped": [],
+      "moves": [
+        {
+          "from": "2026-12-10",
+          "to": "2026-12-11",
+          "movedAt": "2026-12-07T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "d1",
+          "2026-12-08": "d2",
+          "2026-12-09": "d3",
+          "2026-12-10": "d5",
+          "2026-12-11": "d4"
+        },
+        "ahead": {},
+        "candidates": [
+          {
+            "day": "2/d1",
+            "weekday": 1
+          },
+          {
+            "day": "2/d2",
+            "weekday": 2
+          },
+          {
+            "day": "2/d3",
+            "weekday": 3
+          },
+          {
+            "day": "2/d4",
+            "weekday": 5
+          },
+          {
+            "day": "2/d5",
+            "weekday": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "a moved day skipped is no longer ahead",
+      "program": "steady",
+      "today": "2026-12-08",
+      "trained_today": false,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        }
+      ],
+      "skipped": ["1/c"],
+      "moves": [
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-10",
+          "movedAt": "2026-12-07T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-10": "b",
+          "2026-12-11": "c"
+        },
+        "ahead": {
+          "2026-12-10": "1/b"
+        },
+        "candidates": [
+          {
+            "day": "1/b",
+            "weekday": 4
+          },
+          {
+            "day": "1/c",
+            "weekday": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "moved, and today trained already",
+      "program": "steady",
+      "today": "2026-12-09",
+      "trained_today": true,
+      "done": [
+        {
+          "at": "1/a",
+          "on": "2026-12-07"
+        },
+        {
+          "at": "1/c",
+          "on": "2026-12-09"
+        }
+      ],
+      "skipped": [],
+      "moves": [
+        {
+          "from": "2026-12-09",
+          "to": "2026-12-11",
+          "movedAt": "2026-12-07T09:00:00.000Z"
+        }
+      ],
+      "expected": {
+        "week": 1,
+        "scheduled": {
+          "2026-12-07": "a",
+          "2026-12-09": "c",
+          "2026-12-11": "b"
+        },
+        "ahead": {
+          "2026-12-11": "1/b"
+        },
+        "candidates": [
+          {
+            "day": "2/a",
+            "weekday": 1
+          },
+          {
+            "day": "2/b",
+            "weekday": 5
+          },
+          {
+            "day": "2/c",
+            "weekday": 3
+          }
+        ]
+      }
+    }
+  ]
+}

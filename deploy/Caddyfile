@@ -1,0 +1,72 @@
+{
+	admin off
+	persist_config off
+	http_port 8080
+	https_port 8443
+	servers {
+		protocols h1 h2
+		# Another proxy on this machine or network may say whose request it passes on.
+		trusted_proxies static private_ranges
+	}
+}
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# No other site may show the portal in a frame: on /authorize a click lets an app into the
+		# account.
+		X-Frame-Options DENY
+		Content-Security-Policy "frame-ancestors 'none'"
+		-Server
+	}
+
+	# Administering accounts is for the other containers only, on the port below.
+	@administration path /auth/v1/admin /auth/v1/admin/* /auth/v1/invite
+	handle @administration {
+		respond 404
+	}
+
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999 {
+			header_up X-Real-Ip {client_ip}
+		}
+	}
+
+	@api path /v1/* /health /mcp /oauth/* /.well-known/oauth-*
+	handle @api {
+		reverse_proxy api:3000
+	}
+
+	handle /assets/* {
+		root * /srv
+		@found file
+		header @found Cache-Control "public, max-age=31536000, immutable"
+		file_server
+	}
+
+	handle {
+		root * /srv
+		header Cache-Control no-cache
+		try_files {path} /index.html
+		file_server
+	}
+}
+
+# Not published: what the other containers ask for.
+http://:8081 {
+	handle_path /auth/v1/* {
+		reverse_proxy auth:9999
+	}
+	handle /mail/* {
+		root * /
+		file_server
+	}
+	handle /ready {
+		respond 200
+	}
+	handle {
+		respond 404
+	}
+}

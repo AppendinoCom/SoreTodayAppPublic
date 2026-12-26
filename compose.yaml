@@ -1,0 +1,202 @@
+# A Sore Today server of your own: the database, the sign-in, the API with the MCP server and the web
+# portal behind one address. `docker compose up --detach --build` starts it, with nothing to fill in;
+# settings are in .env (see .env.example), everything else in docs/SELF_HOSTING.md.
+name: soretoday
+
+x-hardened: &hardened
+  restart: unless-stopped
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ['no-new-privileges:true']
+  logging:
+    driver: json-file
+    options: { max-size: 10m, max-file: '3' }
+
+# Runs at every start, does what is left to do and ends.
+x-job: &job
+  <<: *hardened
+  restart: 'no'
+  mem_limit: 128m
+
+x-database-job: &database-job
+  <<: *job
+  build: { context: ., dockerfile: deploy/Dockerfile, target: database-jobs }
+  network_mode: none
+  volumes:
+    - database-socket:/var/run/postgresql
+    - database-secrets:/secrets:ro
+
+services:
+  # Checks the settings and, on the first start, makes the secrets of this server.
+  prepare:
+    <<: *job
+    build: { context: ., dockerfile: deploy/Dockerfile, target: prepare }
+    network_mode: none
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://:8080}
+      SOURCE_URL: ${SOURCE_URL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      - database-secrets:/secrets/database
+      - auth-secrets:/secrets/auth
+      - api-secrets:/secrets/api
+
+  database:
+    <<: *hardened
+    image: postgres:17.12-bookworm@sha256:b05ed042e6779f57c6a9b67eb475035c254a7ac8b6dfb1280491aa5bd83da3b8
+    user: postgres
+    mem_limit: 512m
+    shm_size: 128m
+    stop_grace_period: 1m
+    environment:
+      POSTGRES_PASSWORD_FILE: /secrets/postgres-password
+    volumes:
+      - database:/var/lib/postgresql/data
+      - database-socket:/var/run/postgresql
+      - database-secrets:/secrets:ro
+    networks: [database]
+    depends_on:
+      prepare: { condition: service_completed_successfully }
+    healthcheck:
+      # Over TCP: while it sets itself up, the database answers only on its socket.
+      test: [CMD, pg_isready, --host=127.0.0.1, --username=postgres]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # The logins of the sign-in and of the API, with the passwords `prepare` made.
+  roles:
+    <<: *database-job
+    command: [roles]
+    depends_on:
+      database: { condition: service_healthy }
+
+  # Supabase Auth. It creates and updates its own tables when it starts.
+  auth:
+    <<: *hardened
+    image: supabase/gotrue:v2.199.0@sha256:85c8323c05854ba911a8b2968c513e7e1b4cf7ebf75a30124ae923e7127cf01f
+    entrypoint: [/bin/sh, -c, 'set -a && . /secrets/auth.env && exec auth']
+    mem_limit: 128m
+    environment:
+      API_EXTERNAL_URL: ${PUBLIC_URL:-http://localhost:8080}/auth/v1
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_MAX_POOL_SIZE: 10
+      GOTRUE_SITE_URL: ${PUBLIC_URL:-http://localhost:8080}
+      GOTRUE_URI_ALLOW_LIST: ${APP_SCHEME:-com.techcloud.soretoday}://login-callback,${PUBLIC_URL:-http://localhost:8080}/auth/callback
+      GOTRUE_DISABLE_SIGNUP: ${SIGN_UPS_CLOSED:-false}
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: 'true'
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: 'false'
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_ISSUER: ${PUBLIC_URL:-http://localhost:8080}/auth/v1
+      # The limits against guessing codes count per address; `web` says whose request it is.
+      GOTRUE_RATE_LIMIT_HEADER: X-Real-Ip
+      GOTRUE_MAILER_AUTOCONFIRM: 'false'
+      GOTRUE_MAILER_OTP_LENGTH: 6
+      GOTRUE_MAILER_OTP_EXP: 3600
+      GOTRUE_MAILER_SUBJECTS_CONFIRMATION: Your Sore Today code
+      GOTRUE_MAILER_SUBJECTS_MAGIC_LINK: Your Sore Today code
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: http://web:8081/mail/otp.html
+      GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: http://web:8081/mail/otp.html
+      # Without a host nothing is mailed; `sign-in-code` below shows the code instead.
+      GOTRUE_SMTP_HOST: ${SMTP_HOST:-}
+      GOTRUE_SMTP_PORT: ${SMTP_PORT:-587}
+      GOTRUE_SMTP_USER: ${SMTP_USER:-}
+      GOTRUE_SMTP_PASS: ${SMTP_PASS:-}
+      GOTRUE_SMTP_ADMIN_EMAIL: ${SMTP_FROM:-}
+      GOTRUE_SMTP_SENDER_NAME: ${INSTANCE_NAME:-Sore Today}
+    volumes:
+      - auth-secrets:/secrets:ro
+    networks: [database, front]
+    depends_on:
+      roles: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD, wget, --quiet, --spider, 'http://127.0.0.1:9999/health']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # The tables of Sore Today: every migration this database does not have yet.
+  migrations:
+    <<: *database-job
+    command: [migrations]
+    depends_on:
+      auth: { condition: service_healthy }
+
+  # The API and the MCP server in one process. A code to sign in with, without any mail:
+  # docker compose exec api sign-in-code you@example.com
+  api:
+    <<: *hardened
+    build: { context: ., dockerfile: deploy/Dockerfile, target: api }
+    mem_limit: 512m
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      SUPABASE_URL: ${PUBLIC_URL:-http://localhost:8080}
+      SUPABASE_INTERNAL_URL: http://web:8081
+      SUPABASE_PUBLISHABLE_KEY: sb_publishable_self_hosted
+      AUTH_PROVIDERS: ${AUTH_PROVIDERS:-email}
+      PUBLIC_API_URL: ${PUBLIC_URL:-http://localhost:8080}
+      PUBLIC_MCP_URL: ${PUBLIC_URL:-http://localhost:8080}/mcp
+      PUBLIC_WEB_URL: ${PUBLIC_URL:-http://localhost:8080}
+      TRUST_PROXY: 'true'
+      INSTANCE_NAME: ${INSTANCE_NAME:-Sore Today}
+      SOURCE_URL: ${SOURCE_URL:-}
+      # Every account may do everything.
+      ENTITLEMENTS_MODE: open
+    volumes:
+      - api-secrets:/secrets:ro
+    networks: [database, front]
+    depends_on:
+      migrations: { condition: service_completed_successfully }
+    healthcheck:
+      test: [CMD, wget, --quiet, --spider, 'http://127.0.0.1:3000/health']
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # The web portal, and the only door in: it hands the API and the sign-in what is theirs.
+  web:
+    <<: *hardened
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      target: web
+      args:
+        PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+        EXERCISE_PICTURES: ${EXERCISE_PICTURES:-off}
+    mem_limit: 128m
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://:8080}
+    ports:
+      - ${LISTEN:-127.0.0.1}:${HTTP_PORT:-8080}:8080
+      - ${LISTEN:-127.0.0.1}:${HTTPS_PORT:-8443}:8443
+    volumes:
+      - certificates:/data
+    networks: [front]
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, wget, --quiet, --spider, 'http://127.0.0.1:8081/ready']
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+networks:
+  # Nothing in here reaches the internet, and `web` does not reach the database.
+  database: { internal: true }
+  front: {}
+
+volumes:
+  database: {}
+  database-socket: {}
+  database-secrets: {}
+  auth-secrets: {}
+  api-secrets: {}
+  certificates: {}

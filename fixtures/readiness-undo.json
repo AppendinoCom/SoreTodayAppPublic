@@ -1,0 +1,135 @@
+{
+  "about": "What Undo takes back of a workout eased for the day's Readiness: the app's undoneReadiness and removedAfterUndo, read by the app and the API. `slots` are the program day's as the run plans them, or the plan of a free workout.",
+  "cases": [
+    {
+      "name": "a rep in reserve leaves the patch with nothing else in it",
+      "free": false,
+      "mark": { "level": "lighter", "patched": ["a"] },
+      "slots": [{ "id": "a", "exercise": "bench", "sets": [{ "x": 3, "reps": "6-8", "rir": 2 }] }],
+      "patches": {
+        "a": { "warmups": null, "sets": [{ "x": 3, "reps": "6-8", "rir": 3 }], "extensions": null }
+      },
+      "then": {}
+    },
+    {
+      "name": "what the lifter changed besides stays",
+      "free": false,
+      "mark": { "level": "lighter", "patched": ["a"] },
+      "slots": [{ "id": "a", "exercise": "bench", "sets": [{ "x": 3, "reps": "6-8", "rir": 2 }] }],
+      "patches": {
+        "a": {
+          "note": "slow",
+          "warmups": null,
+          "sets": [{ "x": 4, "reps": "6-8", "rir": 3 }],
+          "extensions": null
+        },
+        "b": { "removed": true }
+      },
+      "then": {
+        "a": {
+          "note": "slow",
+          "warmups": null,
+          "sets": [{ "x": 4, "reps": "6-8", "rir": 2 }],
+          "extensions": null
+        },
+        "b": { "removed": true }
+      }
+    },
+    {
+      "name": "a slot without a patch any more has nothing to take back",
+      "free": false,
+      "mark": { "level": "lighter", "patched": ["a"] },
+      "slots": [{ "id": "a", "exercise": "bench", "sets": [{ "x": 3, "reps": "6-8", "rir": 2 }] }],
+      "patches": {},
+      "then": {}
+    },
+    {
+      "name": "cardio gets the session of the day back",
+      "free": false,
+      "mark": {
+        "level": "lighter",
+        "cardio": {
+          "run": {
+            "warmups": null,
+            "sets": [{ "seconds": 1680, "cardio": { "kind": "work", "effort": 7 } }],
+            "extensions": null
+          }
+        }
+      },
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "inputMode": "distance",
+          "sets": [{ "seconds": 1680, "cardio": { "kind": "work", "effort": 7 } }]
+        }
+      ],
+      "patches": {
+        "run": {
+          "note": "hilly",
+          "warmups": null,
+          "sets": [{ "seconds": 1260, "cardio": { "kind": "work", "effort": 5 } }],
+          "extensions": null
+        }
+      },
+      "then": { "run": { "note": "hilly" } }
+    },
+    {
+      "name": "a free workout has them back in its own plan",
+      "free": true,
+      "mark": {
+        "level": "lighter",
+        "patched": ["a"],
+        "cardio": {
+          "run": {
+            "warmups": null,
+            "sets": [{ "seconds": 1680, "cardio": { "kind": "work", "effort": 7 } }],
+            "extensions": null
+          }
+        }
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [{ "x": 2, "reps": "5" }],
+          "sets": [{ "reps": "6-8", "rir": 1 }, { "reps": "6-8" }]
+        },
+        { "id": "b", "exercise": "row", "sets": [{ "x": 2, "reps": "8", "rir": 3 }] },
+        {
+          "id": "run",
+          "exercise": "running",
+          "inputMode": "distance",
+          "sets": [{ "seconds": 1260, "cardio": { "kind": "work", "effort": 5 } }]
+        }
+      ],
+      "then": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [{ "x": 2, "reps": "5" }],
+          "sets": [{ "reps": "6-8", "rir": 0 }, { "reps": "6-8" }]
+        },
+        { "id": "b", "exercise": "row", "sets": [{ "x": 2, "reps": "8", "rir": 3 }] },
+        {
+          "id": "run",
+          "exercise": "running",
+          "inputMode": "distance",
+          "sets": [{ "seconds": 1680, "cardio": { "kind": "work", "effort": 7 } }]
+        }
+      ]
+    },
+    {
+      "name": "held weights changed no set",
+      "free": true,
+      "mark": { "level": "hold" },
+      "slots": [{ "id": "a", "exercise": "bench", "sets": [{ "reps": "6-8", "rir": 1 }] }],
+      "then": [{ "id": "a", "exercise": "bench", "sets": [{ "reps": "6-8", "rir": 1 }] }]
+    }
+  ],
+  "removed": [
+    { "now": [2], "ours": [2], "then": [] },
+    { "now": [1, 2], "ours": [2], "then": [1] },
+    { "now": [], "ours": [2], "then": [] }
+  ]
+}

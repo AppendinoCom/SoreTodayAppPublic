@@ -1,0 +1,138 @@
+{
+  "format": "soretoday.plan",
+  "kind": "routines",
+  "version": 1,
+  "exportedAt": "2026-12-21T10:00:00.000Z",
+  "name": "Home",
+  "exercises": [
+    {
+      "id": "own.towel-row",
+      "name": "Towel Inverted Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Lats", "Biceps"],
+      "equipment": ["bodyweight"],
+      "note": "Towels over the bar, heels on the floor",
+      "custom": true
+    }
+  ],
+  "routines": [
+    {
+      "routine": {
+        "id": "routine-home-full",
+        "name": "Home Full Body",
+        "slots": [
+          {
+            "id": "routine-home-full.1",
+            "exercise": "lib.0289",
+            "sets": [
+              {
+                "rir": 2,
+                "x": 3,
+                "reps": "8-10",
+                "rest": 90
+              }
+            ]
+          },
+          {
+            "id": "routine-home-full.2",
+            "exercise": "lib.1459",
+            "sets": [
+              {
+                "rir": 2,
+                "x": 3,
+                "reps": "10",
+                "rest": 90
+              }
+            ]
+          },
+          {
+            "id": "routine-home-full.3",
+            "exercise": "own.towel-row",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-12",
+                "rest": 75
+              }
+            ]
+          },
+          {
+            "id": "routine-home-full.4",
+            "exercise": "lib.0662",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "15",
+                "rest": 60
+              }
+            ]
+          },
+          {
+            "id": "routine-home-full.5",
+            "exercise": "lib.0276",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "12",
+                "rest": 45
+              }
+            ]
+          }
+        ]
+      },
+      "createdAt": "2026-11-09T00:00:00.000Z",
+      "updatedAt": "2026-11-09T00:00:00.000Z",
+      "folderId": "folder-home"
+    },
+    {
+      "routine": {
+        "id": "routine-core",
+        "name": "Core Finisher",
+        "slots": [
+          {
+            "id": "routine-core.1",
+            "exercise": "lib.0276",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "12",
+                "rest": 30
+              }
+            ]
+          },
+          {
+            "id": "routine-core.2",
+            "exercise": "lib.0472",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10",
+                "rest": 45
+              }
+            ]
+          },
+          {
+            "id": "routine-core.3",
+            "exercise": "lib.0175",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "15",
+                "rest": 45
+              }
+            ]
+          }
+        ]
+      },
+      "createdAt": "2026-11-09T00:00:00.000Z",
+      "updatedAt": "2026-11-09T00:00:00.000Z",
+      "folderId": "folder-home"
+    }
+  ],
+  "routineFolders": [
+    {
+      "id": "folder-home",
+      "name": "Home"
+    }
+  ]
+}

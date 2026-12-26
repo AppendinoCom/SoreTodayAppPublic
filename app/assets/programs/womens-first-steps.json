@@ -1,0 +1,1257 @@
+{
+  "schema": 3,
+  "id": "womens-first-steps",
+  "name": "Women’s First Steps",
+  "version": "2026-12-24",
+  "shortDescription": "Full body days for women new to the gym, with most of the work for legs and glutes.",
+  "description": "Three workouts a week that train the whole body, and legs and glutes the most. The upper body gets what it needs to grow stronger with them.\n\n**Time:** 50 to 60 minutes a workout, with the rests.\n\n**Days off:** Keep at least one between two workouts. Which weekdays you train is up to you.\n\n**Form first:** Learn a lift with a weight that feels too easy. Film a set from the side now and then and look at it before the next one.\n\n**Effort:** RIR is how many more reps you could have done. It stands next to the last set of an exercise only. RIR 2 means you stop that set when two more would still have worked; the sets before it are done with the same weight and feel easier.\n\n**Getting stronger:** Keep your weight until all sets come in at the highest number of the range. Then take the next one up and work your way from the lowest number again. The app keeps count and tells you when it is time.\n\n**Warm-up:** Five minutes of brisk walking or cycling. After that the plan has lighter sets before the first exercises: light is about half of your weight for the day, moderate about two thirds and heavy about 85%.\n\n**Your cycle:** There is no need to plan around it. On a day when you feel weak, leave out the last set of each exercise and go on as planned next time.\n\n**Sore is fine, pain is not:** Swap an exercise that hurts a joint. If the pain stays, stop and ask a doctor.\n\n**Afterwards:** Go on with Women’s Upper/Lower, or repeat Block 2 with the weights you have now.",
+  "schedule": [
+    {"weekday": 1, "day": "d1"},
+    {"weekday": 2},
+    {"weekday": 3, "day": "d2"},
+    {"weekday": 4},
+    {"weekday": 5, "day": "d3"},
+    {"weekday": 6},
+    {"weekday": 7}
+  ],
+  "exercises": [
+    {
+      "id": "leg-press",
+      "name": "Leg Press",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["sled-machine"],
+      "note": "Lower until the hips are about to lift off the seat, then push through the whole foot.",
+      "subs": ["hack-squat", "smith-machine-squat", "goblet-squat"],
+      "libraryId": "0739"
+    },
+    {
+      "id": "db-rdl",
+      "name": "DB RDL",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Glutes", "Lower Back"],
+      "equipment": ["dumbbell"],
+      "note": "Dumbbells slide down the front of your legs. Hips go back, back stays flat, knees soft.",
+      "subs": ["barbell-rdl", "45-hyperextension", "cable-pull-through"],
+      "libraryId": "1459"
+    },
+    {
+      "id": "machine-chest-press",
+      "name": "Machine Chest Press",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["machine"],
+      "note": "Handles level with the middle of your chest. Shoulders back on the pad, elbows slightly below them.",
+      "subs": ["db-bench-press", "smith-machine-bench-press", "push-up"],
+      "libraryId": "0577"
+    },
+    {
+      "id": "overhand-lat-pulldown",
+      "name": "Overhand Lat Pulldown",
+      "muscles": ["Lats"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["cable"],
+      "note": "Hands just outside your shoulders, palms away. Bar to the upper chest.",
+      "subs": ["neutral-grip-lat-pulldown", "machine-pulldown", "pull-up"],
+      "libraryId": "0198"
+    },
+    {
+      "id": "machine-hip-abduction",
+      "name": "Machine Hip Abduction",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings"],
+      "equipment": ["machine"],
+      "note": "Lean forward a little and push the knees out. Hold for a moment, then let them come in slowly.",
+      "subs": ["cable-hip-abduction", "lateral-band-walk", "banded-hip-abduction"],
+      "libraryId": "0597"
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "muscles": ["Abs"],
+      "equipment": ["bodyweight"],
+      "video": "https://www.youtube.com/watch?v=kL_NJAkCQBg",
+      "note": "Elbows under the shoulders, hips tucked. Stop when the lower back starts to sag.",
+      "subs": ["long-lever-plank", "side-plank"]
+    },
+    {
+      "id": "barbell-hip-thrust",
+      "name": "Barbell Hip Thrust",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Abs"],
+      "equipment": ["barbell"],
+      "note": "Upper back on the bench, shins upright at the top. Finish with the hips, not with an arched back.",
+      "subs": ["glute-bridge", "cable-pull-through", "single-leg-db-hip-thrust"],
+      "libraryId": "3562"
+    },
+    {
+      "id": "goblet-squat",
+      "name": "Goblet Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Weight at your chest, elbows between the knees at the bottom. Heels down.",
+      "subs": ["leg-press", "smith-machine-squat", "db-static-lunge"],
+      "libraryId": "1760"
+    },
+    {
+      "id": "seated-cable-row",
+      "name": "Seated Cable Row",
+      "muscles": ["Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["cable"],
+      "note": "Sit tall, handle to your stomach. The torso hardly moves.",
+      "subs": ["machine-row", "chest-supported-db-row", "single-arm-db-row"],
+      "libraryId": "0861"
+    },
+    {
+      "id": "seated-db-shoulder-press",
+      "name": "Seated DB Shoulder Press",
+      "muscles": ["Shoulders"],
+      "secondaryMuscles": ["Triceps", "Mid Back"],
+      "equipment": ["dumbbell"],
+      "note": "Back on the pad, dumbbells at ear height. Press up without them touching.",
+      "subs": ["machine-shoulder-press", "standing-db-shoulder-press"],
+      "libraryId": "0405"
+    },
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated Leg Curl",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Calves"],
+      "equipment": ["machine"],
+      "note": "Lean forward a little for more stretch. Pull the heels under you and return slowly.",
+      "subs": ["lying-leg-curl", "db-leg-curl"],
+      "libraryId": "0599"
+    },
+    {
+      "id": "cable-crunch",
+      "name": "Cable Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Obliques"],
+      "equipment": ["cable"],
+      "note": "Hips stay where they are. Roll the spine down, ribs to pelvis, instead of sitting back.",
+      "subs": ["machine-crunch", "weighted-crunch", "reverse-crunch"],
+      "libraryId": "0175"
+    },
+    {
+      "id": "db-reverse-lunge",
+      "name": "DB Reverse Lunge",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Step back and lower the knee. The front leg does the work on the way up.",
+      "subs": ["db-static-lunge", "db-step-up", "smith-machine-reverse-lunge"],
+      "libraryId": "0381"
+    },
+    {
+      "id": "db-bulgarian-split-squat",
+      "name": "DB Bulgarian Split Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Back foot on the bench, front foot far enough that its heel stays down. Go straight down.",
+      "subs": ["smith-machine-lunge", "db-step-up", "db-reverse-lunge"],
+      "libraryId": "0410"
+    },
+    {
+      "id": "45-hyperextension",
+      "name": "45° Hyperextension",
+      "muscles": ["Lower Back"],
+      "secondaryMuscles": ["Glutes", "Hamstrings"],
+      "equipment": ["bodyweight"],
+      "note": "The pad ends just below your hip bones. Fold at the hips, then rise until your body is one line.",
+      "subs": ["cable-pull-through", "db-rdl", "reverse-hyper"],
+      "libraryId": "0489"
+    },
+    {
+      "id": "neutral-grip-lat-pulldown",
+      "name": "Neutral-Grip Lat Pulldown",
+      "muscles": ["Lats"],
+      "secondaryMuscles": ["Biceps", "Mid Back", "Rear Delts"],
+      "equipment": ["cable"],
+      "note": "Palms face each other. Elbows come down in front of you, arms long at the top.",
+      "subs": ["overhand-lat-pulldown", "machine-pulldown", "chin-up"],
+      "libraryId": "0818"
+    },
+    {
+      "id": "cable-glute-kickback",
+      "name": "Cable Glute Kickback",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Quads"],
+      "equipment": ["cable"],
+      "note": "Lean on the machine and push the heel back. Stop before the lower back arches.",
+      "subs": ["machine-glute-kickback", "donkey-kickback"],
+      "libraryId": "0228"
+    },
+    {
+      "id": "db-lateral-raise",
+      "name": "DB Lateral Raise",
+      "muscles": ["Side Delts"],
+      "secondaryMuscles": ["Traps"],
+      "equipment": ["dumbbell"],
+      "note": "Lift out wide with slightly bent elbows, to shoulder height. Lower slower than you lift.",
+      "subs": ["cable-lateral-raise", "machine-lateral-raise"],
+      "libraryId": "0334"
+    },
+    {
+      "id": "triceps-pressdown-rope",
+      "name": "Triceps Pressdown (Rope)",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["cable"],
+      "note": "Spread the rope at the bottom until the arms are straight. Elbows at your sides.",
+      "subs": ["overhead-cable-triceps-extension-rope", "db-triceps-kickback", "close-grip-push-up"],
+      "libraryId": "0200"
+    },
+    {
+      "id": "db-curl",
+      "name": "DB Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "Elbows by your sides. Turn the palms up on the way and lower to straight arms.",
+      "subs": ["ez-bar-curl", "cable-ez-curl", "db-hammer-curl"],
+      "libraryId": "0294"
+    },
+    {
+      "id": "hack-squat",
+      "name": "Hack Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["sled-machine"],
+      "note": "Back flat on the pad. Go as deep as you can with your hips down and heels on the plate.",
+      "libraryId": "0743"
+    },
+    {
+      "id": "smith-machine-squat",
+      "name": "Smith Machine Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["smith-machine"],
+      "note": "Feet slightly in front of the bar. Sit deep with the back against it.",
+      "libraryId": "0770"
+    },
+    {
+      "id": "barbell-rdl",
+      "name": "Barbell RDL",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Glutes", "Lower Back"],
+      "equipment": ["barbell"],
+      "note": "Soft knees, bar against your legs. Push the hips back until the hamstrings stop you.",
+      "libraryId": "0085"
+    },
+    {
+      "id": "cable-pull-through",
+      "name": "Cable Pull-Through",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Lower Back"],
+      "equipment": ["cable"],
+      "note": "Face away with the rope between your legs. Hips back, then stand up by squeezing the glutes.",
+      "libraryId": "0196"
+    },
+    {
+      "id": "db-bench-press",
+      "name": "DB Bench Press",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["dumbbell"],
+      "note": "Lower the dumbbells beside your chest, forearms upright. Press up and slightly together.",
+      "libraryId": "0289"
+    },
+    {
+      "id": "smith-machine-bench-press",
+      "name": "Smith Machine Bench Press",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["smith-machine"],
+      "note": "Set the bench so the bar meets your lower chest. Shoulder blades back.",
+      "libraryId": "0748"
+    },
+    {
+      "id": "push-up",
+      "name": "Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders", "Abs"],
+      "equipment": ["bodyweight"],
+      "note": "One line from head to heels. Chest to the floor, elbows at about 45°.",
+      "libraryId": "0662"
+    },
+    {
+      "id": "machine-pulldown",
+      "name": "Machine Pulldown",
+      "muscles": ["Back"],
+      "secondaryMuscles": ["Biceps", "Mid Back", "Rear Delts"],
+      "equipment": ["machine"],
+      "note": "Chest up. Drive the elbows down to your sides and let the arms go long at the top.",
+      "libraryId": "0579"
+    },
+    {
+      "id": "pull-up",
+      "name": "Pull-Up",
+      "muscles": ["Lats"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["bodyweight", "pull-up-bar"],
+      "note": "Start from a full hang. Elbows down to your ribs, chest to the bar.",
+      "libraryId": "0652"
+    },
+    {
+      "id": "cable-hip-abduction",
+      "name": "Cable Hip Abduction",
+      "muscles": ["Glutes"],
+      "equipment": ["cable"],
+      "video": "https://youtu.be/552L1K3Rb_Q",
+      "note": "Cuff on the far ankle. Move the leg out to the side with the hips level."
+    },
+    {
+      "id": "lateral-band-walk",
+      "name": "Lateral Band Walk",
+      "muscles": ["Glutes"],
+      "equipment": ["band"],
+      "video": "https://youtu.be/sOYvvFPYdsU",
+      "note": "Band above the knees, half squat. Small steps to the side, feet never together."
+    },
+    {
+      "id": "banded-hip-abduction",
+      "name": "Banded Hip Abduction",
+      "muscles": ["Abductors"],
+      "secondaryMuscles": ["Glutes", "Hamstrings"],
+      "equipment": ["band"],
+      "note": "Band above the knees. Push the knees apart, hold for a moment, and come in slowly.",
+      "libraryId": "3006"
+    },
+    {
+      "id": "long-lever-plank",
+      "name": "Long-Lever Plank",
+      "muscles": ["Abs"],
+      "equipment": ["bodyweight"],
+      "video": "https://youtu.be/9rFS1gg0vJM",
+      "note": "Elbows further forward than in a normal plank. Squeeze glutes and abs."
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "muscles": ["Obliques"],
+      "secondaryMuscles": ["Glutes"],
+      "equipment": ["bodyweight"],
+      "note": "Elbow under the shoulder, body in one line. Hips forward and up.",
+      "libraryId": "0705"
+    },
+    {
+      "id": "glute-bridge",
+      "name": "Glute Bridge",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Lower Back"],
+      "equipment": ["barbell"],
+      "note": "Feet close to your hips. Lift until knees, hips and shoulders are in line, and squeeze.",
+      "libraryId": "1409"
+    },
+    {
+      "id": "single-leg-db-hip-thrust",
+      "name": "Single-Leg DB Hip Thrust",
+      "muscles": ["Glutes"],
+      "equipment": ["dumbbell"],
+      "video": "https://youtu.be/V8uasBf-Es8",
+      "note": "Upper back on the bench, one foot down. Hips stay level."
+    },
+    {
+      "id": "db-static-lunge",
+      "name": "DB Static Lunge",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Feet stay where they are for the whole set. Straight down, straight up.",
+      "libraryId": "0336"
+    },
+    {
+      "id": "machine-row",
+      "name": "Machine Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["machine"],
+      "note": "Chest on the pad. Pull the elbows back and squeeze, then reach forward.",
+      "libraryId": "1350"
+    },
+    {
+      "id": "chest-supported-db-row",
+      "name": "Chest-Supported DB Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Shoulders"],
+      "equipment": ["dumbbell"],
+      "note": "Chest on an incline bench. Pull the elbows back past your ribs and lower to straight arms.",
+      "libraryId": "0327"
+    },
+    {
+      "id": "single-arm-db-row",
+      "name": "Single-Arm DB Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "One hand on the bench. Elbow to your hip, shoulder stretched at the bottom.",
+      "libraryId": "0292"
+    },
+    {
+      "id": "machine-shoulder-press",
+      "name": "Machine Shoulder Press",
+      "muscles": ["Shoulders"],
+      "secondaryMuscles": ["Triceps", "Chest"],
+      "equipment": ["machine"],
+      "note": "Back on the pad, handles at ear height at the start. Press without shrugging.",
+      "libraryId": "0603"
+    },
+    {
+      "id": "standing-db-shoulder-press",
+      "name": "Standing DB Shoulder Press",
+      "muscles": ["Shoulders"],
+      "secondaryMuscles": ["Triceps", "Mid Back"],
+      "equipment": ["dumbbell"],
+      "note": "Glutes tight, ribs down. Press up from ear height.",
+      "libraryId": "0426"
+    },
+    {
+      "id": "lying-leg-curl",
+      "name": "Lying Leg Curl",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Calves"],
+      "equipment": ["machine"],
+      "note": "Hips pressed into the pad. Curl the heels to your seat and lower until the legs are nearly straight.",
+      "libraryId": "0586"
+    },
+    {
+      "id": "db-leg-curl",
+      "name": "DB Leg Curl",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Glutes"],
+      "equipment": ["dumbbell"],
+      "note": "Lie face down with a dumbbell between your feet. Curl to 90° and lower slowly.",
+      "libraryId": "0339"
+    },
+    {
+      "id": "machine-crunch",
+      "name": "Machine Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Obliques"],
+      "equipment": ["machine"],
+      "note": "Bend in the middle: ribs down to the pelvis. The arms only hold on.",
+      "libraryId": "1452"
+    },
+    {
+      "id": "weighted-crunch",
+      "name": "Weighted Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Obliques"],
+      "equipment": ["added-weight"],
+      "note": "Weight on your chest. Curl up slowly, lower back on the floor.",
+      "libraryId": "0832"
+    },
+    {
+      "id": "reverse-crunch",
+      "name": "Reverse Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors"],
+      "equipment": ["bodyweight"],
+      "note": "Bring the knees in and roll the hips off the floor. Lower them slowly.",
+      "libraryId": "0872"
+    },
+    {
+      "id": "db-step-up",
+      "name": "DB Step-Up",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["dumbbell"],
+      "note": "Put the whole foot on the box. Rise with that leg and don’t push off with the other.",
+      "libraryId": "0431"
+    },
+    {
+      "id": "smith-machine-reverse-lunge",
+      "name": "Smith Machine Reverse Lunge",
+      "muscles": ["Glutes", "Quads"],
+      "equipment": ["smith-machine"],
+      "video": "https://youtu.be/D0KZo_gBsw0",
+      "note": "Step back under the bar and lower the knee. The front leg brings you up."
+    },
+    {
+      "id": "smith-machine-lunge",
+      "name": "Smith Machine Lunge",
+      "muscles": ["Glutes", "Quads"],
+      "equipment": ["smith-machine"],
+      "video": "https://youtu.be/SEjKxJGg_C8",
+      "note": "Front foot well ahead of the bar. Straight down, push through the heel."
+    },
+    {
+      "id": "reverse-hyper",
+      "name": "Reverse Hyper",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Lower Back"],
+      "equipment": ["bodyweight"],
+      "note": "Chest on the pad, legs hanging. Raise them until they are level, without a swing.",
+      "libraryId": "1423"
+    },
+    {
+      "id": "chin-up",
+      "name": "Chin-Up",
+      "muscles": ["Lats"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["bodyweight", "pull-up-bar"],
+      "note": "Palms face you, about shoulder width. Pull the elbows down in front of you, hang fully between reps.",
+      "libraryId": "1326"
+    },
+    {
+      "id": "machine-glute-kickback",
+      "name": "Machine Glute Kickback",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings"],
+      "equipment": ["machine"],
+      "note": "Push the heel back until the hip is straight. The lower back doesn’t help.",
+      "libraryId": "2286"
+    },
+    {
+      "id": "donkey-kickback",
+      "name": "Donkey Kickback",
+      "muscles": ["Glutes"],
+      "equipment": ["bodyweight"],
+      "note": "On hands and knees. Push one heel to the ceiling with the knee bent and the back still."
+    },
+    {
+      "id": "cable-lateral-raise",
+      "name": "Cable Lateral Raise",
+      "muscles": ["Side Delts"],
+      "secondaryMuscles": ["Traps"],
+      "equipment": ["cable"],
+      "note": "The cable runs behind or in front of you at hand height. Lift out to the side, not up.",
+      "libraryId": "0178"
+    },
+    {
+      "id": "machine-lateral-raise",
+      "name": "Machine Lateral Raise",
+      "muscles": ["Side Delts"],
+      "secondaryMuscles": ["Traps", "Mid Back"],
+      "equipment": ["machine"],
+      "note": "Push with the elbows, not the hands. Stop at shoulder height.",
+      "libraryId": "0584"
+    },
+    {
+      "id": "overhead-cable-triceps-extension-rope",
+      "name": "Overhead Cable Triceps Extension (Rope)",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Shoulders"],
+      "equipment": ["cable"],
+      "note": "Back to the cable. Let the rope pull your hands behind your neck, then straighten the arms.",
+      "libraryId": "0194"
+    },
+    {
+      "id": "db-triceps-kickback",
+      "name": "DB Triceps Kickback",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Shoulders"],
+      "equipment": ["dumbbell"],
+      "note": "Upper arm along your body and still. Straighten the elbow, then bend it slowly.",
+      "libraryId": "0333"
+    },
+    {
+      "id": "close-grip-push-up",
+      "name": "Close-Grip Push Up",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Chest", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hands under your chest, elbows along the body. Hips don’t sag.",
+      "libraryId": "0259"
+    },
+    {
+      "id": "ez-bar-curl",
+      "name": "EZ-Bar Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["ez-bar"],
+      "note": "Hold the angled part of the bar. Elbows at your sides, lower until the arms are straight.",
+      "libraryId": "0447"
+    },
+    {
+      "id": "cable-ez-curl",
+      "name": "Cable EZ Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["cable", "ez-bar"],
+      "note": "Step back from a low pulley so the cable pulls at the bottom, too. Elbows still.",
+      "libraryId": "0868"
+    },
+    {
+      "id": "db-hammer-curl",
+      "name": "DB Hammer Curl",
+      "muscles": ["Biceps"],
+      "secondaryMuscles": ["Forearms"],
+      "equipment": ["dumbbell"],
+      "note": "Palms face each other from start to end. Elbows still, no leaning back.",
+      "libraryId": "0313"
+    }
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "name": "Day 1: Leg Press and Push",
+      "slots": [
+        {
+          "id": "d1.leg-press",
+          "exercise": "leg-press",
+          "warmups": [
+            {"reps": "6-10", "rest": 15, "intensity": "light"},
+            {"reps": "4-6", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d1.db-rdl",
+          "exercise": "db-rdl",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d1.machine-chest-press",
+          "exercise": "machine-chest-press",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d1.overhand-lat-pulldown",
+          "exercise": "overhand-lat-pulldown",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d1.machine-hip-abduction",
+          "exercise": "machine-hip-abduction",
+          "sets": [
+            {"reps": "12-20", "rest": 60},
+            {"reps": "12-20", "rir": 1, "rest": 60}
+          ],
+          "restNote": "1-2 min"
+        },
+        {
+          "id": "d1.plank",
+          "exercise": "plank",
+          "sets": [
+            {"x": 2, "reps": "20-40 sec", "rest": 60}
+          ],
+          "restNote": "1-2 min",
+          "input": "time"
+        }
+      ],
+      "progression": "double"
+    },
+    {
+      "id": "d2",
+      "name": "Day 2: Hip Thrust and Shoulders",
+      "slots": [
+        {
+          "id": "d2.barbell-hip-thrust",
+          "exercise": "barbell-hip-thrust",
+          "warmups": [
+            {"reps": "6-10", "rest": 15, "intensity": "light"},
+            {"reps": "4-6", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d2.goblet-squat",
+          "exercise": "goblet-squat",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d2.seated-cable-row",
+          "exercise": "seated-cable-row",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d2.seated-db-shoulder-press",
+          "exercise": "seated-db-shoulder-press",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d2.seated-leg-curl",
+          "exercise": "seated-leg-curl",
+          "sets": [
+            {"x": 2, "reps": "10-15", "rest": 60},
+            {"reps": "10-15", "rir": 1, "rest": 60}
+          ],
+          "restNote": "1-2 min"
+        },
+        {
+          "id": "d2.cable-crunch",
+          "exercise": "cable-crunch",
+          "sets": [
+            {"reps": "10-15", "rest": 60},
+            {"reps": "10-15", "rir": 1, "rest": 60}
+          ],
+          "restNote": "1-2 min"
+        }
+      ],
+      "progression": "double"
+    },
+    {
+      "id": "d3",
+      "name": "Day 3: Lunge and Back",
+      "slots": [
+        {
+          "id": "d3.db-reverse-lunge",
+          "exercise": "db-reverse-lunge",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "note": "Each leg.\n\nStep back and lower the knee. The front leg does the work on the way up.",
+          "restNote": "2-3 min",
+          "weeks": [1, 2, 3, 4, 5, 6]
+        },
+        {
+          "id": "d3.db-bulgarian-split-squat",
+          "exercise": "db-bulgarian-split-squat",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "note": "Each leg.\n\nBack foot on the bench, front foot far enough that its heel stays down. Go straight down.",
+          "restNote": "2-3 min",
+          "weeks": [7, 8, 9, 10]
+        },
+        {
+          "id": "d3.45-hyperextension",
+          "exercise": "45-hyperextension",
+          "sets": [
+            {"x": 2, "reps": "10-15", "rest": 60},
+            {"reps": "10-15", "rir": 2, "rest": 60}
+          ],
+          "note": "Round the upper back a little and squeeze the glutes at the top.\n\nThe pad ends just below your hip bones. Fold at the hips, then rise until your body is one line.",
+          "restNote": "1-2 min"
+        },
+        {
+          "id": "d3.machine-chest-press",
+          "exercise": "machine-chest-press",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d3.neutral-grip-lat-pulldown",
+          "exercise": "neutral-grip-lat-pulldown",
+          "warmups": [
+            {"reps": "6-10", "rest": 45, "intensity": "moderate"}
+          ],
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ],
+          "restNote": "2-3 min"
+        },
+        {
+          "id": "d3.cable-glute-kickback",
+          "exercise": "cable-glute-kickback",
+          "sets": [
+            {"reps": "12-15", "rest": 45},
+            {"reps": "12-15", "rir": 1, "rest": 45}
+          ],
+          "note": "Each leg.\n\nLean on the machine and push the heel back. Stop before the lower back arches.",
+          "restNote": "45-60 sec"
+        },
+        {
+          "id": "d3.db-lateral-raise",
+          "exercise": "db-lateral-raise",
+          "sets": [
+            {"reps": "12-15", "rest": 45},
+            {"reps": "12-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec"
+        },
+        {
+          "id": "d3.triceps-pressdown-rope",
+          "exercise": "triceps-pressdown-rope",
+          "sets": [
+            {"reps": "10-15", "rest": 45},
+            {"reps": "10-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45
+        },
+        {
+          "id": "d3.db-curl",
+          "exercise": "db-curl",
+          "sets": [
+            {"reps": "10-15", "rest": 45},
+            {"reps": "10-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45
+        }
+      ],
+      "progression": "double"
+    }
+  ],
+  "weeks": [
+    {
+      "label": "Intro Week",
+      "note": "Look for your weights. Every set ends well before it gets hard, so write down what you used and start week 2 a little above it.",
+      "patches": {
+        "d1.leg-press": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.machine-chest-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.overhand-lat-pulldown": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.machine-hip-abduction": {
+          "sets": [
+            {"reps": "12-20", "rir": 3, "rest": 60}
+          ]
+        },
+        "d1.plank": {
+          "sets": [
+            {"reps": "20-40 sec", "rest": 60}
+          ]
+        },
+        "d2.barbell-hip-thrust": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.goblet-squat": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.seated-cable-row": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.seated-db-shoulder-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.seated-leg-curl": {
+          "sets": [
+            {"reps": "10-15", "rest": 60},
+            {"reps": "10-15", "rir": 3, "rest": 60}
+          ]
+        },
+        "d2.cable-crunch": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 60}
+          ]
+        },
+        "d3.db-reverse-lunge": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.45-hyperextension": {
+          "sets": [
+            {"reps": "10-15", "rest": 60},
+            {"reps": "10-15", "rir": 4, "rest": 60}
+          ]
+        },
+        "d3.machine-chest-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.neutral-grip-lat-pulldown": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.cable-glute-kickback": {
+          "sets": [
+            {"reps": "12-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-lateral-raise": {
+          "sets": [
+            {"reps": "12-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.triceps-pressdown-rope": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-curl": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 45}
+          ]
+        }
+      }
+    },
+    {"label": "Block 1"},
+    {"label": "Block 1"},
+    {"label": "Block 1"},
+    {"label": "Block 1"},
+    {
+      "label": "Deload Week",
+      "note": "The weights of last week with a set less for each exercise. You should leave every workout fresh.",
+      "patches": {
+        "d1.leg-press": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.machine-chest-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.overhand-lat-pulldown": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d1.machine-hip-abduction": {
+          "sets": [
+            {"reps": "12-20", "rir": 3, "rest": 60}
+          ]
+        },
+        "d1.plank": {
+          "sets": [
+            {"reps": "20-40 sec", "rest": 60}
+          ]
+        },
+        "d2.barbell-hip-thrust": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.goblet-squat": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.seated-cable-row": {
+          "sets": [
+            {"reps": "10-12", "rest": 120},
+            {"reps": "10-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.seated-db-shoulder-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d2.seated-leg-curl": {
+          "sets": [
+            {"reps": "10-15", "rest": 60},
+            {"reps": "10-15", "rir": 3, "rest": 60}
+          ]
+        },
+        "d2.cable-crunch": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 60}
+          ]
+        },
+        "d3.db-reverse-lunge": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.45-hyperextension": {
+          "sets": [
+            {"reps": "10-15", "rest": 60},
+            {"reps": "10-15", "rir": 4, "rest": 60}
+          ]
+        },
+        "d3.machine-chest-press": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.neutral-grip-lat-pulldown": {
+          "sets": [
+            {"reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 4, "rest": 120}
+          ]
+        },
+        "d3.cable-glute-kickback": {
+          "sets": [
+            {"reps": "12-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-lateral-raise": {
+          "sets": [
+            {"reps": "12-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.triceps-pressdown-rope": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 45}
+          ]
+        },
+        "d3.db-curl": {
+          "sets": [
+            {"reps": "10-15", "rir": 3, "rest": 45}
+          ]
+        }
+      }
+    },
+    {
+      "label": "Block 2",
+      "note": "Fewer reps with more weight in the big exercises, and one more set for the glutes.",
+      "patches": {
+        "d1.leg-press": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.machine-hip-abduction": {
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 60},
+            {"reps": "12-20", "rir": 1, "rest": 60}
+          ]
+        },
+        "d2.barbell-hip-thrust": {
+          "sets": [
+            {"x": 3, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ]
+        },
+        "d2.goblet-squat": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d3.cable-glute-kickback": {
+          "sets": [
+            {"x": 2, "reps": "12-15", "rest": 45},
+            {"reps": "12-15", "rir": 1, "rest": 45}
+          ]
+        }
+      }
+    },
+    {
+      "label": "Block 2",
+      "patches": {
+        "d1.leg-press": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.machine-hip-abduction": {
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 60},
+            {"reps": "12-20", "rir": 1, "rest": 60}
+          ]
+        },
+        "d2.barbell-hip-thrust": {
+          "sets": [
+            {"x": 3, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ]
+        },
+        "d2.goblet-squat": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d3.cable-glute-kickback": {
+          "sets": [
+            {"x": 2, "reps": "12-15", "rest": 45},
+            {"reps": "12-15", "rir": 1, "rest": 45}
+          ]
+        }
+      }
+    },
+    {
+      "label": "Block 2",
+      "patches": {
+        "d1.leg-press": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.machine-hip-abduction": {
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 60},
+            {"reps": "12-20", "rir": 1, "rest": 60}
+          ]
+        },
+        "d2.barbell-hip-thrust": {
+          "sets": [
+            {"x": 3, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ]
+        },
+        "d2.goblet-squat": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d3.cable-glute-kickback": {
+          "sets": [
+            {"x": 2, "reps": "12-15", "rest": 45},
+            {"reps": "12-15", "rir": 1, "rest": 45}
+          ]
+        }
+      }
+    },
+    {
+      "label": "Block 2",
+      "patches": {
+        "d1.leg-press": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.db-rdl": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d1.machine-hip-abduction": {
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 60},
+            {"reps": "12-20", "rir": 1, "rest": 60}
+          ]
+        },
+        "d2.barbell-hip-thrust": {
+          "sets": [
+            {"x": 3, "reps": "8-12", "rest": 120},
+            {"reps": "8-12", "rir": 2, "rest": 120}
+          ]
+        },
+        "d2.goblet-squat": {
+          "sets": [
+            {"x": 2, "reps": "8-10", "rest": 120},
+            {"reps": "8-10", "rir": 2, "rest": 120}
+          ]
+        },
+        "d3.cable-glute-kickback": {
+          "sets": [
+            {"x": 2, "reps": "12-15", "rest": 45},
+            {"reps": "12-15", "rir": 1, "rest": 45}
+          ]
+        }
+      }
+    }
+  ]
+}

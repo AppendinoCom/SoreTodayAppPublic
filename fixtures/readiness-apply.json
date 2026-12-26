@@ -1,0 +1,1744 @@
+{
+  "about": "What the day's Readiness does to one workout as it starts: the app's applyReadiness, read by the app and the API. `slots` are the plan of a free workout or the program's day; expected are the mark, the working sets taken out by slot, and the slots or the patches after.",
+  "cases": [
+    {
+      "name": "held weights change no set",
+      "free": true,
+      "level": "hold",
+      "cardioOnly": false,
+      "band": "moderate",
+      "score": 43,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 600,
+              "cardio": {
+                "kind": "work",
+                "effort": 8
+              }
+            },
+            {
+              "seconds": 1200,
+              "cardio": {
+                "kind": "steady",
+                "effort": 4
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "hold",
+          "band": "moderate",
+          "score": 43
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "bench",
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 2
+              }
+            ]
+          },
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 600,
+                "cardio": {
+                  "kind": "work",
+                  "effort": 8
+                }
+              },
+              {
+                "seconds": 1200,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 4
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a set off from three, one more in reserve",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "curl",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "10-12",
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "row",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "removed": {
+            "a": [3],
+            "c": [2]
+          },
+          "patched": ["a", "b"]
+        },
+        "removed": {
+          "a": [3],
+          "c": [2]
+        },
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "bench",
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 3
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "curl",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10-12",
+                "rir": 2
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "exercise": "row",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "8-10"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "the same over a program day",
+      "free": false,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "curl",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "10-12",
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "row",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "removed": {
+            "a": [3],
+            "c": [2]
+          },
+          "patched": ["a", "b"]
+        },
+        "removed": {
+          "a": [3],
+          "c": [2]
+        },
+        "patches": {
+          "a": {
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 3
+              }
+            ],
+            "extensions": null
+          },
+          "b": {
+            "warmups": null,
+            "sets": [
+              {
+                "x": 2,
+                "reps": "10-12",
+                "rir": 2
+              }
+            ],
+            "extensions": null
+          }
+        }
+      }
+    },
+    {
+      "name": "sets of their own, with a drop set",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "m",
+          "exercise": "squat",
+          "sets": [
+            {
+              "reps": "5",
+              "rir": 1
+            },
+            {
+              "reps": "8",
+              "rir": 2
+            },
+            {
+              "reps": "8"
+            }
+          ],
+          "extensions": [
+            {
+              "type": "drop",
+              "weightChange": "-25%"
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "removed": {
+            "m": [2]
+          },
+          "patched": ["m"]
+        },
+        "removed": {
+          "m": [2]
+        },
+        "slots": [
+          {
+            "id": "m",
+            "exercise": "squat",
+            "sets": [
+              {
+                "reps": "5",
+                "rir": 2
+              },
+              {
+                "reps": "8",
+                "rir": 3
+              },
+              {
+                "reps": "8"
+              }
+            ],
+            "extensions": [
+              {
+                "type": "drop",
+                "weightChange": "-25%"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "without a band and a score",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": null,
+      "score": null,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "removed": {
+            "a": [3]
+          },
+          "patched": ["a"]
+        },
+        "removed": {
+          "a": [3]
+        },
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "bench",
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 3
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "a steady run is a quarter shorter in zone 2",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "warmups": [
+            {
+              "seconds": 300,
+              "cardio": {
+                "kind": "warmup",
+                "effort": 3
+              }
+            }
+          ],
+          "sets": [
+            {
+              "seconds": 2400,
+              "cardio": {
+                "kind": "steady",
+                "effort": 6,
+                "zoneTo": 3
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": [
+                {
+                  "seconds": 300,
+                  "cardio": {
+                    "kind": "warmup",
+                    "effort": 3
+                  }
+                }
+              ],
+              "sets": [
+                {
+                  "seconds": 2400,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 6,
+                    "zoneTo": 3
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "warmups": [
+              {
+                "seconds": 300,
+                "cardio": {
+                  "kind": "warmup",
+                  "effort": 3
+                }
+              }
+            ],
+            "sets": [
+              {
+                "seconds": 1800,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "an easy run gets shorter and keeps its aims",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 2400,
+              "cardio": {
+                "kind": "steady",
+                "effort": 4,
+                "pace": [360, 390],
+                "incline": 1
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "seconds": 2400,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 4,
+                    "pace": [360.0, 390.0],
+                    "incline": 1.0
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 1800,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 4,
+                  "pace": [360.0, 390.0],
+                  "incline": 1.0
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "intervals become one steady part",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "warmups": [
+            {
+              "seconds": 600,
+              "cardio": {
+                "kind": "warmup",
+                "effort": 4
+              }
+            }
+          ],
+          "sets": [
+            {
+              "seconds": 180,
+              "cardio": {
+                "kind": "work",
+                "effort": 9
+              }
+            },
+            {
+              "seconds": 120,
+              "cardio": {
+                "kind": "recovery",
+                "effort": 3
+              }
+            },
+            {
+              "seconds": 180,
+              "cardio": {
+                "kind": "work",
+                "effort": 9
+              }
+            },
+            {
+              "seconds": 120,
+              "cardio": {
+                "kind": "recovery",
+                "effort": 3
+              }
+            },
+            {
+              "seconds": 180,
+              "cardio": {
+                "kind": "work",
+                "effort": 9
+              }
+            },
+            {
+              "seconds": 120,
+              "cardio": {
+                "kind": "recovery",
+                "effort": 3
+              }
+            },
+            {
+              "seconds": 300,
+              "cardio": {
+                "kind": "cooldown",
+                "effort": 3
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": [
+                {
+                  "seconds": 600,
+                  "cardio": {
+                    "kind": "warmup",
+                    "effort": 4
+                  }
+                }
+              ],
+              "sets": [
+                {
+                  "seconds": 180,
+                  "cardio": {
+                    "kind": "work",
+                    "effort": 9
+                  }
+                },
+                {
+                  "seconds": 120,
+                  "cardio": {
+                    "kind": "recovery",
+                    "effort": 3
+                  }
+                },
+                {
+                  "seconds": 180,
+                  "cardio": {
+                    "kind": "work",
+                    "effort": 9
+                  }
+                },
+                {
+                  "seconds": 120,
+                  "cardio": {
+                    "kind": "recovery",
+                    "effort": 3
+                  }
+                },
+                {
+                  "seconds": 180,
+                  "cardio": {
+                    "kind": "work",
+                    "effort": 9
+                  }
+                },
+                {
+                  "seconds": 120,
+                  "cardio": {
+                    "kind": "recovery",
+                    "effort": 3
+                  }
+                },
+                {
+                  "seconds": 300,
+                  "cardio": {
+                    "kind": "cooldown",
+                    "effort": 3
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "warmups": [
+              {
+                "seconds": 600,
+                "cardio": {
+                  "kind": "warmup",
+                  "effort": 4
+                }
+              }
+            ],
+            "sets": [
+              {
+                "seconds": 660,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              },
+              {
+                "seconds": 300,
+                "cardio": {
+                  "kind": "cooldown",
+                  "effort": 3
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "by distance at its pace",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "meters": 8000,
+              "cardio": {
+                "kind": "steady",
+                "effort": 7,
+                "pace": [300, 320]
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "meters": 8000,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 7,
+                    "pace": [300.0, 320.0]
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 1860,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a short session stays at a quarter of an hour",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 1080,
+              "cardio": {
+                "kind": "steady",
+                "effort": 7
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "seconds": 1080,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 7
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 900,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a session under a quarter of an hour keeps its time",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 600,
+              "cardio": {
+                "kind": "work",
+                "effort": 8
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "seconds": 600,
+                  "cardio": {
+                    "kind": "work",
+                    "effort": 8
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 600,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a recovery walk stays",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 2400,
+              "cardio": {
+                "kind": "steady",
+                "effort": 3
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 2400,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 3
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a run/walk step stays",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 60,
+              "cardio": {
+                "kind": "work",
+                "effort": 5
+              }
+            },
+            {
+              "seconds": 90,
+              "cardio": {
+                "kind": "recovery",
+                "effort": 2
+              }
+            },
+            {
+              "seconds": 60,
+              "cardio": {
+                "kind": "work",
+                "effort": 5
+              }
+            },
+            {
+              "seconds": 90,
+              "cardio": {
+                "kind": "recovery",
+                "effort": 2
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 60,
+                "cardio": {
+                  "kind": "work",
+                  "effort": 5
+                }
+              },
+              {
+                "seconds": 90,
+                "cardio": {
+                  "kind": "recovery",
+                  "effort": 2
+                }
+              },
+              {
+                "seconds": 60,
+                "cardio": {
+                  "kind": "work",
+                  "effort": 5
+                }
+              },
+              {
+                "seconds": 90,
+                "cardio": {
+                  "kind": "recovery",
+                  "effort": 2
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a guided session the lifter picked stays",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "warmups": [
+            {
+              "seconds": 300,
+              "cardio": {
+                "kind": "warmup",
+                "effort": 3,
+                "guide": "endurance"
+              }
+            }
+          ],
+          "sets": [
+            {
+              "seconds": 1800,
+              "cardio": {
+                "kind": "steady",
+                "effort": 4,
+                "guide": "endurance"
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "warmups": [
+              {
+                "seconds": 300,
+                "cardio": {
+                  "kind": "warmup",
+                  "effort": 3,
+                  "guide": "endurance"
+                }
+              }
+            ],
+            "sets": [
+              {
+                "seconds": 1800,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 4,
+                  "guide": "endurance"
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a session with a goal stays",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "meters": 5000,
+              "cardio": {
+                "kind": "steady",
+                "effort": 5,
+                "goal": {
+                  "kind": "distance",
+                  "value": 5000
+                }
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "meters": 5000,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5,
+                  "goal": {
+                    "kind": "distance",
+                    "value": 5000
+                  }
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a guided block after lifting gets easier",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 1800,
+              "cardio": {
+                "kind": "steady",
+                "effort": 6,
+                "guide": "tempo"
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "removed": {
+            "a": [3]
+          },
+          "patched": ["a"],
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "seconds": 1800,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 6,
+                    "guide": "tempo"
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {
+          "a": [3]
+        },
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "bench",
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 3
+              }
+            ]
+          },
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 1380,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5,
+                  "guide": "fatBurn"
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sets without targets get shorter in proportion",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "warmups": [
+            {
+              "seconds": 300
+            }
+          ],
+          "sets": [
+            {
+              "seconds": 1200,
+              "meters": 3000
+            },
+            {
+              "seconds": 600
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": [
+                {
+                  "seconds": 300
+                }
+              ],
+              "sets": [
+                {
+                  "seconds": 1200,
+                  "meters": 3000
+                },
+                {
+                  "seconds": 600
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "warmups": [
+              {
+                "seconds": 300
+              }
+            ],
+            "sets": [
+              {
+                "seconds": 920,
+                "meters": 2300
+              },
+              {
+                "seconds": 460
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sets by distance alone stay",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "meters": 5000
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "meters": 5000
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "easier cardio leaves the lifts alone",
+      "free": true,
+      "level": "lighter",
+      "cardioOnly": true,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 2400,
+              "cardio": {
+                "kind": "steady",
+                "effort": 7
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "seconds": 2400,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 7
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {},
+        "slots": [
+          {
+            "id": "a",
+            "exercise": "bench",
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 2
+              }
+            ]
+          },
+          {
+            "id": "run",
+            "exercise": "running",
+            "sets": [
+              {
+                "seconds": 1800,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              }
+            ],
+            "input": "distance"
+          }
+        ]
+      }
+    },
+    {
+      "name": "cardio of a program day",
+      "free": false,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 2400,
+              "cardio": {
+                "kind": "steady",
+                "effort": 7
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "removed": {
+            "a": [3]
+          },
+          "patched": ["a"],
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "seconds": 2400,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 7
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {
+          "a": [3]
+        },
+        "patches": {
+          "a": {
+            "warmups": [
+              {
+                "x": 2
+              }
+            ],
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 3
+              }
+            ],
+            "extensions": null
+          },
+          "run": {
+            "warmups": null,
+            "sets": [
+              {
+                "seconds": 1800,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              }
+            ],
+            "extensions": null
+          }
+        }
+      }
+    },
+    {
+      "name": "over what the workout changed already",
+      "free": false,
+      "level": "lighter",
+      "cardioOnly": false,
+      "band": "low",
+      "score": 28,
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "bench",
+          "warmups": [
+            {
+              "x": 2
+            }
+          ],
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "exercise": "running",
+          "sets": [
+            {
+              "seconds": 2400,
+              "cardio": {
+                "kind": "steady",
+                "effort": 7
+              }
+            }
+          ],
+          "input": "distance"
+        }
+      ],
+      "patches": {
+        "a": {
+          "note": "slow",
+          "warmups": null,
+          "sets": [
+            {
+              "x": 4,
+              "reps": "6-8",
+              "rir": 1
+            }
+          ],
+          "extensions": null
+        },
+        "run": {
+          "note": "hilly"
+        }
+      },
+      "expected": {
+        "mark": {
+          "level": "lighter",
+          "band": "low",
+          "score": 28,
+          "removed": {
+            "a": [3]
+          },
+          "patched": ["a"],
+          "cardio": {
+            "run": {
+              "warmups": null,
+              "sets": [
+                {
+                  "seconds": 2400,
+                  "cardio": {
+                    "kind": "steady",
+                    "effort": 7
+                  }
+                }
+              ],
+              "extensions": null
+            }
+          }
+        },
+        "removed": {
+          "a": [3]
+        },
+        "patches": {
+          "a": {
+            "note": "slow",
+            "warmups": null,
+            "sets": [
+              {
+                "x": 4,
+                "reps": "6-8",
+                "rir": 2
+              }
+            ],
+            "extensions": null
+          },
+          "run": {
+            "note": "hilly",
+            "warmups": null,
+            "sets": [
+              {
+                "seconds": 1800,
+                "cardio": {
+                  "kind": "steady",
+                  "effort": 5
+                }
+              }
+            ],
+            "extensions": null
+          }
+        }
+      }
+    }
+  ]
+}

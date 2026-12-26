@@ -1,0 +1,135 @@
+{
+  "about": "The first start on a phone and on the web: the settings it is kept in, the order of its steps, what the question about the focus writes, and how the settings one of them left behind read on the other. Used by app/test/domain/onboarding/first_start_shared_test.dart, api/src/features/getting-started/getting-started.shared.test.ts and web/src/features/start/firstStart.shared.test.ts.",
+  "keys": {
+    "completed": "onboarding.completed",
+    "step": "onboarding.step",
+    "history": "onboarding.history",
+    "start": "onboarding.start",
+    "listHidden": "onboarding.checklistDismissed"
+  },
+  "answers": {
+    "goal": ["loseFat", "generalFitness", "buildMuscle", "getStronger"],
+    "level": ["beginner", "intermediate", "advanced"],
+    "start": ["program", "smart", "routine", "workout"]
+  },
+  "steps": [
+    {
+      "outcome": "workouts",
+      "app": [
+        "language",
+        "welcome",
+        "focus",
+        "goal",
+        "experience",
+        "days",
+        "place",
+        "history",
+        "server",
+        "start"
+      ],
+      "web": ["focus", "goal", "experience", "days", "place", "history", "start"]
+    },
+    {
+      "outcome": "workoutsAndWellness",
+      "app": [
+        "language",
+        "welcome",
+        "focus",
+        "goal",
+        "experience",
+        "days",
+        "place",
+        "connect",
+        "checkIn",
+        "history",
+        "server",
+        "start"
+      ],
+      "web": ["focus", "goal", "experience", "days", "place", "checkIn", "history", "start"]
+    },
+    {
+      "outcome": "wellness",
+      "app": ["language", "welcome", "focus", "connect", "checkIn", "sleepGoal", "server", "ready"],
+      "web": ["focus", "checkIn", "sleepGoal"]
+    }
+  ],
+  "resume": [
+    { "outcome": "workouts", "left": "days", "app": "days", "web": "days" },
+    { "outcome": "workouts", "left": "history", "app": "history", "web": "history" },
+    { "outcome": "workouts", "left": "server", "app": "server", "web": "start" },
+    { "outcome": "workouts", "left": "start", "app": "start", "web": "start" },
+    { "outcome": "workoutsAndWellness", "left": "connect", "app": "connect", "web": "checkIn" },
+    { "outcome": "wellness", "left": "ready", "app": "ready", "web": "sleepGoal" },
+    { "outcome": "workouts", "left": "ofANewerApp", "app": "language", "web": "focus" }
+  ],
+  "focus": [
+    {
+      "choice": { "focus": "workouts", "wellness": false },
+      "writes": { "appFocus": "workouts", "wellnessEnabled": false, "wellnessGuideSeen": true }
+    },
+    {
+      "choice": { "focus": "workouts", "wellness": true },
+      "writes": { "appFocus": "workouts", "wellnessEnabled": true, "wellnessGuideSeen": true }
+    },
+    {
+      "choice": { "focus": "wellness", "wellness": false },
+      "writes": { "appFocus": "wellness", "wellnessEnabled": true, "wellnessGuideSeen": true }
+    }
+  ],
+  "reads": [
+    {
+      "name": "finished on the web with a routine of their own",
+      "settings": {
+        "trainingProfile": { "goal": "buildMuscle", "level": "intermediate", "daysPerWeek": 4 },
+        "onboarding.completed": true,
+        "onboarding.start": "routine"
+      },
+      "profile": {
+        "goal": "buildMuscle",
+        "level": "intermediate",
+        "daysPerWeek": 4,
+        "completed": true,
+        "step": null,
+        "history": null,
+        "start": "routine",
+        "listHidden": false
+      }
+    },
+    {
+      "name": "left half-way",
+      "settings": {
+        "trainingProfile": { "goal": "loseFat" },
+        "onboarding.step": "experience"
+      },
+      "profile": {
+        "goal": "loseFat",
+        "level": null,
+        "daysPerWeek": null,
+        "completed": false,
+        "step": "experience",
+        "history": null,
+        "start": null,
+        "listHidden": false
+      }
+    },
+    {
+      "name": "finished in the app, with the list hidden",
+      "settings": {
+        "onboarding.completed": true,
+        "onboarding.history": "imported",
+        "onboarding.start": "smart",
+        "onboarding.checklistDismissed": true
+      },
+      "profile": {
+        "goal": null,
+        "level": null,
+        "daysPerWeek": null,
+        "completed": true,
+        "step": null,
+        "history": "imported",
+        "start": "smart",
+        "listHidden": true
+      }
+    }
+  ]
+}

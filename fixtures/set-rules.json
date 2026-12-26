@@ -1,0 +1,117 @@
+{
+  "about": "Shared cases of what a logged set counts for. The app is the reference (app/lib/domain/stats/training_sets.dart isWorkSet and setVolume, muscle_volume.dart setCredit, one_rep_max.dart estimateOneRepMax); the API (api/src/engine/stats/sets.ts and one-rep-max.ts) must agree. Read by app/test/domain/stats/set_rules_shared_test.dart and api/src/features/stats/set-rules.shared.test.ts. oneRepMax is rounded to two decimals.",
+  "cases": [
+    {
+      "name": "a working set",
+      "set": { "type": "working", "weight": 100, "reps": 5 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 500,
+      "oneRepMax": 116.67
+    },
+    {
+      "name": "a single is its own max",
+      "set": { "type": "working", "weight": 140, "reps": 1 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 140,
+      "oneRepMax": 140
+    },
+    {
+      "name": "past twelve reps no max",
+      "set": { "type": "working", "weight": 60, "reps": 13 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 780,
+      "oneRepMax": null
+    },
+    {
+      "name": "twelve reps still one",
+      "set": { "type": "working", "weight": 60, "reps": 12 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 720,
+      "oneRepMax": 84
+    },
+    {
+      "name": "a warm-up counts nothing",
+      "set": { "type": "warmup", "weight": 60, "reps": 10 },
+      "workSet": false,
+      "credit": 0,
+      "volume": 600,
+      "oneRepMax": 80
+    },
+    {
+      "name": "a drop set counts half for muscles",
+      "set": { "type": "drop", "weight": 70, "reps": 6 },
+      "workSet": true,
+      "credit": 0.5,
+      "volume": 420,
+      "oneRepMax": 84
+    },
+    {
+      "name": "a set with nothing logged",
+      "set": { "type": "working" },
+      "workSet": false,
+      "credit": 0,
+      "volume": 0,
+      "oneRepMax": null
+    },
+    {
+      "name": "a band instead of a weight",
+      "set": { "type": "working", "weightText": "red band", "reps": 12 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 0,
+      "oneRepMax": null
+    },
+    {
+      "name": "a hold's time alone is no set",
+      "set": { "type": "hold", "seconds": 20 },
+      "workSet": false,
+      "credit": 0,
+      "volume": 0,
+      "oneRepMax": null
+    },
+    {
+      "name": "a timed set counts",
+      "set": { "type": "working", "seconds": 60 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 0,
+      "oneRepMax": null
+    },
+    {
+      "name": "a distance is work but no muscle set",
+      "set": { "type": "working", "seconds": 1500, "meters": 5000 },
+      "workSet": true,
+      "credit": 0,
+      "volume": 0,
+      "oneRepMax": null
+    },
+    {
+      "name": "no weight, no volume and no max",
+      "set": { "type": "working", "weight": 0, "reps": 8 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 0,
+      "oneRepMax": null
+    },
+    {
+      "name": "a weight with no rep made, no volume and no max",
+      "set": { "type": "working", "weight": 80, "reps": 0 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 0,
+      "oneRepMax": null
+    },
+    {
+      "name": "a weight that helps, no volume and no max",
+      "set": { "type": "working", "weight": -20, "reps": 8 },
+      "workSet": true,
+      "credit": 1,
+      "volume": 0,
+      "oneRepMax": null
+    }
+  ]
+}

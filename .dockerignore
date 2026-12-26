@@ -1,0 +1,23 @@
+# Only what the images are built from.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!api
+!mcp
+!web
+!db/package.json
+!db/supabase/migrations
+!db/supabase/templates
+!app/assets/library
+!app/assets/plan_texts
+!app/assets/programs
+!app/assets/templates
+!deploy
+!scripts/exercise-pictures.mjs
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*

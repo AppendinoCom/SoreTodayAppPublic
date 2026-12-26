@@ -1,0 +1,241 @@
+{
+  "about": "Shared cases of the weekly sets a muscle should get for a goal and a level, and how a week's sets stand against them. The app is the reference (app/lib/domain/analysis/plan_standards.dart, volume_checks.dart); the API (api/src/engine/stats/muscle-load.ts) must give the same. Read by app/test/domain/analysis/weekly_set_ranges_shared_test.dart and api/src/features/stats/muscle-load.shared.test.ts. `Back` is the back as a whole; a strength goal knows no far states.",
+  "major": ["Chest", "Back", "Quads", "Hamstrings"],
+  "minor": ["Glutes", "Side Delts", "Rear Delts", "Biceps", "Triceps", "Calves", "Abs"],
+  "standards": [
+    {
+      "goal": "buildMuscle",
+      "level": "beginner",
+      "major": [8, 16],
+      "minor": [4, 16],
+      "holdsBackBelow": 3
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "major": [10, 20],
+      "minor": [5, 20],
+      "holdsBackBelow": 4
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "advanced",
+      "major": [12, 24],
+      "minor": [6, 24],
+      "holdsBackBelow": 5
+    },
+    {
+      "goal": "getStronger",
+      "level": "beginner",
+      "major": [4, 14],
+      "minor": [2, 14],
+      "holdsBackBelow": 2
+    },
+    {
+      "goal": "getStronger",
+      "level": "intermediate",
+      "major": [6, 16],
+      "minor": [3, 16],
+      "holdsBackBelow": 2
+    },
+    {
+      "goal": "getStronger",
+      "level": "advanced",
+      "major": [8, 18],
+      "minor": [4, 18],
+      "holdsBackBelow": 3
+    },
+    {
+      "goal": "generalFitness",
+      "level": "beginner",
+      "major": [4, 12],
+      "minor": [2, 12],
+      "holdsBackBelow": 2
+    },
+    {
+      "goal": "generalFitness",
+      "level": "intermediate",
+      "major": [6, 16],
+      "minor": [3, 16],
+      "holdsBackBelow": 3
+    },
+    {
+      "goal": "generalFitness",
+      "level": "advanced",
+      "major": [8, 18],
+      "minor": [4, 18],
+      "holdsBackBelow": 4
+    },
+    {
+      "goal": "loseFat",
+      "level": "beginner",
+      "major": [4, 12],
+      "minor": [2, 12],
+      "holdsBackBelow": 2
+    },
+    {
+      "goal": "loseFat",
+      "level": "intermediate",
+      "major": [6, 16],
+      "minor": [3, 16],
+      "holdsBackBelow": 3
+    },
+    {
+      "goal": "loseFat",
+      "level": "advanced",
+      "major": [8, 18],
+      "minor": [4, 18],
+      "holdsBackBelow": 4
+    }
+  ],
+  "cases": [
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 0,
+      "state": "farBelow"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 3,
+      "state": "farBelow"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 4,
+      "state": "below"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 9,
+      "state": "below"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 10,
+      "state": "within"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 20,
+      "state": "within"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 21,
+      "state": "above"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 30,
+      "state": "above"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 31,
+      "state": "farAbove"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Back",
+      "sets": 12,
+      "state": "within"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Biceps",
+      "sets": 0,
+      "state": "below"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Biceps",
+      "sets": 4,
+      "state": "below"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Biceps",
+      "sets": 5,
+      "state": "within"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "intermediate",
+      "muscle": "Calves",
+      "sets": 31,
+      "state": "farAbove"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "beginner",
+      "muscle": "Hamstrings",
+      "sets": 8,
+      "state": "within"
+    },
+    {
+      "goal": "buildMuscle",
+      "level": "advanced",
+      "muscle": "Hamstrings",
+      "sets": 8,
+      "state": "below"
+    },
+    {
+      "goal": "getStronger",
+      "level": "intermediate",
+      "muscle": "Quads",
+      "sets": 1,
+      "state": "below"
+    },
+    {
+      "goal": "getStronger",
+      "level": "intermediate",
+      "muscle": "Quads",
+      "sets": 6,
+      "state": "within"
+    },
+    {
+      "goal": "getStronger",
+      "level": "intermediate",
+      "muscle": "Quads",
+      "sets": 25,
+      "state": "above"
+    },
+    {
+      "goal": "loseFat",
+      "level": "intermediate",
+      "muscle": "Chest",
+      "sets": 2,
+      "state": "farBelow"
+    },
+    { "goal": "loseFat", "level": "intermediate", "muscle": "Chest", "sets": 6, "state": "within" },
+    {
+      "goal": "generalFitness",
+      "level": "beginner",
+      "muscle": "Chest",
+      "sets": 13,
+      "state": "above"
+    }
+  ]
+}

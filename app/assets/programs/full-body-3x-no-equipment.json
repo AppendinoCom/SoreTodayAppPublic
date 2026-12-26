@@ -1,0 +1,588 @@
+{
+  "schema": 3,
+  "id": "full-body-3x-no-equipment",
+  "name": "Full Body 3x: No Equipment",
+  "version": "2026-12-24",
+  "shortDescription": "Three full body routines without equipment for home and for travel, about 30 minutes each.",
+  "description": "Each routine trains the whole body in three pairs. One is worth doing on its own; all three make a week.\n\n**Time:** 25 to 35 minutes a workout, with the rests.\n\n**What you need:** Some floor, a chair and a heavy table that cannot tip, or a door frame to hold on to. Pull on the table once with your full weight before you lie down under it.\n\n**Pairs:** Exercises with the same letter take turns: a set of the first, a short rest, a set of the second. It saves time: one muscle rests while the other works.\n\n**Effort:** RIR is how many more reps you could have done. It stands next to the last set of an exercise only. RIR 2 means you stop that set when two more clean ones would still have worked; the sets before it feel easier.\n\n**Getting stronger:** Add reps until all sets come in at the highest number of the range. Then take a harder swap and work your way up from the lowest number again. The swaps of an exercise are listed from the easiest to the hardest.\n\n**Warm-up:** Three to five minutes: march on the spot, circle your arms, then ten slow squats without a weight.",
+  "exercises": [
+    {
+      "id": "bodyweight-squat",
+      "name": "Bodyweight Squat",
+      "muscles": ["Quads", "Glutes"],
+      "secondaryMuscles": ["Hamstrings"],
+      "equipment": ["bodyweight"],
+      "note": "Sit down as deep as you can with flat heels. Arms in front help the balance.",
+      "subs": ["chair-squat", "bodyweight-split-squat"],
+      "libraryId": "3119"
+    },
+    {
+      "id": "incline-push-up",
+      "name": "Incline Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hands on a table or a sofa that cannot slide. Chest to the edge, body in one line.",
+      "subs": ["wall-push-up", "kneeling-push-up", "push-up"],
+      "libraryId": "0493"
+    },
+    {
+      "id": "table-row",
+      "name": "Table Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["bodyweight"],
+      "note": "Lie under a heavy table and hold its edge, knees bent. Pull your chest up to it.",
+      "subs": ["doorway-row", "door-towel-row", "straight-leg-table-row"],
+      "libraryId": "2300"
+    },
+    {
+      "id": "floor-glute-bridge",
+      "name": "Floor Glute Bridge",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Abs"],
+      "equipment": ["bodyweight"],
+      "note": "On your back, heels close to your hips. Lift, squeeze for a second at the top, lower slowly.",
+      "subs": ["glute-bridge-march", "single-leg-glute-bridge"],
+      "libraryId": "3013"
+    },
+    {
+      "id": "bodyweight-calf-raise",
+      "name": "Bodyweight Calf Raise",
+      "muscles": ["Calves"],
+      "equipment": ["bodyweight"],
+      "note": "One hand on a wall. Up onto the big toe, stop for a second, lower slowly.",
+      "subs": ["single-leg-calf-raise", "donkey-calf-raise"],
+      "libraryId": "1373"
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "muscles": ["Abs"],
+      "equipment": ["bodyweight"],
+      "video": "https://www.youtube.com/watch?v=kL_NJAkCQBg",
+      "note": "Elbows under the shoulders, hips tucked. Stop when the lower back starts to sag.",
+      "subs": ["side-plank", "long-lever-plank"]
+    },
+    {
+      "id": "bodyweight-lunge",
+      "name": "Bodyweight Lunge",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["bodyweight"],
+      "note": "A long step forward, back knee almost to the floor. Push yourself back with the front leg.",
+      "subs": ["bodyweight-split-squat", "bodyweight-bulgarian-split-squat"],
+      "libraryId": "3470"
+    },
+    {
+      "id": "doorway-row",
+      "name": "Doorway Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hold the door frame with both hands, feet close to it. Lean back to straight arms and pull yourself in.",
+      "subs": ["door-towel-row", "table-row"],
+      "libraryId": "3166"
+    },
+    {
+      "id": "kneeling-push-up",
+      "name": "Kneeling Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Knees on the floor, one line from knees to head. Chest all the way down.",
+      "subs": ["wall-push-up", "incline-push-up", "push-up"],
+      "libraryId": "3211"
+    },
+    {
+      "id": "sliding-leg-curl",
+      "name": "Sliding Leg Curl",
+      "muscles": ["Hamstrings"],
+      "secondaryMuscles": ["Glutes", "Quads"],
+      "equipment": ["bodyweight"],
+      "note": "On your back, heels on something that slides. Hips up while the legs go out and in.",
+      "subs": ["floor-glute-bridge", "glute-bridge-march", "single-leg-glute-bridge"],
+      "libraryId": "0730"
+    },
+    {
+      "id": "floor-y-raise",
+      "name": "Floor Y-Raise",
+      "muscles": ["Traps", "Rear Delts"],
+      "equipment": ["bodyweight"],
+      "note": "Face down, arms long in a Y, thumbs up. Lift the arms and hold for a second.",
+      "subs": ["supermans"]
+    },
+    {
+      "id": "side-plank",
+      "name": "Side Plank",
+      "muscles": ["Obliques"],
+      "secondaryMuscles": ["Glutes"],
+      "equipment": ["bodyweight"],
+      "note": "Elbow under the shoulder, body in one line. Hips forward and up.",
+      "subs": ["plank", "side-plank-leg-raise"],
+      "libraryId": "0705"
+    },
+    {
+      "id": "bodyweight-split-squat",
+      "name": "Bodyweight Split Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["bodyweight"],
+      "note": "One foot in front, one behind, and both stay there. Straight down, straight up.",
+      "subs": ["chair-squat", "bodyweight-lunge", "bodyweight-bulgarian-split-squat"],
+      "libraryId": "2368"
+    },
+    {
+      "id": "pike-push-up",
+      "name": "Pike Push-Up",
+      "muscles": ["Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hips high, legs nearly straight. Lower the top of your head to a point in front of your hands.",
+      "subs": ["plank-shoulder-tap", "decline-push-up"]
+    },
+    {
+      "id": "single-leg-glute-bridge",
+      "name": "Single-Leg Glute Bridge",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Quads"],
+      "equipment": ["bodyweight"],
+      "note": "One foot on the floor, the other leg long. Push through the heel and keep the hips level.",
+      "subs": ["floor-glute-bridge", "glute-bridge-march"],
+      "libraryId": "3645"
+    },
+    {
+      "id": "kneeling-close-grip-push-up",
+      "name": "Kneeling Close-Grip Push-Up",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Chest", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Knees on the floor, hands under your chest. Elbows stay close to your ribs.",
+      "subs": ["chair-dip", "close-grip-push-up", "diamond-pushup"],
+      "libraryId": "2398"
+    },
+    {
+      "id": "dead-bug",
+      "name": "Dead Bug",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors", "Lower Back"],
+      "equipment": ["bodyweight"],
+      "note": "Lower back pressed to the floor. Reach one arm and the opposite leg away, come back, change sides.",
+      "subs": ["bodyweight-crunch", "bicycle-crunch"],
+      "libraryId": "0276"
+    },
+    {
+      "id": "chair-squat",
+      "name": "Chair Squat",
+      "muscles": ["Quads", "Glutes"],
+      "secondaryMuscles": ["Hamstrings"],
+      "equipment": ["bodyweight"],
+      "note": "Sit down on a chair slowly, touch it, and stand up without using your hands.",
+      "libraryId": "3119"
+    },
+    {
+      "id": "wall-push-up",
+      "name": "Wall Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hands on the wall at chest height, body straight. The further back your feet are, the harder it gets.",
+      "libraryId": "0659"
+    },
+    {
+      "id": "push-up",
+      "name": "Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders", "Abs"],
+      "equipment": ["bodyweight"],
+      "note": "One line from head to heels. Chest to the floor, elbows at about 45°.",
+      "libraryId": "0662"
+    },
+    {
+      "id": "door-towel-row",
+      "name": "Towel Row at the Door",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Towel around both handles of an open door, feet on either side of it. Lean back and pull your chest in.",
+      "libraryId": "3165"
+    },
+    {
+      "id": "straight-leg-table-row",
+      "name": "Straight-Leg Table Row",
+      "muscles": ["Mid Back"],
+      "secondaryMuscles": ["Biceps", "Forearms"],
+      "equipment": ["bodyweight"],
+      "note": "Under a heavy table with straight legs, only the heels on the floor. Chest to the edge, hips up.",
+      "libraryId": "0499"
+    },
+    {
+      "id": "glute-bridge-march",
+      "name": "Glute Bridge March",
+      "muscles": ["Glutes"],
+      "secondaryMuscles": ["Hamstrings", "Quads"],
+      "equipment": ["bodyweight"],
+      "note": "Hold the bridge and lift one knee at a time. The hips stay up and level.",
+      "libraryId": "3561"
+    },
+    {
+      "id": "single-leg-calf-raise",
+      "name": "Single-Leg Calf Raise",
+      "muscles": ["Calves"],
+      "equipment": ["bodyweight"],
+      "note": "On one foot, a hand on the wall. All the way up, then slowly down.",
+      "libraryId": "1387"
+    },
+    {
+      "id": "donkey-calf-raise",
+      "name": "Donkey Calf Raise",
+      "muscles": ["Calves"],
+      "secondaryMuscles": ["Hamstrings", "Glutes"],
+      "equipment": ["bodyweight"],
+      "note": "Hips bent, knees straight. Long stretch at the bottom, high on the toes at the top.",
+      "libraryId": "0284"
+    },
+    {
+      "id": "long-lever-plank",
+      "name": "Long-Lever Plank",
+      "muscles": ["Abs"],
+      "equipment": ["bodyweight"],
+      "video": "https://youtu.be/9rFS1gg0vJM",
+      "note": "Elbows further forward than in a normal plank. Squeeze glutes and abs."
+    },
+    {
+      "id": "bodyweight-bulgarian-split-squat",
+      "name": "Bodyweight Bulgarian Split Squat",
+      "muscles": ["Quads"],
+      "secondaryMuscles": ["Glutes", "Hamstrings", "Calves"],
+      "equipment": ["bodyweight"],
+      "note": "Back foot on a chair or a sofa. Go straight down, front heel on the floor.",
+      "libraryId": "1476"
+    },
+    {
+      "id": "supermans",
+      "name": "Supermans",
+      "muscles": ["Lower Back"],
+      "equipment": ["bodyweight"],
+      "note": "Face down. Lift arms, chest and legs, hold for a moment, lower."
+    },
+    {
+      "id": "side-plank-leg-raise",
+      "name": "Side Plank Leg Raise",
+      "muscles": ["Obliques", "Abductors"],
+      "secondaryMuscles": ["Glutes"],
+      "equipment": ["bodyweight"],
+      "note": "From a side plank lift the top leg. The hips don’t drop.",
+      "libraryId": "1774"
+    },
+    {
+      "id": "plank-shoulder-tap",
+      "name": "Plank Shoulder Tap",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Shoulders", "Triceps"],
+      "equipment": ["bodyweight"],
+      "note": "Hands under the shoulders, feet wide. Touch the opposite shoulder without rocking the hips.",
+      "libraryId": "3699"
+    },
+    {
+      "id": "decline-push-up",
+      "name": "Decline Push-Up",
+      "muscles": ["Chest"],
+      "secondaryMuscles": ["Triceps", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Feet on a chair, hands on the floor. Hips stay in line with the shoulders.",
+      "libraryId": "0279"
+    },
+    {
+      "id": "chair-dip",
+      "name": "Chair Dip",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Chest", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Chair against a wall, hands on its edge. Bend the elbows to 90° and keep your back close to it.",
+      "libraryId": "1399"
+    },
+    {
+      "id": "close-grip-push-up",
+      "name": "Close-Grip Push Up",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Chest", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hands under your chest, elbows along the body. Hips don’t sag.",
+      "libraryId": "0259"
+    },
+    {
+      "id": "diamond-pushup",
+      "name": "Diamond Pushup",
+      "muscles": ["Triceps"],
+      "secondaryMuscles": ["Chest", "Shoulders"],
+      "equipment": ["bodyweight"],
+      "note": "Hands together under your chest. Elbows brush past your ribs.",
+      "libraryId": "0283"
+    },
+    {
+      "id": "bodyweight-crunch",
+      "name": "Bodyweight Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors"],
+      "equipment": ["bodyweight"],
+      "note": "Curl up until the shoulder blades leave the floor. The lower back stays down.",
+      "libraryId": "0274"
+    },
+    {
+      "id": "bicycle-crunch",
+      "name": "Bicycle Crunch",
+      "muscles": ["Abs"],
+      "secondaryMuscles": ["Hip Flexors"],
+      "equipment": ["bodyweight"],
+      "note": "Bring the shoulder, not just the elbow, to the opposite knee. Slow turns count, fast ones don’t.",
+      "libraryId": "0003"
+    }
+  ],
+  "days": [
+    {
+      "id": "d1",
+      "name": "Full Body 1",
+      "slots": [
+        {
+          "id": "d1.bodyweight-squat",
+          "exercise": "bodyweight-squat",
+          "sets": [
+            {"x": 2, "reps": "12-20", "rest": 45},
+            {"reps": "12-20", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["chair-squat", "bodyweight-split-squat"]
+        },
+        {
+          "id": "d1.incline-push-up",
+          "exercise": "incline-push-up",
+          "sets": [
+            {"x": 2, "reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["wall-push-up", "kneeling-push-up", "push-up"]
+        },
+        {
+          "id": "d1.table-row",
+          "exercise": "table-row",
+          "sets": [
+            {"x": 2, "reps": "6-12", "rest": 45},
+            {"reps": "6-12", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "B",
+          "supersetRest": 45,
+          "subs": ["doorway-row", "door-towel-row", "straight-leg-table-row"]
+        },
+        {
+          "id": "d1.floor-glute-bridge",
+          "exercise": "floor-glute-bridge",
+          "sets": [
+            {"x": 2, "reps": "15-25", "rest": 45},
+            {"reps": "15-25", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "B",
+          "supersetRest": 45,
+          "subs": ["glute-bridge-march", "single-leg-glute-bridge"]
+        },
+        {
+          "id": "d1.bodyweight-calf-raise",
+          "exercise": "bodyweight-calf-raise",
+          "sets": [
+            {"reps": "15-25", "rest": 45},
+            {"reps": "15-25", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "C",
+          "supersetRest": 45,
+          "subs": ["single-leg-calf-raise", "donkey-calf-raise"]
+        },
+        {
+          "id": "d1.plank",
+          "exercise": "plank",
+          "sets": [
+            {"x": 2, "reps": "20-45 sec", "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "input": "time",
+          "superset": "C",
+          "supersetRest": 45,
+          "subs": ["side-plank", "long-lever-plank"]
+        }
+      ],
+      "progression": "double",
+      "note": "Then a day off."
+    },
+    {
+      "id": "d2",
+      "name": "Full Body 2",
+      "slots": [
+        {
+          "id": "d2.bodyweight-lunge",
+          "exercise": "bodyweight-lunge",
+          "sets": [
+            {"x": 2, "reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 1, "rest": 45}
+          ],
+          "note": "Each leg.\n\nA long step forward, back knee almost to the floor. Push yourself back with the front leg.",
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["bodyweight-split-squat", "bodyweight-bulgarian-split-squat"]
+        },
+        {
+          "id": "d2.doorway-row",
+          "exercise": "doorway-row",
+          "sets": [
+            {"x": 2, "reps": "10-20", "rest": 45},
+            {"reps": "10-20", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["door-towel-row", "table-row"]
+        },
+        {
+          "id": "d2.kneeling-push-up",
+          "exercise": "kneeling-push-up",
+          "sets": [
+            {"x": 2, "reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "B",
+          "supersetRest": 45,
+          "subs": ["wall-push-up", "incline-push-up", "push-up"]
+        },
+        {
+          "id": "d2.sliding-leg-curl",
+          "exercise": "sliding-leg-curl",
+          "sets": [
+            {"x": 2, "reps": "6-12", "rest": 45},
+            {"reps": "6-12", "rir": 1, "rest": 45}
+          ],
+          "note": "Socks on a smooth floor, or a towel under your heels.\n\nOn your back, heels on something that slides. Hips up while the legs go out and in.",
+          "restNote": "45-60 sec",
+          "superset": "B",
+          "supersetRest": 45,
+          "subs": ["floor-glute-bridge", "glute-bridge-march", "single-leg-glute-bridge"]
+        },
+        {
+          "id": "d2.floor-y-raise",
+          "exercise": "floor-y-raise",
+          "sets": [
+            {"reps": "10-15", "rest": 45},
+            {"reps": "10-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "C",
+          "supersetRest": 45,
+          "subs": ["supermans"]
+        },
+        {
+          "id": "d2.side-plank",
+          "exercise": "side-plank",
+          "sets": [
+            {"x": 2, "reps": "15-40 sec", "rest": 45}
+          ],
+          "note": "Each side.\n\nElbow under the shoulder, body in one line. Hips forward and up.",
+          "restNote": "45-60 sec",
+          "input": "time",
+          "superset": "C",
+          "supersetRest": 45,
+          "subs": ["plank", "side-plank-leg-raise"]
+        }
+      ],
+      "progression": "double",
+      "note": "Then a day off."
+    },
+    {
+      "id": "d3",
+      "name": "Full Body 3",
+      "slots": [
+        {
+          "id": "d3.bodyweight-split-squat",
+          "exercise": "bodyweight-split-squat",
+          "sets": [
+            {"x": 2, "reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 1, "rest": 45}
+          ],
+          "note": "Each leg.\n\nOne foot in front, one behind, and both stay there. Straight down, straight up.",
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["chair-squat", "bodyweight-lunge", "bodyweight-bulgarian-split-squat"]
+        },
+        {
+          "id": "d3.pike-push-up",
+          "exercise": "pike-push-up",
+          "sets": [
+            {"x": 2, "reps": "5-12", "rest": 45},
+            {"reps": "5-12", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "A",
+          "supersetRest": 45,
+          "subs": ["plank-shoulder-tap", "decline-push-up"]
+        },
+        {
+          "id": "d3.single-leg-glute-bridge",
+          "exercise": "single-leg-glute-bridge",
+          "sets": [
+            {"x": 2, "reps": "10-15", "rest": 45},
+            {"reps": "10-15", "rir": 1, "rest": 45}
+          ],
+          "note": "Each leg.\n\nOne foot on the floor, the other leg long. Push through the heel and keep the hips level.",
+          "restNote": "45-60 sec",
+          "superset": "B",
+          "supersetRest": 45,
+          "subs": ["floor-glute-bridge", "glute-bridge-march"]
+        },
+        {
+          "id": "d3.table-row",
+          "exercise": "table-row",
+          "sets": [
+            {"x": 2, "reps": "6-12", "rest": 45},
+            {"reps": "6-12", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "B",
+          "supersetRest": 45,
+          "subs": ["doorway-row", "door-towel-row", "straight-leg-table-row"]
+        },
+        {
+          "id": "d3.kneeling-close-grip-push-up",
+          "exercise": "kneeling-close-grip-push-up",
+          "sets": [
+            {"reps": "8-15", "rest": 45},
+            {"reps": "8-15", "rir": 1, "rest": 45}
+          ],
+          "restNote": "45-60 sec",
+          "superset": "C",
+          "supersetRest": 45,
+          "subs": ["chair-dip", "close-grip-push-up", "diamond-pushup"]
+        },
+        {
+          "id": "d3.dead-bug",
+          "exercise": "dead-bug",
+          "sets": [
+            {"x": 2, "reps": "8-12", "rest": 45}
+          ],
+          "note": "Each side.\n\nLower back pressed to the floor. Reach one arm and the opposite leg away, come back, change sides.",
+          "restNote": "45-60 sec",
+          "superset": "C",
+          "supersetRest": 45,
+          "subs": ["bodyweight-crunch", "bicycle-crunch"]
+        }
+      ],
+      "progression": "double",
+      "note": "Then two days off."
+    }
+  ]
+}

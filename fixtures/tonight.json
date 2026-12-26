@@ -1,0 +1,933 @@
+{
+  "about": "Tonight on Today: the load points of the day's training, and from them, the last seven nights and the sleep goal how much sleep is needed, the debt and when to be in bed. Times of a measured night are the lifter's wall clock. The app is the reference (app/lib/domain/wellness: load_points.dart, tonight.dart); the API keeps a copy (api/src/engine/wellness) and must agree. Read by app/test/domain/wellness/tonight_shared_test.dart and api/src/engine/wellness/tonight.shared.test.ts.",
+  "today": "2026-12-16",
+  "exercises": {
+    "squat": {
+      "name": "Squat",
+      "libraryId": "0043",
+      "inputMode": null
+    },
+    "plank": {
+      "name": "Plank",
+      "libraryId": null,
+      "inputMode": "duration"
+    },
+    "lib.0685": {
+      "name": "Run",
+      "libraryId": "0685",
+      "inputMode": "distance"
+    },
+    "lib.cardio-rowing": {
+      "name": "Rowing Machine",
+      "libraryId": "cardio-rowing",
+      "inputMode": "distance"
+    }
+  },
+  "loads": [
+    {
+      "name": "working sets count 3, easy ones 1.5, warm-ups nothing",
+      "done": [
+        {
+          "exerciseId": "squat",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "warmup",
+              "reps": 5,
+              "weight": 60
+            },
+            {
+              "type": "working",
+              "reps": 5,
+              "weight": 100,
+              "rir": 2
+            },
+            {
+              "type": "working",
+              "reps": 5,
+              "weight": 100,
+              "rir": 4
+            },
+            {
+              "type": "working",
+              "reps": 5,
+              "weight": 100
+            }
+          ]
+        }
+      ],
+      "points": 7.5
+    },
+    {
+      "name": "a set with nothing in it is not done",
+      "done": [
+        {
+          "exerciseId": "squat",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working"
+            },
+            {
+              "type": "working",
+              "weightText": "band"
+            }
+          ]
+        }
+      ],
+      "points": 3
+    },
+    {
+      "name": "a held set counts by its seconds, a hold after a set does not",
+      "done": [
+        {
+          "exerciseId": "plank",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 60
+            },
+            {
+              "type": "hold",
+              "seconds": 20
+            }
+          ]
+        }
+      ],
+      "points": 3
+    },
+    {
+      "name": "an exercise nobody knows counts for nothing",
+      "done": [
+        {
+          "exerciseId": "gone",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "reps": 5,
+              "weight": 100
+            }
+          ]
+        }
+      ],
+      "points": 0
+    },
+    {
+      "name": "cardio by the minutes in each zone",
+      "done": [
+        {
+          "exerciseId": "lib.0685",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 1800,
+              "meters": 5000,
+              "cardio": {
+                "zones": [300, 600, 600, 300, 0],
+                "effort": 9
+              }
+            }
+          ]
+        }
+      ],
+      "points": 26
+    },
+    {
+      "name": "cardio by the hardest effort felt",
+      "done": [
+        {
+          "exerciseId": "lib.0685",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 1800,
+              "meters": 5000,
+              "cardio": {
+                "effort": 4
+              }
+            },
+            {
+              "type": "working",
+              "seconds": 600,
+              "cardio": {
+                "effort": 7
+              }
+            }
+          ]
+        }
+      ],
+      "points": 64
+    },
+    {
+      "name": "a fast run counts for the time its distance takes easily",
+      "done": [
+        {
+          "exerciseId": "lib.0685",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 3600,
+              "meters": 15000,
+              "cardio": {
+                "effort": 4
+              }
+            }
+          ]
+        }
+      ],
+      "points": 54
+    },
+    {
+      "name": "rowing counts for its time, and for its distance without one",
+      "done": [
+        {
+          "exerciseId": "lib.cardio-rowing",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 600,
+              "meters": 3000
+            }
+          ]
+        },
+        {
+          "exerciseId": "lib.cardio-rowing",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "meters": 2000
+            }
+          ]
+        }
+      ],
+      "points": 19
+    },
+    {
+      "name": "cardio by its plan, weighed by the time of the parts",
+      "done": [
+        {
+          "exerciseId": "lib.cardio-rowing",
+          "slotId": "s",
+          "plan": {
+            "id": "r",
+            "name": "Session",
+            "slots": [
+              {
+                "id": "s",
+                "exercise": "lib.cardio-rowing",
+                "input": "distance",
+                "sets": [
+                  {
+                    "seconds": 900,
+                    "cardio": {
+                      "kind": "steady",
+                      "effort": 4
+                    }
+                  },
+                  {
+                    "seconds": 300,
+                    "cardio": {
+                      "kind": "work",
+                      "effort": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 1200
+            }
+          ]
+        }
+      ],
+      "points": 17
+    },
+    {
+      "name": "parts without a time weigh alike",
+      "done": [
+        {
+          "exerciseId": "lib.cardio-rowing",
+          "slotId": "s",
+          "plan": {
+            "id": "r",
+            "name": "Session",
+            "slots": [
+              {
+                "id": "s",
+                "exercise": "lib.cardio-rowing",
+                "input": "distance",
+                "sets": [
+                  {
+                    "meters": 2000,
+                    "cardio": {
+                      "kind": "steady",
+                      "effort": 4
+                    }
+                  },
+                  {
+                    "meters": 500,
+                    "cardio": {
+                      "kind": "work",
+                      "effort": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 1200
+            }
+          ]
+        }
+      ],
+      "points": 22
+    },
+    {
+      "name": "cardio with nothing logged counts by its sets, and it has none",
+      "done": [
+        {
+          "exerciseId": "lib.0685",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working"
+            }
+          ]
+        }
+      ],
+      "points": 0
+    },
+    {
+      "name": "the exercises of a day add up",
+      "done": [
+        {
+          "exerciseId": "squat",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "reps": 5,
+              "weight": 100
+            }
+          ]
+        },
+        {
+          "exerciseId": "lib.0685",
+          "slotId": null,
+          "plan": null,
+          "sets": [
+            {
+              "type": "working",
+              "seconds": 600
+            }
+          ]
+        }
+      ],
+      "points": 13
+    }
+  ],
+  "nights": [
+    {
+      "name": "seven nights at the goal: up at 7:00, in bed by 23:00",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-12": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-11": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-10": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": "23:00"
+    },
+    {
+      "name": "short nights and a hard day move the bedtime earlier",
+      "goal": 480,
+      "loadPoints": 80,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-12": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-11": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-10": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 560,
+      "debt": 462,
+      "bedtime": "21:40"
+    },
+    {
+      "name": "a day with load alone, at most 45 minutes for it",
+      "goal": 480,
+      "loadPoints": 400,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-12": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-11": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-10": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 525,
+      "debt": 0,
+      "bedtime": "22:15"
+    },
+    {
+      "name": "three short nights then four at the goal, load 66 (docs/WELLNESS.md 2.6)",
+      "goal": 480,
+      "loadPoints": 66,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "00:30",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "00:30",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "00:30",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-12": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-11": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-10": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 554,
+      "debt": 230,
+      "bedtime": "21:45"
+    },
+    {
+      "name": "a night without data counts for nothing",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "01:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "00:20",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "00:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 532,
+      "debt": 209,
+      "bedtime": "22:10"
+    },
+    {
+      "name": "fewer than three nights: no bedtime",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": null
+    },
+    {
+      "name": "nothing known: the goal",
+      "goal": 450,
+      "loadPoints": 0,
+      "days": {},
+      "needed": 450,
+      "debt": 0,
+      "bedtime": null
+    },
+    {
+      "name": "a measured night wins over a typed one, and naps pay the debt",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "document": {
+            "sleep": {
+              "start": "2026-12-01T22:00:00",
+              "end": "2026-12-16T06:30:00",
+              "asleepTo": "2026-12-16T06:30:00",
+              "asleepMinutes": 400
+            },
+            "naps": 30
+          },
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "09:00"
+          }
+        },
+        "2026-12-15": {
+          "document": {
+            "sleep": {
+              "start": "2026-12-01T22:00:00",
+              "end": "2026-12-15T06:30:00",
+              "asleepTo": "2026-12-15T06:30:00",
+              "asleepMinutes": 480
+            }
+          }
+        },
+        "2026-12-14": {
+          "document": {
+            "sleep": {
+              "start": "2026-12-01T22:00:00",
+              "end": "2026-12-14T06:30:00",
+              "asleepTo": "2026-12-14T06:30:00",
+              "asleepMinutes": 480
+            }
+          }
+        }
+      },
+      "needed": 493,
+      "debt": 50,
+      "bedtime": "22:15"
+    },
+    {
+      "name": "naps of a day without a night do not count",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "document": {
+            "naps": 60
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": "23:00"
+    },
+    {
+      "name": "a measured night without its end is no night",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "document": {
+            "sleep": {
+              "start": "2026-12-15T23:00:00",
+              "asleepMinutes": 300
+            }
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": "23:00"
+    },
+    {
+      "name": "a night without the last asleep moment ends when the session does",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "document": {
+            "sleep": {
+              "start": "2026-12-01T22:00:00",
+              "end": "2026-12-16T06:00:00",
+              "asleepMinutes": 480
+            }
+          }
+        },
+        "2026-12-15": {
+          "document": {
+            "sleep": {
+              "start": "2026-12-01T22:00:00",
+              "end": "2026-12-16T06:00:00",
+              "asleepMinutes": 480
+            }
+          }
+        },
+        "2026-12-14": {
+          "document": {
+            "sleep": {
+              "start": "2026-12-01T22:00:00",
+              "end": "2026-12-16T06:00:00",
+              "asleepMinutes": 480
+            }
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": "22:00"
+    },
+    {
+      "name": "wake times either side of midnight have their mean at midnight",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "15:50",
+            "wakeTime": "23:50"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "16:10",
+            "wakeTime": "00:10"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "16:00",
+            "wakeTime": "00:00"
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": "16:00"
+    },
+    {
+      "name": "a night on the eighth day back is not read",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-09": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "04:00"
+          }
+        },
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "23:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": null
+    },
+    {
+      "name": "needed is at most 90 minutes over the goal",
+      "goal": 480,
+      "loadPoints": 200,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-12": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-11": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "07:00"
+          }
+        },
+        "2026-12-10": {
+          "checkIn": {
+            "bedtime": "03:00",
+            "wakeTime": "07:00"
+          }
+        }
+      },
+      "needed": 570,
+      "debt": 924,
+      "bedtime": "21:30"
+    },
+    {
+      "name": "the bedtime is told to five minutes",
+      "goal": 480,
+      "loadPoints": 0,
+      "days": {
+        "2026-12-16": {
+          "checkIn": {
+            "bedtime": "23:02",
+            "wakeTime": "07:02"
+          }
+        },
+        "2026-12-15": {
+          "checkIn": {
+            "bedtime": "23:02",
+            "wakeTime": "07:02"
+          }
+        },
+        "2026-12-14": {
+          "checkIn": {
+            "bedtime": "23:02",
+            "wakeTime": "07:02"
+          }
+        },
+        "2026-12-13": {
+          "checkIn": {
+            "bedtime": "23:02",
+            "wakeTime": "07:02"
+          }
+        },
+        "2026-12-12": {
+          "checkIn": {
+            "bedtime": "23:02",
+            "wakeTime": "07:02"
+          }
+        },
+        "2026-12-11": {
+          "checkIn": {
+            "bedtime": "23:02",
+            "wakeTime": "07:02"
+          }
+        },
+        "2026-12-10": {
+          "checkIn": {
+            "bedtime": "23:02",
+            "wakeTime": "07:02"
+          }
+        }
+      },
+      "needed": 480,
+      "debt": 0,
+      "bedtime": "23:00"
+    }
+  ]
+}

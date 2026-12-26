@@ -1,0 +1,61 @@
+{
+  "about": "Where a lifter's day and week begin. The app syncs calendar.utcOffsetMinutes and calendar.firstWeekday (ISO: 1 Monday … 7 Sunday); the API counts days and weeks with them. Read by app/test/domain/calendar/lifter_calendar_test.dart and api/src/features/stats/lifter-calendar.shared.test.ts.",
+  "cases": [
+    {
+      "name": "UTC, Monday",
+      "moment": "2026-12-21T10:00:00Z",
+      "utcOffsetMinutes": 0,
+      "firstWeekday": 1,
+      "day": "2026-12-21",
+      "weekStart": "2026-12-21"
+    },
+    {
+      "name": "a late Sunday workout in CET is still Sunday",
+      "moment": "2026-12-20T23:30:00Z",
+      "utcOffsetMinutes": 60,
+      "firstWeekday": 1,
+      "day": "2026-12-21",
+      "weekStart": "2026-12-21"
+    },
+    {
+      "name": "the same moment in UTC is Sunday of the week before",
+      "moment": "2026-12-20T23:30:00Z",
+      "utcOffsetMinutes": 0,
+      "firstWeekday": 1,
+      "day": "2026-12-20",
+      "weekStart": "2026-12-14"
+    },
+    {
+      "name": "an evening in New York is the day before in UTC",
+      "moment": "2026-12-22T02:00:00Z",
+      "utcOffsetMinutes": -300,
+      "firstWeekday": 1,
+      "day": "2026-12-21",
+      "weekStart": "2026-12-21"
+    },
+    {
+      "name": "weeks from Sunday",
+      "moment": "2026-12-23T12:00:00Z",
+      "utcOffsetMinutes": 0,
+      "firstWeekday": 7,
+      "day": "2026-12-23",
+      "weekStart": "2026-12-20"
+    },
+    {
+      "name": "a Sunday starts its own week when weeks begin on Sunday",
+      "moment": "2026-12-20T12:00:00Z",
+      "utcOffsetMinutes": 0,
+      "firstWeekday": 7,
+      "day": "2026-12-20",
+      "weekStart": "2026-12-20"
+    },
+    {
+      "name": "weeks from Saturday, in Tokyo",
+      "moment": "2026-12-25T20:00:00Z",
+      "utcOffsetMinutes": 540,
+      "firstWeekday": 6,
+      "day": "2026-12-26",
+      "weekStart": "2026-12-26"
+    }
+  ]
+}

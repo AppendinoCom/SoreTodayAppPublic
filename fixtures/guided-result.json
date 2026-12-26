@@ -1,0 +1,87 @@
+{
+  "about": "How long the heart rate stayed in range over the main parts of a guided cardio session: the app's guidedResultOf, read by the app and the API. `slots` are the workout's own plan, `exercises` what was logged; expected are the intent and the seconds in range and measured, or null.",
+  "slots": [
+    { "id": "bench", "exercise": "bench", "sets": [{ "x": 2, "reps": "8" }] },
+    {
+      "id": "run",
+      "exercise": "running",
+      "input": "distance",
+      "warmups": [
+        { "seconds": 180, "cardio": { "kind": "warmup", "effort": 2, "guide": "intervals" } }
+      ],
+      "sets": [
+        {
+          "seconds": 600,
+          "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "intervals" }
+        },
+        { "seconds": 240, "cardio": { "kind": "work", "effort": 9, "guide": "intervals" } },
+        { "seconds": 120, "cardio": { "kind": "cooldown", "effort": 2, "guide": "intervals" } }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "the main parts alone, each in its own zones",
+      "exercises": [
+        {
+          "exercise": "running",
+          "slot": "run",
+          "sets": [
+            { "type": "warmup", "index": 0, "zones": [180, 0, 0, 0, 0] },
+            { "type": "working", "index": 0, "zones": [30, 300, 240, 30, 0] },
+            { "type": "working", "index": 1, "zones": [0, 0, 60, 60, 120] },
+            { "type": "working", "index": 2, "zones": [120, 0, 0, 0, 0] }
+          ]
+        }
+      ],
+      "expected": { "intent": "intervals", "inRange": 660, "measured": 840 }
+    },
+    {
+      "name": "a part without a heart rate counts for nothing",
+      "exercises": [
+        {
+          "exercise": "running",
+          "slot": "run",
+          "sets": [
+            { "type": "working", "index": 0, "zones": null },
+            { "type": "working", "index": 1, "zones": [0, 0, 0, 40, 200] }
+          ]
+        }
+      ],
+      "expected": { "intent": "intervals", "inRange": 200, "measured": 240 }
+    },
+    {
+      "name": "no heart rate at all",
+      "exercises": [
+        {
+          "exercise": "running",
+          "slot": "run",
+          "sets": [{ "type": "working", "index": 0, "zones": null }]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "a set more than was planned",
+      "exercises": [
+        {
+          "exercise": "running",
+          "slot": "run",
+          "sets": [{ "type": "working", "index": 3, "zones": [0, 600, 0, 0, 0] }]
+        }
+      ],
+      "expected": null
+    },
+    {
+      "name": "an exercise outside the plan",
+      "exercises": [
+        {
+          "exercise": "running",
+          "slot": null,
+          "sets": [{ "type": "working", "index": 0, "zones": [0, 600, 0, 0, 0] }]
+        }
+      ],
+      "expected": null
+    }
+  ]
+}

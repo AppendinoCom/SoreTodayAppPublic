@@ -1,0 +1,167 @@
+{
+  "about": "The movement family an exercise is filed under by its name alone, whatever muscle it is said to train: app/lib/domain/library/movement.dart, api/src/engine/library/movement.ts. `other` is a movement of no family. Read by app/test/domain/library/movement_test.dart and api/src/engine/library/movement.shared.test.ts.",
+  "families": {
+    "rearFly": [
+      "Dumbbell Reverse Fly",
+      "Cable Cross-Over Revers Fly",
+      "Dumbbell Rear Fly",
+      "1-Arm Reverse Pec Deck",
+      "Rope Face Pull",
+      "Rear Delt 45° Cable Flye",
+      "Bent-Over Reverse DB Flye",
+      "Bent-Over Reverse DB Flye (w/ Integrated Partials)",
+      "Reverse Cable Flye",
+      "Lying Reverse DB Flye",
+      "Cable Reverse Flye (Mechanical Dropset)",
+      "Low-to-High Reverse Flye",
+      "Reverse Cable Crossover",
+      "Reverse Machine Flyes",
+      "Rear Deltoid Fly",
+      "Dumbbell Lying One Arm Deltoid Rear",
+      "DB Rear Delt Swing",
+      "Band Pull-Apart",
+      "Rear Deltoid Stretch",
+      "Reverse Cable Flye (w/ Integrated Partials)"
+    ],
+    "fly": [
+      "Cable Flye",
+      "Dumbbell Incline Twisted Flyes",
+      "Cable Upper Chest Crossovers",
+      "Low-To-High Cable Crossover",
+      "Pec Deck (w/ Integrated Partials)",
+      "Reverse-Grip Incline Cable Flye",
+      "Cable Standing Up Straight Crossovers"
+    ],
+    "hinge": [
+      "Barbell RDL",
+      "Barbell Romanian Deadlift",
+      "Cable Pull-Through",
+      "Cable Pull Through (With Rope)",
+      "4\" Block Pull",
+      "Barbell Rack Pull",
+      "Snatch-Grip Deadlift",
+      "Snatch-Grip RDL",
+      "45° Hyperextension",
+      "Reverse Hyper",
+      "Reverse Hyper Extension (On Stability Ball)",
+      "1\" Block Pull",
+      "2\" Block Pull",
+      "3\" Block Pull",
+      "5\" Block Pull",
+      "6\" Block Pull",
+      "Block Pull",
+      "Reverse Hyper on Flat Bench"
+    ],
+    "bridge": [
+      "Barbell Hip Thrust",
+      "Glute Bridge",
+      "Leg Extension Machine Hip Thrust",
+      "Resistance Band Hip Thrusts on Knees",
+      "Dumbbell Frog Pump",
+      "Pause Leg Extension Machine Hip Thrust"
+    ],
+    "overheadPress": [
+      "Pike Push-Up",
+      "Exercise Ball Pike Push Up",
+      "Handstand Push-Up",
+      "Seated DB Shoulder Press"
+    ],
+    "horizontalPress": ["Barbell Bench Press", "Push-Up", "Deficit Pushup"],
+    "core": [
+      "Dead Bug",
+      "Plank",
+      "Decline Crunch",
+      "Hollow Body Hold",
+      "L-Sit Hold",
+      "Dragon Flag",
+      "Bent-Knee Dragon Flag",
+      "Captain's Chair Straight-Leg Hold",
+      "Pallof Press",
+      "Cable Wood Chopper",
+      "Hanging Leg Hip Raise",
+      "Lying Leg-Hip Raise",
+      "Curl-Up",
+      "Side Bridge (v2)",
+      "Band Horizontal Pallof Press",
+      "Band Vertical Pallof Press",
+      "Half-Kneeling Pallof Press",
+      "Hanging Straight Leg Hip Raise",
+      "Hanging Straight Twisting Leg Hip Raise",
+      "Incline Leg Hip Raise (Leg Straight)",
+      "L-Sit on Floor",
+      "Weighted Hanging Leg-Hip Raise"
+    ],
+    "power": ["Kettlebell Swing", "Power Clean", "Dumbbell One Arm Snatch"],
+    "squat": [
+      "Barbell Full Squat",
+      "Weighted Cossack Squats",
+      "Barbell Clean-Grip Front Squat",
+      "Smith Machine Front Squat (Clean Grip)"
+    ],
+    "lunge": ["Barbell Bulgarian Split Squat", "Lunges", "DB Step-Up"],
+    "shrug": ["Barbell Shrug", "Snatch Grip Barbell Shrug"],
+    "lateralRaise": ["Dumbbell Lateral Raise", "DB Lateral Raise Swing"],
+    "frontRaise": ["Cable Front Raise", "Cable Front Shoulder Raise"],
+    "legCurl": [
+      "Lever Lying Leg Curl",
+      "Standing Leg Curls",
+      "Seated Hamstring Curl",
+      "Nordic Ham Curl",
+      "Glute-Ham Raise"
+    ],
+    "legExtension": ["Leg Extension", "Reverse Nordic", "Reverse Nordic Curl"],
+    "calfRaise": [
+      "Standing Calf Raise",
+      "Leg Press Toe Press",
+      "Slow-Eccentric Leg Press Toe Press"
+    ],
+    "hipIsolation": [
+      "Cable Hip Adduction",
+      "Hip Adductor Machine",
+      "Cable Glute Kickback",
+      "Machine Glute Kickback",
+      "Machine Glute Kickdown",
+      "Donkey Kickback",
+      "Assisted Side Lying Adductor Stretch"
+    ],
+    "pullUp": [
+      "Chin-Up",
+      "Pull Up (Neutral Grip)",
+      "2-Grip Pullup",
+      "Neutral-Grip Pullup",
+      "Weighted Pullup"
+    ],
+    "pulldown": ["Cable Pulldown"],
+    "pullover": [
+      "DB Lat Pullover",
+      "Kneeling Straight-Arm Cable Pull-Over",
+      "1-Arm Lat Pull-In",
+      "Cross-Body Lat Pull-Around",
+      "Straight-Bar Lat Prayer"
+    ],
+    "row": ["Barbell Bent Over Row"],
+    "uprightRow": ["Barbell Upright Row"],
+    "dip": ["Chest Dip", "Chest Dip (On Dip-Pull-Up Cage)"],
+    "tricepsExtension": [
+      "Cable Pushdown",
+      "Triceps Pressdown (Bar)",
+      "DB Triceps Kickback",
+      "Dumbbell Kickbacks on Exercise Ball",
+      "DB French Press",
+      "EZ Bar Standing French Press",
+      "Dumbbell One Arm French Press on Exercise Ball",
+      "EZ Bar French Press on Exercise Ball",
+      "Seated DB French Press",
+      "Slow-Eccentric DB French Press"
+    ],
+    "curl": ["Dumbbell Hammer Curl"],
+    "forearm": ["Barbell Wrist Curl"],
+    "other": [
+      "Neck Bridge",
+      "Head Harness Neck Curl",
+      "Plate-Loaded Neck Curls",
+      "Lower Back Curl",
+      "London Bridge"
+    ]
+  }
+}

@@ -1,0 +1,1048 @@
+{
+  "about": "Workouts trained on the web, as the rows they leave: what the web sends (`changes`), the rows the API stores for it, and how the workout reads then (as in workout-sheet.json). The API test checks that the changes leave these rows, the app test that the app reads them as its own workout; `app` holds rows the app wrote before the web went on, which the app test checks too. `plans` holds what the changes left in the lifter's routine or program for later workouts. Ids are `<slot>/<exercise>` and `<slot>/<exercise>/<type><index>`.",
+  "routine": {
+    "id": "r1",
+    "name": "Push",
+    "slots": [
+      {
+        "id": "s1",
+        "exercise": "lib.0025",
+        "warmups": [{ "reps": "10" }],
+        "sets": [{ "x": 3, "reps": "6-8", "rir": 1, "rest": 120 }]
+      },
+      { "id": "s2", "exercise": "lib.0043", "sets": [{ "x": 2, "reps": "10" }] }
+    ]
+  },
+  "program": {
+    "id": "p1",
+    "name": "Strong",
+    "days": [
+      {
+        "id": "d1",
+        "name": "Upper",
+        "slots": [
+          { "id": "d1.a", "exercise": "lib.0025", "sets": [{ "x": 2, "reps": "5", "rir": 2 }] },
+          { "id": "d1.b", "exercise": "lib.0043", "sets": [{ "x": 2, "reps": "8" }] }
+        ]
+      }
+    ],
+    "weeks": [{}, {}]
+  },
+  "cases": [
+    {
+      "name": "a routine from start to finish on the web",
+      "start": { "id": "w1", "routine_id": "r1", "started_at": "2026-12-22T09:00:00.000000Z" },
+      "changes": [
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "warmup",
+          "set_index": 0,
+          "at": "2026-12-22T09:02:00.000000Z",
+          "values": { "weight": 40, "reps": 10 }
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 0,
+          "at": "2026-12-22T09:05:00.000000Z",
+          "values": { "weight": 80, "reps": 8, "rir": 1 }
+        },
+        {
+          "kind": "rest_taken",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 0,
+          "seconds": 150
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 2,
+          "at": "2026-12-22T09:09:00.000000Z",
+          "values": { "weight": 80, "reps": 7, "rir": 0 }
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 2,
+          "at": "2026-12-22T09:10:00.000000Z",
+          "values": { "weight": 82.5, "reps": 7, "rir": 0 }
+        },
+        {
+          "kind": "remove_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 1
+        },
+        {
+          "kind": "add_set",
+          "exercise_id": "lib.0043",
+          "slot_id": "s2",
+          "type": "working",
+          "set_index": 2
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0043",
+          "slot_id": "s2",
+          "type": "working",
+          "set_index": 2,
+          "at": "2026-12-22T09:14:00.000000Z",
+          "values": { "weight": 100, "reps": 10 }
+        },
+        {
+          "kind": "complete_exercise",
+          "exercise_id": "lib.0043",
+          "slot_id": "s2",
+          "completed": true,
+          "at": "2026-12-22T09:15:00.000000Z"
+        },
+        { "kind": "add_exercise", "exercise_id": "lib.0294", "slot_id": "s3" },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0294",
+          "slot_id": "s3",
+          "type": "working",
+          "set_index": 0,
+          "at": "2026-12-22T09:20:00.000000Z",
+          "values": { "weight": 14, "reps": 12 }
+        },
+        { "kind": "order_exercises", "places": ["s1", "s3", "s2"] }
+      ],
+      "finish": "2026-12-22T09:30:00.000000Z",
+      "sheets": [
+        ["s1/lib.0025", "warmup0* working0* working2*"],
+        ["s3/lib.0294", "working0* working1 working2"],
+        ["s2/lib.0043", "working0 working1 working2*"]
+      ],
+      "rows": {
+        "workouts": [
+          {
+            "id": "w1",
+            "data": {
+              "started_at": "2026-12-22T09:00:00.000000Z",
+              "completed_at": "2026-12-22T09:30:00.000000Z",
+              "program_id": null,
+              "cycle": null,
+              "week_number": null,
+              "day_id": null,
+              "plan": {
+                "id": "r1",
+                "name": "Push",
+                "slots": [
+                  {
+                    "id": "s1",
+                    "exercise": "lib.0025",
+                    "sets": [{ "rir": 1, "x": 3, "reps": "6-8", "rest": 120 }],
+                    "warmups": [{ "reps": "10" }]
+                  },
+                  { "id": "s3", "exercise": "lib.0294", "sets": [{ "x": 3 }] },
+                  { "id": "s2", "exercise": "lib.0043", "sets": [{ "x": 3, "reps": "10" }] }
+                ]
+              },
+              "routine_id": "r1",
+              "name": "Push",
+              "exercise_order": null,
+              "slot_patches": null,
+              "imported_from": null,
+              "readiness": null,
+              "note": null,
+              "paused_seconds": 0,
+              "paused_at": null
+            }
+          }
+        ],
+        "workout_exercises": [
+          {
+            "id": "s1/lib.0025",
+            "data": {
+              "workout_id": "w1",
+              "position": 0,
+              "exercise_id": "lib.0025",
+              "slot_id": "s1",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": { "working": [1] },
+              "completed_at": null
+            }
+          },
+          {
+            "id": "s2/lib.0043",
+            "data": {
+              "workout_id": "w1",
+              "position": 1,
+              "exercise_id": "lib.0043",
+              "slot_id": "s2",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": "2026-12-22T09:15:00.000000Z"
+            }
+          },
+          {
+            "id": "s3/lib.0294",
+            "data": {
+              "workout_id": "w1",
+              "position": 2,
+              "exercise_id": "lib.0294",
+              "slot_id": "s3",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": null
+            }
+          }
+        ],
+        "logged_sets": [
+          {
+            "id": "s1/lib.0025/warmup0",
+            "data": {
+              "workout_exercise_id": "s1/lib.0025",
+              "type": "warmup",
+              "set_index": 0,
+              "weight": 40,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "rir": null,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:02:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "s1/lib.0025/working0",
+            "data": {
+              "workout_exercise_id": "s1/lib.0025",
+              "type": "working",
+              "set_index": 0,
+              "weight": 80,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "rir": 1,
+              "rest_seconds_actual": 150,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:05:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "s1/lib.0025/working2",
+            "data": {
+              "workout_exercise_id": "s1/lib.0025",
+              "type": "working",
+              "set_index": 2,
+              "weight": 82.5,
+              "weight_text": null,
+              "reps": 7,
+              "seconds": null,
+              "rir": 0,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:09:00.000000Z",
+              "modified_at": "2026-12-22T09:10:00.000000Z"
+            }
+          },
+          {
+            "id": "s2/lib.0043/working2",
+            "data": {
+              "workout_exercise_id": "s2/lib.0043",
+              "type": "working",
+              "set_index": 2,
+              "weight": 100,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "rir": null,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:14:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "s3/lib.0294/working0",
+            "data": {
+              "workout_exercise_id": "s3/lib.0294",
+              "type": "working",
+              "set_index": 0,
+              "weight": 14,
+              "weight_text": null,
+              "reps": 12,
+              "seconds": null,
+              "rir": null,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:20:00.000000Z",
+              "modified_at": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "a day of a program with changes for this workout only",
+      "start": {
+        "id": "w2",
+        "week_number": 2,
+        "day_id": "d1",
+        "started_at": "2026-12-22T09:00:00.000000Z"
+      },
+      "changes": [
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "d1.a",
+          "type": "working",
+          "set_index": 0,
+          "at": "2026-12-22T09:04:00.000000Z",
+          "values": { "weight": 100, "reps": 5, "rir": 2 }
+        },
+        {
+          "kind": "remove_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "d1.a",
+          "type": "working",
+          "set_index": 1
+        },
+        { "kind": "remove_exercise", "exercise_id": "lib.0043", "slot_id": "d1.b" },
+        { "kind": "add_exercise", "exercise_id": "lib.0294" },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0294",
+          "slot_id": null,
+          "type": "working",
+          "set_index": 1,
+          "at": "2026-12-22T09:12:00.000000Z",
+          "values": { "weight": 14, "reps": 12 }
+        },
+        { "kind": "order_exercises", "places": ["/lib.0294", "d1.a"] }
+      ],
+      "finish": "2026-12-22T09:25:00.000000Z",
+      "sheets": [
+        ["/lib.0294", "+working0 +working1* +working2"],
+        ["d1.a/lib.0025", "working0*"]
+      ],
+      "rows": {
+        "workouts": [
+          {
+            "id": "w2",
+            "data": {
+              "started_at": "2026-12-22T09:00:00.000000Z",
+              "completed_at": "2026-12-22T09:25:00.000000Z",
+              "program_id": "p1",
+              "cycle": 1,
+              "week_number": 2,
+              "day_id": "d1",
+              "plan": null,
+              "routine_id": null,
+              "name": null,
+              "exercise_order": ["/lib.0294", "d1.a"],
+              "slot_patches": { "d1.b": { "removed": true } },
+              "imported_from": null,
+              "readiness": null,
+              "note": null,
+              "paused_seconds": 0,
+              "paused_at": null
+            }
+          }
+        ],
+        "workout_exercises": [
+          {
+            "id": "/lib.0294",
+            "data": {
+              "workout_id": "w2",
+              "position": 1,
+              "exercise_id": "lib.0294",
+              "slot_id": null,
+              "skipped": false,
+              "extra_sets": { "working": 3 },
+              "removed_sets": null,
+              "completed_at": null
+            }
+          },
+          {
+            "id": "d1.a/lib.0025",
+            "data": {
+              "workout_id": "w2",
+              "position": 0,
+              "exercise_id": "lib.0025",
+              "slot_id": "d1.a",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": { "working": [1] },
+              "completed_at": null
+            }
+          }
+        ],
+        "logged_sets": [
+          {
+            "id": "/lib.0294/working1",
+            "data": {
+              "workout_exercise_id": "/lib.0294",
+              "type": "working",
+              "set_index": 1,
+              "weight": 14,
+              "weight_text": null,
+              "reps": 12,
+              "seconds": null,
+              "rir": null,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:12:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "d1.a/lib.0025/working0",
+            "data": {
+              "workout_exercise_id": "d1.a/lib.0025",
+              "type": "working",
+              "set_index": 0,
+              "weight": 100,
+              "weight_text": null,
+              "reps": 5,
+              "seconds": null,
+              "rir": 2,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:04:00.000000Z",
+              "modified_at": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "begun in the app, finished on the web",
+      "app": {
+        "workouts": [
+          {
+            "id": "w3",
+            "data": {
+              "started_at": "2026-12-22T09:00:00.000000Z",
+              "plan": {
+                "id": "r1",
+                "name": "Push",
+                "slots": [
+                  {
+                    "id": "s1",
+                    "exercise": "lib.0025",
+                    "warmups": [{ "reps": "10" }],
+                    "sets": [{ "x": 3, "reps": "6-8", "rir": 1, "rest": 120 }]
+                  },
+                  { "id": "s2", "exercise": "lib.0043", "sets": [{ "x": 2, "reps": "10" }] }
+                ]
+              },
+              "routine_id": "r1",
+              "name": "Push",
+              "paused_seconds": 0,
+              "paused_at": "2026-12-22T09:06:00.000000Z"
+            }
+          }
+        ],
+        "workout_exercises": [
+          {
+            "id": "s1/lib.0025",
+            "data": {
+              "workout_id": "w3",
+              "position": 0,
+              "exercise_id": "lib.0025",
+              "slot_id": "s1",
+              "extra_sets": { "working": 1 }
+            }
+          }
+        ],
+        "logged_sets": [
+          {
+            "id": "s1/lib.0025/working0",
+            "data": {
+              "workout_exercise_id": "s1/lib.0025",
+              "type": "working",
+              "set_index": 0,
+              "weight": 80,
+              "reps": 8,
+              "rir": 1,
+              "logged_at": "2026-12-22T09:04:00.000000Z"
+            }
+          }
+        ]
+      },
+      "changes": [
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 1,
+          "at": "2026-12-22T09:09:00.000000Z",
+          "values": { "weight": 80, "reps": 8, "rir": 1 }
+        },
+        { "kind": "skip_exercise", "exercise_id": "lib.0043", "slot_id": "s2", "skipped": true }
+      ],
+      "finish": "2026-12-22T09:20:00.000000Z",
+      "sheets": [
+        ["s1/lib.0025", "warmup0 working0* working1* working2 +working3"],
+        ["s2/lib.0043", "working0 working1"]
+      ],
+      "rows": {
+        "workouts": [
+          {
+            "id": "w3",
+            "data": {
+              "started_at": "2026-12-22T09:00:00.000000Z",
+              "completed_at": "2026-12-22T09:20:00.000000Z",
+              "program_id": null,
+              "cycle": null,
+              "week_number": null,
+              "day_id": null,
+              "plan": {
+                "id": "r1",
+                "name": "Push",
+                "slots": [
+                  {
+                    "id": "s1",
+                    "exercise": "lib.0025",
+                    "sets": [{ "rir": 1, "x": 3, "reps": "6-8", "rest": 120 }],
+                    "warmups": [{ "reps": "10" }]
+                  },
+                  { "id": "s2", "exercise": "lib.0043", "sets": [{ "x": 2, "reps": "10" }] }
+                ]
+              },
+              "routine_id": "r1",
+              "name": "Push",
+              "exercise_order": null,
+              "slot_patches": null,
+              "imported_from": null,
+              "readiness": null,
+              "note": null,
+              "paused_seconds": 180,
+              "paused_at": null
+            }
+          }
+        ],
+        "workout_exercises": [
+          {
+            "id": "s1/lib.0025",
+            "data": {
+              "workout_id": "w3",
+              "position": 0,
+              "exercise_id": "lib.0025",
+              "slot_id": "s1",
+              "skipped": false,
+              "extra_sets": { "working": 1 },
+              "removed_sets": null,
+              "completed_at": null
+            }
+          },
+          {
+            "id": "s2/lib.0043",
+            "data": {
+              "workout_id": "w3",
+              "position": 1,
+              "exercise_id": "lib.0043",
+              "slot_id": "s2",
+              "skipped": true,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": null
+            }
+          }
+        ],
+        "logged_sets": [
+          {
+            "id": "s1/lib.0025/working0",
+            "data": {
+              "workout_exercise_id": "s1/lib.0025",
+              "type": "working",
+              "set_index": 0,
+              "weight": 80,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "rir": 1,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:04:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "s1/lib.0025/working1",
+            "data": {
+              "workout_exercise_id": "s1/lib.0025",
+              "type": "working",
+              "set_index": 1,
+              "weight": 80,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "rir": 1,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:09:00.000000Z",
+              "modified_at": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "another exercise and other sets, kept in the routine",
+      "start": { "id": "w5", "routine_id": "r1", "started_at": "2026-12-22T09:00:00.000000Z" },
+      "changes": [
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 0,
+          "at": "2026-12-22T09:05:00.000000Z",
+          "values": { "weight": 80, "reps": 8, "rir": 1 }
+        },
+        {
+          "kind": "swap_exercise",
+          "exercise_id": "lib.0025",
+          "slot_id": "s1",
+          "to": "lib.0289",
+          "lasting": true,
+          "at": "2026-12-22T09:06:00.000000Z"
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0289",
+          "slot_id": "s1",
+          "type": "working",
+          "set_index": 0,
+          "at": "2026-12-22T09:09:00.000000Z",
+          "values": { "weight": 32, "reps": 10, "rir": 1 }
+        },
+        {
+          "kind": "edit_slot",
+          "exercise_id": "lib.0043",
+          "slot_id": "s2",
+          "lasting": true,
+          "at": "2026-12-22T09:10:00.000000Z",
+          "slot": {
+            "id": "s2",
+            "exercise": "lib.0043",
+            "sets": [{ "x": 3, "reps": "8", "rest": 150 }]
+          }
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0043",
+          "slot_id": "s2",
+          "type": "working",
+          "set_index": 2,
+          "at": "2026-12-22T09:12:00.000000Z",
+          "values": { "weight": 100, "reps": 8 }
+        }
+      ],
+      "finish": "2026-12-22T09:30:00.000000Z",
+      "rows": {
+        "workouts": [
+          {
+            "id": "w5",
+            "data": {
+              "started_at": "2026-12-22T09:00:00.000000Z",
+              "completed_at": "2026-12-22T09:30:00.000000Z",
+              "program_id": null,
+              "cycle": null,
+              "week_number": null,
+              "day_id": null,
+              "plan": {
+                "id": "r1",
+                "name": "Push",
+                "slots": [
+                  {
+                    "id": "s1",
+                    "exercise": "lib.0289",
+                    "sets": [{ "rir": 1, "x": 3, "reps": "6-8", "rest": 120 }],
+                    "warmups": [{ "reps": "10" }]
+                  },
+                  {
+                    "id": "s2",
+                    "exercise": "lib.0043",
+                    "sets": [{ "x": 3, "reps": "8", "rest": 150 }]
+                  }
+                ]
+              },
+              "routine_id": "r1",
+              "name": "Push",
+              "exercise_order": null,
+              "slot_patches": null,
+              "imported_from": null,
+              "readiness": null,
+              "note": null,
+              "paused_seconds": 0,
+              "paused_at": null
+            }
+          }
+        ],
+        "workout_exercises": [
+          {
+            "id": "s1/lib.0025",
+            "data": {
+              "workout_id": "w5",
+              "position": 0,
+              "exercise_id": "lib.0025",
+              "slot_id": "s1",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": null
+            }
+          },
+          {
+            "id": "s1/lib.0289",
+            "data": {
+              "workout_id": "w5",
+              "position": 1,
+              "exercise_id": "lib.0289",
+              "slot_id": "s1",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": null
+            }
+          },
+          {
+            "id": "s2/lib.0043",
+            "data": {
+              "workout_id": "w5",
+              "position": 2,
+              "exercise_id": "lib.0043",
+              "slot_id": "s2",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": null
+            }
+          }
+        ],
+        "logged_sets": [
+          {
+            "id": "s1/lib.0025/working0",
+            "data": {
+              "workout_exercise_id": "s1/lib.0025",
+              "type": "working",
+              "set_index": 0,
+              "weight": 80,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "rir": 1,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:05:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "s1/lib.0289/working0",
+            "data": {
+              "workout_exercise_id": "s1/lib.0289",
+              "type": "working",
+              "set_index": 0,
+              "weight": 32,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "rir": 1,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:09:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "s2/lib.0043/working2",
+            "data": {
+              "workout_exercise_id": "s2/lib.0043",
+              "type": "working",
+              "set_index": 2,
+              "weight": 100,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "rir": null,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:12:00.000000Z",
+              "modified_at": null
+            }
+          }
+        ]
+      },
+      "sheets": [
+        ["s1/lib.0289", "warmup0 working0* working1 working2"],
+        ["s1/lib.0025", "+working0*"],
+        ["s2/lib.0043", "working0 working1 working2*"]
+      ],
+      "plans": {
+        "routines": [
+          {
+            "id": "r1",
+            "name": "Push",
+            "slots": [
+              {
+                "id": "s1",
+                "exercise": "lib.0289",
+                "sets": [{ "rir": 1, "x": 3, "reps": "6-8", "rest": 120 }],
+                "warmups": [{ "reps": "10" }]
+              },
+              { "id": "s2", "exercise": "lib.0043", "sets": [{ "x": 3, "reps": "8", "rest": 150 }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "another exercise and other sets on a day of a program, one for today and one for good",
+      "start": {
+        "id": "w6",
+        "week_number": 1,
+        "day_id": "d1",
+        "started_at": "2026-12-22T09:00:00.000000Z"
+      },
+      "changes": [
+        {
+          "kind": "swap_exercise",
+          "exercise_id": "lib.0025",
+          "slot_id": "d1.a",
+          "to": "lib.0289",
+          "at": "2026-12-22T09:01:00.000000Z"
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0289",
+          "slot_id": "d1.a",
+          "type": "working",
+          "set_index": 0,
+          "at": "2026-12-22T09:05:00.000000Z",
+          "values": { "weight": 30, "reps": 6, "rir": 2 }
+        },
+        {
+          "kind": "edit_slot",
+          "exercise_id": "lib.0289",
+          "slot_id": "d1.a",
+          "at": "2026-12-22T09:06:00.000000Z",
+          "slot": {
+            "id": "d1.a",
+            "exercise": "lib.0025",
+            "sets": [{ "x": 3, "reps": "5", "rir": 2 }]
+          }
+        },
+        {
+          "kind": "swap_exercise",
+          "exercise_id": "lib.0043",
+          "slot_id": "d1.b",
+          "to": "lib.0739",
+          "lasting": true,
+          "at": "2026-12-22T09:08:00.000000Z"
+        },
+        {
+          "kind": "edit_slot",
+          "exercise_id": "lib.0739",
+          "slot_id": "d1.b",
+          "lasting": true,
+          "at": "2026-12-22T09:09:00.000000Z",
+          "slot": {
+            "id": "d1.b",
+            "exercise": "lib.0739",
+            "sets": [{ "x": 2, "reps": "12", "rest": 90 }]
+          }
+        },
+        {
+          "kind": "log_set",
+          "exercise_id": "lib.0739",
+          "slot_id": "d1.b",
+          "type": "working",
+          "set_index": 1,
+          "at": "2026-12-22T09:12:00.000000Z",
+          "values": { "weight": 160, "reps": 12 }
+        }
+      ],
+      "finish": "2026-12-22T09:30:00.000000Z",
+      "rows": {
+        "workouts": [
+          {
+            "id": "w6",
+            "data": {
+              "started_at": "2026-12-22T09:00:00.000000Z",
+              "completed_at": "2026-12-22T09:30:00.000000Z",
+              "program_id": "p1",
+              "cycle": 1,
+              "week_number": 1,
+              "day_id": "d1",
+              "plan": null,
+              "routine_id": null,
+              "name": null,
+              "exercise_order": null,
+              "slot_patches": { "d1.a": { "sets": [{ "x": 3, "rir": 2, "reps": "5" }] } },
+              "imported_from": null,
+              "readiness": null,
+              "note": null,
+              "paused_seconds": 0,
+              "paused_at": null
+            }
+          }
+        ],
+        "workout_exercises": [
+          {
+            "id": "d1.a/lib.0289",
+            "data": {
+              "workout_id": "w6",
+              "position": 0,
+              "exercise_id": "lib.0289",
+              "slot_id": "d1.a",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": null
+            }
+          },
+          {
+            "id": "d1.b/lib.0739",
+            "data": {
+              "workout_id": "w6",
+              "position": 1,
+              "exercise_id": "lib.0739",
+              "slot_id": "d1.b",
+              "skipped": false,
+              "extra_sets": null,
+              "removed_sets": null,
+              "completed_at": null
+            }
+          }
+        ],
+        "logged_sets": [
+          {
+            "id": "d1.a/lib.0289/working0",
+            "data": {
+              "workout_exercise_id": "d1.a/lib.0289",
+              "type": "working",
+              "set_index": 0,
+              "weight": 30,
+              "weight_text": null,
+              "reps": 6,
+              "seconds": null,
+              "rir": 2,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:05:00.000000Z",
+              "modified_at": null
+            }
+          },
+          {
+            "id": "d1.b/lib.0739/working1",
+            "data": {
+              "workout_exercise_id": "d1.b/lib.0739",
+              "type": "working",
+              "set_index": 1,
+              "weight": 160,
+              "weight_text": null,
+              "reps": 12,
+              "seconds": null,
+              "rir": null,
+              "rest_seconds_actual": null,
+              "meters": null,
+              "cardio": null,
+              "logged_at": "2026-12-22T09:12:00.000000Z",
+              "modified_at": null
+            }
+          }
+        ]
+      },
+      "sheets": [
+        ["d1.a/lib.0289", "working0* working1 working2"],
+        ["d1.b/lib.0739", "working0 working1*"]
+      ],
+      "plans": {
+        "slot_changes": [
+          {
+            "program_id": "p1",
+            "slot_id": "d1.b",
+            "cycle": 1,
+            "week_number": 1,
+            "day_id": "d1",
+            "patch": { "note": null, "exercise": "lib.0739" },
+            "changed_at": "2026-12-22T09:08:00.000000Z"
+          },
+          {
+            "program_id": "p1",
+            "slot_id": "d1.b",
+            "cycle": 1,
+            "week_number": 1,
+            "day_id": "d1",
+            "patch": {
+              "note": null,
+              "exercise": "lib.0739",
+              "setEdits": [
+                {
+                  "op": "set",
+                  "to": "12",
+                  "from": "8",
+                  "kind": "working",
+                  "field": "reps",
+                  "index": 0
+                },
+                {
+                  "op": "set",
+                  "to": 90,
+                  "from": null,
+                  "kind": "working",
+                  "field": "rest",
+                  "index": 0
+                },
+                {
+                  "op": "set",
+                  "to": "12",
+                  "from": "8",
+                  "kind": "working",
+                  "field": "reps",
+                  "index": 1
+                },
+                {
+                  "op": "set",
+                  "to": 90,
+                  "from": null,
+                  "kind": "working",
+                  "field": "rest",
+                  "index": 1
+                }
+              ]
+            },
+            "changed_at": "2026-12-22T09:09:00.000000Z"
+          }
+        ]
+      }
+    }
+  ]
+}

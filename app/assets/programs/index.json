@@ -1,0 +1,275 @@
+{
+  "programs": [
+    {
+      "id": "first-strength",
+      "name": "First Strength",
+      "file": "first-strength.json",
+      "summary": "A strong squat, bench press and deadlift for beginners, with a little more weight every time.",
+      "version": "2026-12-24",
+      "daysPerWeek": 3,
+      "weeks": 12,
+      "type": "program",
+      "levels": [
+        "beginner"
+      ],
+      "audience": "all",
+      "goals": [
+        "powerbuilding"
+      ],
+      "split": [
+        "fullBody"
+      ],
+      "equipment": [
+        "barbell",
+        "cable",
+        "dumbbell",
+        "bodyweight",
+        "machine"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "full-body-2x-10-weeks",
+      "name": "Full Body 2x: 10 Weeks",
+      "file": "full-body-2x-10-weeks.json",
+      "summary": "Ten weeks for a full calendar: two full body days, about 50 minutes each.",
+      "version": "2026-12-24",
+      "daysPerWeek": 2,
+      "weeks": 10,
+      "type": "program",
+      "levels": [
+        "beginner",
+        "intermediate"
+      ],
+      "audience": "all",
+      "goals": [
+        "hypertrophy",
+        "shortOnTime"
+      ],
+      "split": [
+        "fullBody"
+      ],
+      "equipment": [
+        "dumbbell",
+        "cable",
+        "machine",
+        "barbell",
+        "sled-machine"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "full-body-3x-dumbbells",
+      "name": "Full Body 3x: Dumbbells",
+      "file": "full-body-3x-dumbbells.json",
+      "summary": "Three full body routines at home with dumbbells and a chair, about 35 minutes each.",
+      "version": "2026-12-24",
+      "daysPerWeek": 3,
+      "weeks": 0,
+      "type": "routines",
+      "levels": [
+        "beginner",
+        "intermediate"
+      ],
+      "audience": "all",
+      "goals": [
+        "hypertrophy",
+        "shortOnTime"
+      ],
+      "split": [
+        "fullBody"
+      ],
+      "equipment": [
+        "dumbbell",
+        "bodyweight"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "full-body-3x-no-equipment",
+      "name": "Full Body 3x: No Equipment",
+      "file": "full-body-3x-no-equipment.json",
+      "summary": "Three full body routines without equipment for home and for travel, about 30 minutes each.",
+      "version": "2026-12-24",
+      "daysPerWeek": 3,
+      "weeks": 0,
+      "type": "routines",
+      "levels": [
+        "beginner",
+        "intermediate"
+      ],
+      "audience": "all",
+      "goals": [
+        "hypertrophy",
+        "shortOnTime"
+      ],
+      "split": [
+        "fullBody"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "home-dumbbells",
+      "name": "Home Dumbbells",
+      "file": "home-dumbbells.json",
+      "summary": "Full body days at home with dumbbells and a chair, for beginners and anyone who left the gym.",
+      "version": "2026-12-24",
+      "daysPerWeek": 3,
+      "weeks": 10,
+      "type": "program",
+      "levels": [
+        "beginner",
+        "intermediate"
+      ],
+      "audience": "all",
+      "goals": [
+        "hypertrophy"
+      ],
+      "split": [
+        "fullBody"
+      ],
+      "equipment": [
+        "dumbbell",
+        "bodyweight"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "no-equipment",
+      "name": "No Equipment",
+      "file": "no-equipment.json",
+      "summary": "Full body days with your own body weight: at home, on the road or in the park.",
+      "version": "2026-12-24",
+      "daysPerWeek": 3,
+      "weeks": 8,
+      "type": "program",
+      "levels": [
+        "beginner",
+        "intermediate"
+      ],
+      "audience": "all",
+      "goals": [
+        "hypertrophy"
+      ],
+      "split": [
+        "fullBody"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "upper-lower-4x-dumbbells",
+      "name": "Upper/Lower 4x: Dumbbells",
+      "file": "upper-lower-4x-dumbbells.json",
+      "summary": "At home with dumbbells and a chair: two upper body routines and two for legs and abs.",
+      "version": "2026-12-24",
+      "daysPerWeek": 4,
+      "weeks": 0,
+      "type": "routines",
+      "levels": [
+        "intermediate"
+      ],
+      "audience": "all",
+      "goals": [
+        "hypertrophy"
+      ],
+      "split": [
+        "upperLower"
+      ],
+      "equipment": [
+        "dumbbell",
+        "bodyweight"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "upper-lower-4x-no-equipment",
+      "name": "Upper/Lower 4x: No Equipment",
+      "file": "upper-lower-4x-no-equipment.json",
+      "summary": "Four routines without equipment: two for the upper body and two for legs and abs.",
+      "version": "2026-12-24",
+      "daysPerWeek": 4,
+      "weeks": 0,
+      "type": "routines",
+      "levels": [
+        "intermediate"
+      ],
+      "audience": "all",
+      "goals": [
+        "hypertrophy"
+      ],
+      "split": [
+        "upperLower"
+      ],
+      "equipment": [
+        "bodyweight"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "womens-first-steps",
+      "name": "Women’s First Steps",
+      "file": "womens-first-steps.json",
+      "summary": "Full body days for women new to the gym, with most of the work for legs and glutes.",
+      "version": "2026-12-24",
+      "daysPerWeek": 3,
+      "weeks": 10,
+      "type": "program",
+      "levels": [
+        "beginner"
+      ],
+      "audience": "women",
+      "goals": [
+        "hypertrophy"
+      ],
+      "split": [
+        "fullBody"
+      ],
+      "equipment": [
+        "dumbbell",
+        "cable",
+        "machine",
+        "bodyweight",
+        "barbell",
+        "sled-machine"
+      ],
+      "visibility": "everyone"
+    },
+    {
+      "id": "womens-upper-lower",
+      "name": "Women’s Upper/Lower",
+      "file": "womens-upper-lower.json",
+      "summary": "Two lower days with a focus on glutes and two upper days, for after your first half year.",
+      "version": "2026-12-24",
+      "daysPerWeek": 4,
+      "weeks": 10,
+      "type": "program",
+      "levels": [
+        "intermediate"
+      ],
+      "audience": "women",
+      "goals": [
+        "hypertrophy"
+      ],
+      "split": [
+        "upperLower"
+      ],
+      "equipment": [
+        "cable",
+        "machine",
+        "dumbbell",
+        "barbell",
+        "bodyweight",
+        "added-weight",
+        "pull-up-bar",
+        "sled-machine"
+      ],
+      "visibility": "everyone"
+    }
+  ]
+}

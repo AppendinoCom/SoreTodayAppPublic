@@ -1,0 +1,95 @@
+{
+  "about": "Shared cases of the 1RM calculator: the max of weight x reps and the loads for 1 to 12 reps, in the lifter's unit, rounded to the step picked in the settings when no gym list says otherwise. The app is the reference (app/lib/domain/progression/estimated_max.dart loadTable, app/lib/domain/tips/weight_grid.dart); the API (api/src/engine/loads/load-table.ts) and the max on the web (web/src/stats/oneRepMax.ts) must agree. Read by app/test/domain/progression/load_table_shared_test.dart, api/src/engine/loads/load-table.test.ts and web/src/stats/oneRepMax.test.ts. oneRepMax is rounded to two decimals.",
+  "cases": [
+    {
+      "name": "a set of eight on the usual step",
+      "unit": "kg",
+      "step": "usual",
+      "weight": 90,
+      "reps": 8,
+      "oneRepMax": 114.0,
+      "loads": [115.0, 107.5, 102.5, 100.0, 97.5, 95.0, 92.5, 90.0, 87.5, 85.0, 82.5, 82.5]
+    },
+    {
+      "name": "a single is its own max",
+      "unit": "kg",
+      "step": "usual",
+      "weight": 142.5,
+      "reps": 1,
+      "oneRepMax": 142.5,
+      "loads": [142.5, 132.5, 130.0, 125.0, 122.5, 120.0, 115.0, 112.5, 110.0, 107.5, 105.0, 102.5]
+    },
+    {
+      "name": "half kilos",
+      "unit": "kg",
+      "step": "fine",
+      "weight": 42,
+      "reps": 10,
+      "oneRepMax": 56.0,
+      "loads": [56.0, 52.5, 51.0, 49.5, 48.0, 46.5, 45.5, 44.0, 43.0, 42.0, 41.0, 40.0]
+    },
+    {
+      "name": "whole kilos",
+      "unit": "kg",
+      "step": "whole",
+      "weight": 61,
+      "reps": 5,
+      "oneRepMax": 71.17,
+      "loads": [71, 67, 65, 63, 61, 59, 58, 56, 55, 53, 52, 51]
+    },
+    {
+      "name": "pounds on their usual step",
+      "unit": "lb",
+      "step": "usual",
+      "weight": 225,
+      "reps": 5,
+      "oneRepMax": 262.5,
+      "loads": [265, 245, 240, 230, 225, 220, 215, 205, 200, 195, 190, 190]
+    },
+    {
+      "name": "pounds on whole steps",
+      "unit": "lb",
+      "step": "whole",
+      "weight": 182.5,
+      "reps": 6,
+      "oneRepMax": 219.0,
+      "loads": [220.0, 205.0, 200.0, 192.5, 187.5, 182.5, 177.5, 172.5, 167.5, 165.0, 160.0, 157.5]
+    },
+    {
+      "name": "a light weight stays at one picked step",
+      "unit": "kg",
+      "step": "coarse",
+      "weight": 1,
+      "reps": 3,
+      "oneRepMax": 1.1,
+      "loads": [2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5, 2.5]
+    },
+    {
+      "name": "a light weight on the usual step",
+      "unit": "kg",
+      "step": "usual",
+      "weight": 1,
+      "reps": 3,
+      "oneRepMax": 1.1,
+      "loads": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "name": "past twelve reps nothing",
+      "unit": "kg",
+      "step": "usual",
+      "weight": 60,
+      "reps": 13,
+      "oneRepMax": null,
+      "loads": null
+    },
+    {
+      "name": "without a weight nothing",
+      "unit": "kg",
+      "step": "usual",
+      "weight": 0,
+      "reps": 5,
+      "oneRepMax": null,
+      "loads": null
+    }
+  ]
+}

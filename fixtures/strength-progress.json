@@ -1,0 +1,2481 @@
+{
+  "about": "Shared cases of how lifts and muscles progress: the last four weeks up to `now` against the four before. The app is the reference (app/lib/domain/stats/strength_trend.dart, muscle_progress.dart, progress_summary.dart); the API (api/src/engine/stats/strength-trend.ts, muscle-progress.ts, progress-verdict.ts) must give the same. Read by app/test/domain/stats/strength_progress_shared_test.dart and api/src/features/stats/progress.shared.test.ts. Workouts are at noon UTC; a set with `times` stands for as many alike. `weeks` are the kinds of the weeks of program `p`; a workout with `week` belongs to it.",
+  "now": "2026-04-26T18:00:00Z",
+  "exercises": {
+    "bench": { "primaryMuscles": ["Chest"], "secondaryMuscles": ["Triceps", "Front Delts"] },
+    "squat": { "primaryMuscles": ["Quads", "Glutes"], "secondaryMuscles": ["Lower Back"] },
+    "row": { "primaryMuscles": ["Back"], "secondaryMuscles": ["Biceps"] },
+    "curl": { "primaryMuscles": ["Biceps"], "secondaryMuscles": [] },
+    "raise": { "primaryMuscles": ["Side Delts"], "secondaryMuscles": [] },
+    "pullup": { "primaryMuscles": ["Lats"], "secondaryMuscles": ["Biceps"] },
+    "calf": { "primaryMuscles": ["Calves"], "secondaryMuscles": [] },
+    "run": { "primaryMuscles": ["Cardio"], "secondaryMuscles": [] },
+    "bike": { "primaryMuscles": ["Cardio"], "secondaryMuscles": [] }
+  },
+  "cases": [
+    {
+      "name": "lifts that go up, hold and go down; a warm-up and a drop set never count",
+      "weeks": [],
+      "weightPerWeek": -0.4,
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-03-02T12:00:00Z",
+          "completedAt": "2026-03-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w2",
+          "startedAt": "2026-03-05T12:00:00Z",
+          "completedAt": "2026-03-05T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "startedAt": "2026-03-09T12:00:00Z",
+          "completedAt": "2026-03-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 81.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 78.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "startedAt": "2026-03-12T12:00:00Z",
+          "completedAt": "2026-03-12T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 81.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 78.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w5",
+          "startedAt": "2026-03-16T12:00:00Z",
+          "completedAt": "2026-03-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 83, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 77, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w6",
+          "startedAt": "2026-03-19T12:00:00Z",
+          "completedAt": "2026-03-19T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 83, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 77, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w7",
+          "startedAt": "2026-03-23T12:00:00Z",
+          "completedAt": "2026-03-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 84.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 75.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w8",
+          "startedAt": "2026-03-26T12:00:00Z",
+          "completedAt": "2026-03-26T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 84.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 75.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w9",
+          "startedAt": "2026-03-30T12:00:00Z",
+          "completedAt": "2026-03-30T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 86, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 74, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w10",
+          "startedAt": "2026-04-02T12:00:00Z",
+          "completedAt": "2026-04-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 86, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 74, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w11",
+          "startedAt": "2026-04-06T12:00:00Z",
+          "completedAt": "2026-04-06T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 87.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 72.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w12",
+          "startedAt": "2026-04-09T12:00:00Z",
+          "completedAt": "2026-04-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 87.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 72.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w13",
+          "startedAt": "2026-04-13T12:00:00Z",
+          "completedAt": "2026-04-13T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 89, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 71, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w14",
+          "startedAt": "2026-04-16T12:00:00Z",
+          "completedAt": "2026-04-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 89, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 71, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w15",
+          "startedAt": "2026-04-20T12:00:00Z",
+          "completedAt": "2026-04-20T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 90.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 69.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        },
+        {
+          "id": "w16",
+          "startedAt": "2026-04-23T12:00:00Z",
+          "completedAt": "2026-04-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 60, "reps": 10 },
+                { "times": 3, "type": "working", "weight": 90.5, "reps": 8, "rir": 2 },
+                { "type": "drop", "weight": 120, "reps": 12 }
+              ]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 69.5, "reps": 10, "rir": 1 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 16.25, "reps": 12 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "keyLifts": [
+          {
+            "exerciseId": "squat",
+            "change": 0,
+            "direction": "flat",
+            "sessions": 16,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "bench",
+            "change": 0.07100591715976323,
+            "direction": "up",
+            "sessions": 16,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "row",
+            "change": -0.07500000000000007,
+            "direction": "down",
+            "sessions": 16,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "curl",
+            "change": 0.08333333333333326,
+            "direction": "up",
+            "sessions": 16,
+            "countsRir": false
+          }
+        ],
+        "muscles": [
+          {
+            "muscle": "Lats",
+            "status": "declining",
+            "change": -0.07500000000000007,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Lower Back",
+            "status": "declining",
+            "change": -0.07500000000000007,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 7,
+            "recentSetsPerWeek": 7
+          },
+          {
+            "muscle": "Mid Back",
+            "status": "declining",
+            "change": -0.07500000000000007,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Traps",
+            "status": "declining",
+            "change": -0.07500000000000007,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 3,
+            "recentSetsPerWeek": 3
+          },
+          {
+            "muscle": "Glutes",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["squat"],
+            "earlierSetsPerWeek": 8,
+            "recentSetsPerWeek": 8
+          },
+          {
+            "muscle": "Quads",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["squat"],
+            "earlierSetsPerWeek": 8,
+            "recentSetsPerWeek": 8
+          },
+          {
+            "muscle": "Biceps",
+            "status": "progressing",
+            "change": 0.08333333333333326,
+            "reason": null,
+            "lifts": ["curl"],
+            "earlierSetsPerWeek": 9,
+            "recentSetsPerWeek": 9
+          },
+          {
+            "muscle": "Chest",
+            "status": "progressing",
+            "change": 0.07100591715976323,
+            "reason": null,
+            "lifts": ["bench"],
+            "earlierSetsPerWeek": 7,
+            "recentSetsPerWeek": 7
+          }
+        ],
+        "verdicts": {
+          "buildMuscle": { "verdict": "muscleSlipping", "change": null },
+          "getStronger": { "verdict": "strengthUp", "change": 0.035502958579881616 },
+          "loseFat": { "verdict": "losingKeepingStrength", "change": -0.4 },
+          "generalFitness": { "verdict": "trainingSteady", "change": null }
+        }
+      }
+    },
+    {
+      "name": "reps in reserve count only when every set compared has them; high reps get their own score",
+      "weeks": [],
+      "weightPerWeek": 0.05,
+      "workouts": [
+        {
+          "id": "w17",
+          "startedAt": "2026-03-02T12:00:00Z",
+          "completedAt": "2026-03-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w18",
+          "startedAt": "2026-03-05T12:00:00Z",
+          "completedAt": "2026-03-05T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w19",
+          "startedAt": "2026-03-09T12:00:00Z",
+          "completedAt": "2026-03-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w20",
+          "startedAt": "2026-03-12T12:00:00Z",
+          "completedAt": "2026-03-12T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w21",
+          "startedAt": "2026-03-16T12:00:00Z",
+          "completedAt": "2026-03-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w22",
+          "startedAt": "2026-03-19T12:00:00Z",
+          "completedAt": "2026-03-19T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w23",
+          "startedAt": "2026-03-23T12:00:00Z",
+          "completedAt": "2026-03-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w24",
+          "startedAt": "2026-03-26T12:00:00Z",
+          "completedAt": "2026-03-26T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 1 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 8, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 20 }]
+            }
+          ]
+        },
+        {
+          "id": "w25",
+          "startedAt": "2026-03-30T12:00:00Z",
+          "completedAt": "2026-03-30T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        },
+        {
+          "id": "w26",
+          "startedAt": "2026-04-02T12:00:00Z",
+          "completedAt": "2026-04-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        },
+        {
+          "id": "w27",
+          "startedAt": "2026-04-06T12:00:00Z",
+          "completedAt": "2026-04-06T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        },
+        {
+          "id": "w28",
+          "startedAt": "2026-04-09T12:00:00Z",
+          "completedAt": "2026-04-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        },
+        {
+          "id": "w29",
+          "startedAt": "2026-04-13T12:00:00Z",
+          "completedAt": "2026-04-13T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        },
+        {
+          "id": "w30",
+          "startedAt": "2026-04-16T12:00:00Z",
+          "completedAt": "2026-04-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        },
+        {
+          "id": "w31",
+          "startedAt": "2026-04-20T12:00:00Z",
+          "completedAt": "2026-04-20T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        },
+        {
+          "id": "w32",
+          "startedAt": "2026-04-23T12:00:00Z",
+          "completedAt": "2026-04-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 9 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5, "rir": 3 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [{ "times": 4, "type": "working", "weight": 9, "reps": 18 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "times": 4, "type": "working", "weight": 60, "reps": 15 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "keyLifts": [
+          {
+            "exerciseId": "squat",
+            "change": 0.05555555555555558,
+            "direction": "up",
+            "sessions": 16,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "bench",
+            "change": 0.026315789473684292,
+            "direction": "up",
+            "sessions": 16,
+            "countsRir": false
+          }
+        ],
+        "muscles": [
+          {
+            "muscle": "Calves",
+            "status": "declining",
+            "change": -0.09999999999999987,
+            "reason": null,
+            "lifts": ["calf"],
+            "earlierSetsPerWeek": 8,
+            "recentSetsPerWeek": 8
+          },
+          {
+            "muscle": "Chest",
+            "status": "progressing",
+            "change": 0.026315789473684292,
+            "reason": null,
+            "lifts": ["bench"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Glutes",
+            "status": "progressing",
+            "change": 0.05555555555555558,
+            "reason": null,
+            "lifts": ["squat"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Quads",
+            "status": "progressing",
+            "change": 0.05555555555555558,
+            "reason": null,
+            "lifts": ["squat"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Side Delts",
+            "status": "progressing",
+            "change": 0.125,
+            "reason": null,
+            "lifts": ["raise"],
+            "earlierSetsPerWeek": 8,
+            "recentSetsPerWeek": 8
+          }
+        ],
+        "verdicts": {
+          "buildMuscle": { "verdict": "muscleGrowing", "change": null },
+          "getStronger": { "verdict": "strengthUp", "change": 0.040935672514619936 },
+          "loseFat": { "verdict": "weightHolding", "change": 0.05 },
+          "generalFitness": { "verdict": "trainingSteady", "change": null }
+        }
+      }
+    },
+    {
+      "name": "an intro and a deload week are left out of what is compared",
+      "weeks": ["intro", "normal", "normal", "normal", "normal", "normal", "normal", "deload"],
+      "weightPerWeek": null,
+      "workouts": [
+        {
+          "id": "w33",
+          "startedAt": "2026-03-02T12:00:00Z",
+          "completedAt": "2026-03-02T13:00:00Z",
+          "week": 1,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 50, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 40, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w34",
+          "startedAt": "2026-03-05T12:00:00Z",
+          "completedAt": "2026-03-05T13:00:00Z",
+          "week": 1,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 50, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 40, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w35",
+          "startedAt": "2026-03-09T12:00:00Z",
+          "completedAt": "2026-03-09T13:00:00Z",
+          "week": 2,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 81, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w36",
+          "startedAt": "2026-03-12T12:00:00Z",
+          "completedAt": "2026-03-12T13:00:00Z",
+          "week": 2,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 81, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w37",
+          "startedAt": "2026-03-16T12:00:00Z",
+          "completedAt": "2026-03-16T13:00:00Z",
+          "week": 3,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 82, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w38",
+          "startedAt": "2026-03-19T12:00:00Z",
+          "completedAt": "2026-03-19T13:00:00Z",
+          "week": 3,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 82, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w39",
+          "startedAt": "2026-03-23T12:00:00Z",
+          "completedAt": "2026-03-23T13:00:00Z",
+          "week": 4,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 83, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w40",
+          "startedAt": "2026-03-26T12:00:00Z",
+          "completedAt": "2026-03-26T13:00:00Z",
+          "week": 4,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 83, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w41",
+          "startedAt": "2026-03-30T12:00:00Z",
+          "completedAt": "2026-03-30T13:00:00Z",
+          "week": 5,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 84, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w42",
+          "startedAt": "2026-04-02T12:00:00Z",
+          "completedAt": "2026-04-02T13:00:00Z",
+          "week": 5,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 84, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w43",
+          "startedAt": "2026-04-06T12:00:00Z",
+          "completedAt": "2026-04-06T13:00:00Z",
+          "week": 6,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 85, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w44",
+          "startedAt": "2026-04-09T12:00:00Z",
+          "completedAt": "2026-04-09T13:00:00Z",
+          "week": 6,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 85, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w45",
+          "startedAt": "2026-04-13T12:00:00Z",
+          "completedAt": "2026-04-13T13:00:00Z",
+          "week": 7,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 86, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w46",
+          "startedAt": "2026-04-16T12:00:00Z",
+          "completedAt": "2026-04-16T13:00:00Z",
+          "week": 7,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 86, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w47",
+          "startedAt": "2026-04-20T12:00:00Z",
+          "completedAt": "2026-04-20T13:00:00Z",
+          "week": 8,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 50, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 40, "reps": 10, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w48",
+          "startedAt": "2026-04-23T12:00:00Z",
+          "completedAt": "2026-04-23T13:00:00Z",
+          "week": 8,
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 50, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 40, "reps": 10, "rir": 2 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "keyLifts": [
+          {
+            "exerciseId": "bench",
+            "change": 0.03614457831325302,
+            "direction": "up",
+            "sessions": 12,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "row",
+            "change": 0,
+            "direction": "flat",
+            "sessions": 12,
+            "countsRir": true
+          }
+        ],
+        "muscles": [
+          {
+            "muscle": "Lats",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Lower Back",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 3,
+            "recentSetsPerWeek": 3
+          },
+          {
+            "muscle": "Mid Back",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Traps",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 3,
+            "recentSetsPerWeek": 3
+          },
+          {
+            "muscle": "Chest",
+            "status": "progressing",
+            "change": 0.03614457831325302,
+            "reason": null,
+            "lifts": ["bench"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          }
+        ],
+        "verdicts": {
+          "buildMuscle": { "verdict": "muscleHolding", "change": null },
+          "getStronger": { "verdict": "strengthHolding", "change": 0.01807228915662651 },
+          "loseFat": { "verdict": "notEnoughData", "change": null },
+          "generalFitness": { "verdict": "trainingSteady", "change": null }
+        }
+      }
+    },
+    {
+      "name": "why a muscle has no trend: no loads, swapped lifts, nothing recent",
+      "weeks": [],
+      "weightPerWeek": 0.3,
+      "workouts": [
+        {
+          "id": "w49",
+          "startedAt": "2026-03-02T12:00:00Z",
+          "completedAt": "2026-03-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w50",
+          "startedAt": "2026-03-05T12:00:00Z",
+          "completedAt": "2026-03-05T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w51",
+          "startedAt": "2026-03-09T12:00:00Z",
+          "completedAt": "2026-03-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w52",
+          "startedAt": "2026-03-12T12:00:00Z",
+          "completedAt": "2026-03-12T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w53",
+          "startedAt": "2026-03-16T12:00:00Z",
+          "completedAt": "2026-03-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w54",
+          "startedAt": "2026-03-19T12:00:00Z",
+          "completedAt": "2026-03-19T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w55",
+          "startedAt": "2026-03-23T12:00:00Z",
+          "completedAt": "2026-03-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w56",
+          "startedAt": "2026-03-26T12:00:00Z",
+          "completedAt": "2026-03-26T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "curl",
+              "sets": [{ "times": 3, "type": "working", "weight": 15, "reps": 10 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 3, "type": "working", "weight": 100, "reps": 5 }]
+            }
+          ]
+        },
+        {
+          "id": "w57",
+          "startedAt": "2026-03-30T12:00:00Z",
+          "completedAt": "2026-03-30T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w58",
+          "startedAt": "2026-04-02T12:00:00Z",
+          "completedAt": "2026-04-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w59",
+          "startedAt": "2026-04-06T12:00:00Z",
+          "completedAt": "2026-04-06T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w60",
+          "startedAt": "2026-04-09T12:00:00Z",
+          "completedAt": "2026-04-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w61",
+          "startedAt": "2026-04-13T12:00:00Z",
+          "completedAt": "2026-04-13T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w62",
+          "startedAt": "2026-04-16T12:00:00Z",
+          "completedAt": "2026-04-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w63",
+          "startedAt": "2026-04-20T12:00:00Z",
+          "completedAt": "2026-04-20T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w64",
+          "startedAt": "2026-04-23T12:00:00Z",
+          "completedAt": "2026-04-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "reps": 8 }]
+            },
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "keyLifts": [],
+        "muscles": [
+          {
+            "muscle": "Biceps",
+            "status": "notEnoughData",
+            "change": null,
+            "reason": "notTrainedRecently",
+            "lifts": [],
+            "earlierSetsPerWeek": 9,
+            "recentSetsPerWeek": 3
+          },
+          {
+            "muscle": "Chest",
+            "status": "notEnoughData",
+            "change": null,
+            "reason": "tooFewSessions",
+            "lifts": [],
+            "earlierSetsPerWeek": 0,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Glutes",
+            "status": "notEnoughData",
+            "change": null,
+            "reason": "notTrainedRecently",
+            "lifts": [],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 0
+          },
+          {
+            "muscle": "Lats",
+            "status": "notEnoughData",
+            "change": null,
+            "reason": "noLoads",
+            "lifts": [],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Quads",
+            "status": "notEnoughData",
+            "change": null,
+            "reason": "notTrainedRecently",
+            "lifts": [],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 0
+          }
+        ],
+        "verdicts": {
+          "buildMuscle": { "verdict": "notEnoughData", "change": null },
+          "getStronger": { "verdict": "notEnoughData", "change": null },
+          "loseFat": { "verdict": "weightGoingUp", "change": 0.3 },
+          "generalFitness": { "verdict": "trainingSteady", "change": null }
+        }
+      }
+    },
+    {
+      "name": "less work with held lifts is holding, the same work is stagnating; one lift up and one down",
+      "weeks": [],
+      "weightPerWeek": 0.1,
+      "workouts": [
+        {
+          "id": "w65",
+          "startedAt": "2026-03-02T12:00:00Z",
+          "completedAt": "2026-03-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 30, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w66",
+          "startedAt": "2026-03-05T12:00:00Z",
+          "completedAt": "2026-03-05T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 70, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 30, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w67",
+          "startedAt": "2026-03-09T12:00:00Z",
+          "completedAt": "2026-03-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 72, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 28, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w68",
+          "startedAt": "2026-03-12T12:00:00Z",
+          "completedAt": "2026-03-12T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 72, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 28, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w69",
+          "startedAt": "2026-03-16T12:00:00Z",
+          "completedAt": "2026-03-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 74, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 26, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w70",
+          "startedAt": "2026-03-19T12:00:00Z",
+          "completedAt": "2026-03-19T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 74, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 26, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w71",
+          "startedAt": "2026-03-23T12:00:00Z",
+          "completedAt": "2026-03-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 76, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 24, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w72",
+          "startedAt": "2026-03-26T12:00:00Z",
+          "completedAt": "2026-03-26T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 5, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 76, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 24, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w73",
+          "startedAt": "2026-03-30T12:00:00Z",
+          "completedAt": "2026-03-30T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 78, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 22, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w74",
+          "startedAt": "2026-04-02T12:00:00Z",
+          "completedAt": "2026-04-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 78, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 22, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w75",
+          "startedAt": "2026-04-06T12:00:00Z",
+          "completedAt": "2026-04-06T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 20, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w76",
+          "startedAt": "2026-04-09T12:00:00Z",
+          "completedAt": "2026-04-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 20, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w77",
+          "startedAt": "2026-04-13T12:00:00Z",
+          "completedAt": "2026-04-13T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 82, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 18, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w78",
+          "startedAt": "2026-04-16T12:00:00Z",
+          "completedAt": "2026-04-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 82, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 18, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w79",
+          "startedAt": "2026-04-20T12:00:00Z",
+          "completedAt": "2026-04-20T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 84, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 16, "reps": 8, "rir": 2 }]
+            }
+          ]
+        },
+        {
+          "id": "w80",
+          "startedAt": "2026-04-23T12:00:00Z",
+          "completedAt": "2026-04-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 2, "type": "working", "weight": 80, "reps": 8, "rir": 2 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [{ "times": 4, "type": "working", "weight": 120, "reps": 6, "rir": 2 }]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "times": 3, "type": "working", "weight": 84, "reps": 10, "rir": 2 }]
+            },
+            {
+              "exerciseId": "pullup",
+              "sets": [{ "times": 3, "type": "working", "weight": 16, "reps": 8, "rir": 2 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "keyLifts": [
+          {
+            "exerciseId": "squat",
+            "change": 0,
+            "direction": "flat",
+            "sessions": 16,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "row",
+            "change": 0.10526315789473695,
+            "direction": "up",
+            "sessions": 16,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "bench",
+            "change": 0,
+            "direction": "flat",
+            "sessions": 16,
+            "countsRir": true
+          },
+          {
+            "exerciseId": "pullup",
+            "change": -0.2666666666666667,
+            "direction": "down",
+            "sessions": 16,
+            "countsRir": true
+          }
+        ],
+        "muscles": [
+          {
+            "muscle": "Lats",
+            "status": "declining",
+            "change": -0.08070175438596489,
+            "reason": null,
+            "lifts": ["row", "pullup"],
+            "earlierSetsPerWeek": 12,
+            "recentSetsPerWeek": 12
+          },
+          {
+            "muscle": "Glutes",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["squat"],
+            "earlierSetsPerWeek": 8,
+            "recentSetsPerWeek": 8
+          },
+          {
+            "muscle": "Quads",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["squat"],
+            "earlierSetsPerWeek": 8,
+            "recentSetsPerWeek": 8
+          },
+          {
+            "muscle": "Chest",
+            "status": "holding",
+            "change": 0,
+            "reason": null,
+            "lifts": ["bench"],
+            "earlierSetsPerWeek": 10,
+            "recentSetsPerWeek": 4
+          },
+          {
+            "muscle": "Lower Back",
+            "status": "progressing",
+            "change": 0.10526315789473695,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 7,
+            "recentSetsPerWeek": 7
+          },
+          {
+            "muscle": "Mid Back",
+            "status": "progressing",
+            "change": 0.10526315789473695,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 6,
+            "recentSetsPerWeek": 6
+          },
+          {
+            "muscle": "Traps",
+            "status": "progressing",
+            "change": 0.10526315789473695,
+            "reason": null,
+            "lifts": ["row"],
+            "earlierSetsPerWeek": 3,
+            "recentSetsPerWeek": 3
+          }
+        ],
+        "verdicts": {
+          "buildMuscle": { "verdict": "muscleHolding", "change": null },
+          "getStronger": { "verdict": "strengthHolding", "change": 0 },
+          "loseFat": { "verdict": "weightHolding", "change": 0.1 },
+          "generalFitness": { "verdict": "trainingSteady", "change": null }
+        }
+      }
+    },
+    {
+      "name": "nothing trained in the last four weeks",
+      "weeks": [],
+      "weightPerWeek": null,
+      "workouts": [
+        {
+          "id": "w81",
+          "startedAt": "2026-03-02T12:00:00Z",
+          "completedAt": "2026-03-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w82",
+          "startedAt": "2026-03-05T12:00:00Z",
+          "completedAt": "2026-03-05T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w83",
+          "startedAt": "2026-03-09T12:00:00Z",
+          "completedAt": "2026-03-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 81, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w84",
+          "startedAt": "2026-03-12T12:00:00Z",
+          "completedAt": "2026-03-12T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 81, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w85",
+          "startedAt": "2026-03-16T12:00:00Z",
+          "completedAt": "2026-03-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 82, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w86",
+          "startedAt": "2026-03-19T12:00:00Z",
+          "completedAt": "2026-03-19T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 82, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w87",
+          "startedAt": "2026-03-23T12:00:00Z",
+          "completedAt": "2026-03-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 83, "reps": 8 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "keyLifts": [],
+        "muscles": [
+          {
+            "muscle": "Chest",
+            "status": "notEnoughData",
+            "change": null,
+            "reason": "notTrainedRecently",
+            "lifts": [],
+            "earlierSetsPerWeek": 5.25,
+            "recentSetsPerWeek": 0
+          }
+        ],
+        "verdicts": {
+          "buildMuscle": { "verdict": "nothingRecent", "change": null },
+          "getStronger": { "verdict": "nothingRecent", "change": null },
+          "loseFat": { "verdict": "nothingRecent", "change": null },
+          "generalFitness": { "verdict": "nothingRecent", "change": null }
+        }
+      }
+    },
+    {
+      "name": "more training days than before",
+      "weeks": [],
+      "weightPerWeek": null,
+      "workouts": [
+        {
+          "id": "w97",
+          "startedAt": "2026-03-02T12:00:00Z",
+          "completedAt": "2026-03-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w98",
+          "startedAt": "2026-03-09T12:00:00Z",
+          "completedAt": "2026-03-09T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w99",
+          "startedAt": "2026-03-16T12:00:00Z",
+          "completedAt": "2026-03-16T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w100",
+          "startedAt": "2026-03-23T12:00:00Z",
+          "completedAt": "2026-03-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w101",
+          "startedAt": "2026-03-30T12:00:00Z",
+          "completedAt": "2026-03-30T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w102",
+          "startedAt": "2026-04-06T12:00:00Z",
+          "completedAt": "2026-04-06T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w103",
+          "startedAt": "2026-04-13T12:00:00Z",
+          "completedAt": "2026-04-13T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w104",
+          "startedAt": "2026-04-20T12:00:00Z",
+          "completedAt": "2026-04-20T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [{ "times": 3, "type": "working", "weight": 80, "reps": 8 }]
+            }
+          ]
+        },
+        {
+          "id": "w105",
+          "startedAt": "2026-04-01T12:00:00Z",
+          "completedAt": "2026-04-01T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        },
+        {
+          "id": "w106",
+          "startedAt": "2026-04-03T12:00:00Z",
+          "completedAt": "2026-04-03T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        },
+        {
+          "id": "w107",
+          "startedAt": "2026-04-05T12:00:00Z",
+          "completedAt": "2026-04-05T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        },
+        {
+          "id": "w108",
+          "startedAt": "2026-04-08T12:00:00Z",
+          "completedAt": "2026-04-08T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        },
+        {
+          "id": "w109",
+          "startedAt": "2026-04-10T12:00:00Z",
+          "completedAt": "2026-04-10T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        },
+        {
+          "id": "w110",
+          "startedAt": "2026-04-15T12:00:00Z",
+          "completedAt": "2026-04-15T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        },
+        {
+          "id": "w111",
+          "startedAt": "2026-04-17T12:00:00Z",
+          "completedAt": "2026-04-17T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "keyLifts": [
+          {
+            "exerciseId": "bench",
+            "change": 0,
+            "direction": "flat",
+            "sessions": 8,
+            "countsRir": false
+          }
+        ],
+        "muscles": [
+          {
+            "muscle": "Chest",
+            "status": "stagnating",
+            "change": 0,
+            "reason": null,
+            "lifts": ["bench"],
+            "earlierSetsPerWeek": 3,
+            "recentSetsPerWeek": 3
+          }
+        ],
+        "verdicts": {
+          "buildMuscle": { "verdict": "notEnoughData", "change": null },
+          "getStronger": { "verdict": "notEnoughData", "change": null },
+          "loseFat": { "verdict": "notEnoughData", "change": null },
+          "generalFitness": { "verdict": "trainingMore", "change": null }
+        }
+      }
+    },
+    {
+      "name": "an empty log",
+      "weeks": [],
+      "weightPerWeek": null,
+      "workouts": [],
+      "expected": {
+        "keyLifts": [],
+        "muscles": [],
+        "verdicts": {
+          "buildMuscle": { "verdict": "noData", "change": null },
+          "getStronger": { "verdict": "noData", "change": null },
+          "loseFat": { "verdict": "noData", "change": null },
+          "generalFitness": { "verdict": "noData", "change": null }
+        }
+      }
+    }
+  ]
+}

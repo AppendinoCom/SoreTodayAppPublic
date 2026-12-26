@@ -1,0 +1,75 @@
+{
+  "about": "Rep records (heaviest weight per number of reps, 1 to maxReps) shared by the app (domain/stats/rep_records.dart) and the API (engine/stats/rep-records.ts). Weights in kilograms. Made-up values only.",
+  "cases": [
+    {
+      "name": "a set counts for its reps and every lower count; a heavier short set wins its counts",
+      "maxReps": 12,
+      "sessions": [
+        {
+          "workoutId": "a",
+          "startedAt": "2026-12-01T08:00:00.000Z",
+          "sets": [
+            { "type": "working", "weight": 100, "reps": 5 },
+            { "type": "working", "weight": 90, "reps": 8 }
+          ]
+        },
+        {
+          "workoutId": "b",
+          "startedAt": "2026-12-02T08:00:00.000Z",
+          "sets": [
+            { "type": "working", "weight": 105, "reps": 2 },
+            { "type": "working", "weight": 100, "reps": 5 }
+          ]
+        }
+      ],
+      "expected": [
+        { "reps": 1, "weight": 105, "setReps": 2, "workoutId": "b" },
+        { "reps": 2, "weight": 105, "setReps": 2, "workoutId": "b" },
+        { "reps": 3, "weight": 100, "setReps": 5, "workoutId": "a" },
+        { "reps": 4, "weight": 100, "setReps": 5, "workoutId": "a" },
+        { "reps": 5, "weight": 100, "setReps": 5, "workoutId": "a" },
+        { "reps": 6, "weight": 90, "setReps": 8, "workoutId": "a" },
+        { "reps": 7, "weight": 90, "setReps": 8, "workoutId": "a" },
+        { "reps": 8, "weight": 90, "setReps": 8, "workoutId": "a" }
+      ]
+    },
+    {
+      "name": "warm-ups, sets without weight or reps hold nothing",
+      "maxReps": 12,
+      "sessions": [
+        {
+          "workoutId": "a",
+          "startedAt": "2026-12-01T08:00:00.000Z",
+          "sets": [
+            { "type": "warmup", "weight": 200, "reps": 3 },
+            { "type": "working", "reps": 10 },
+            { "type": "working", "weight": 0, "reps": 10 },
+            { "type": "working", "weight": 50 }
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "counts above the cap are left out; later sessions in the list are judged by time",
+      "maxReps": 3,
+      "sessions": [
+        {
+          "workoutId": "late",
+          "startedAt": "2026-12-05T08:00:00.000Z",
+          "sets": [{ "type": "working", "weight": 40, "reps": 20 }]
+        },
+        {
+          "workoutId": "early",
+          "startedAt": "2026-12-01T08:00:00.000Z",
+          "sets": [{ "type": "drop", "weight": 40, "reps": 15 }]
+        }
+      ],
+      "expected": [
+        { "reps": 1, "weight": 40, "setReps": 15, "workoutId": "early" },
+        { "reps": 2, "weight": 40, "setReps": 15, "workoutId": "early" },
+        { "reps": 3, "weight": 40, "setReps": 15, "workoutId": "early" }
+      ]
+    }
+  ]
+}

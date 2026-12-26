@@ -1,0 +1,96 @@
+{
+  "about": "wellness.csv as the app (app/lib/domain/export/wellness_csv.dart) and the API (api/src/engine/export/wellness-csv.ts) write it. Moments stand on the lifter’s clock, without a zone; `scores` are the numbers of a day, which the app works out and the API reads from the snapshot the phone wrote. The day without a value or a check-in makes no row.",
+  "days": [
+    {
+      "day": "2026-12-15",
+      "document": {
+        "sleep": {
+          "start": "2026-12-14T23:24:00",
+          "end": "2026-12-15T07:14:00",
+          "asleepFrom": "2026-12-14T23:40:00",
+          "asleepTo": "2026-12-15T07:10:00",
+          "asleepMinutes": 432,
+          "inBedMinutes": 470,
+          "awakeMinutes": 38,
+          "awakenings": 2,
+          "hasStages": true,
+          "deepMinutes": 62,
+          "remMinutes": 95,
+          "lightMinutes": 275,
+          "source": "Watch, left"
+        },
+        "hrv": 53.4,
+        "hrvKind": "sdnn",
+        "nightHr": 56,
+        "restingKind": "night",
+        "dayHr": 71.5,
+        "respiratoryRate": 14.2,
+        "spo2": 96.5,
+        "temperature": 0.12,
+        "temperatureKind": "deviation",
+        "steps": 8412,
+        "activeEnergy": 512,
+        "vo2max": 44.2
+      }
+    },
+    {
+      "day": "2026-12-12",
+      "document": {
+        "steps": 6100
+      }
+    },
+    {
+      "day": "2026-12-13",
+      "document": {}
+    }
+  ],
+  "checkIns": [
+    {
+      "day": "2026-12-15",
+      "document": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "answeredAt": "2026-12-15T07:20:00"
+      }
+    },
+    {
+      "day": "2026-12-14",
+      "document": {
+        "soreness": 3,
+        "rested": 3,
+        "stress": 2,
+        "answeredAt": "2026-12-14T08:00:00",
+        "bedtime": "23:10",
+        "wakeTime": "06:50",
+        "sleepQuality": 4,
+        "restingHr": 54,
+        "hrv": 61.5
+      }
+    }
+  ],
+  "scores": {
+    "2026-12-15": {
+      "sleep": 84,
+      "readiness": 71,
+      "strain": 57
+    },
+    "2026-12-14": {
+      "sleep": 78,
+      "strain": 0
+    },
+    "2026-12-13": {
+      "strain": 40
+    }
+  },
+  "answers": {
+    "2026-12-15": "lighter",
+    "2026-12-13": "hold"
+  },
+  "records": [
+    "date,bedtime,wake_time,asleep_min,in_bed_min,deep_min,rem_min,light_min,awake_min,awakenings,sleep_source,hrv_ms,hrv_kind,night_hr_bpm,resting_kind,respiratory_rate,spo2_pct,temperature_c,temperature_kind,steps,active_energy_kcal,vo2max,checkin_soreness,checkin_rested,checkin_stress,checkin_bedtime,checkin_wake_time,checkin_sleep_quality,checkin_resting_hr_bpm,checkin_hrv_ms,sleep_score,readiness,strain,readiness_answer",
+    "2026-12-12,,,,,,,,,,,,,,,,,,,6100,,,,,,,,,,,,,,",
+    "2026-12-14,,,,,,,,,,,,,,,,,,,,,,3,3,2,23:10,06:50,4,54,61.5,78,,0,",
+    "2026-12-15,2026-12-14 23:24:00,2026-12-15 07:14:00,432,470,62,95,275,38,2,\"Watch, left\",53.4,sdnn,56,night,14.2,96.5,0.12,deviation,8412,512,44.2,2,4,1,,,,,,84,71,57,lighter"
+  ]
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Sore Today</string>
+	<key>WKApplication</key>
+	<true/>
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>$(APP_ID)</string>
+	<key>WKRunsIndependentlyOfCompanionApp</key>
+	<false/>
+	<key>WKBackgroundModes</key>
+	<array>
+		<string>workout-processing</string>
+	</array>
+	<key>NSHealthShareUsageDescription</key>
+	<string>Show your heart rate during a workout.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>Save your workouts with heart rate, calories, distance and routes in Apple Health.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Record the route, distance and pace of your outdoor runs, rides, hikes and swims.</string>
+</dict>
+</plist>

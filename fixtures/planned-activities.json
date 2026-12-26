@@ -1,0 +1,179 @@
+{
+  "about": "What the lifter plans in the week and the document it is stored as (planned_sessions). The app writes it with PlannedSession.ofActivity, the web with documentOf; the API fills in `cardio` when it is left out. `built` are sessions built from blocks on the web: `cardio.segments` has their parts in the shape of a slot's planned sets, which today's app reads past: it keeps the type, activity and length.",
+  "cases": [
+    {
+      "name": "a run by distance",
+      "pick": "run",
+      "distance_km": 10,
+      "effort": "moderate",
+      "kind": "cardio",
+      "document": {
+        "reason": "yourPlan",
+        "cardio": { "type": "long", "modality": "run" },
+        "fixed": true,
+        "activity": { "type": "run", "distanceKm": 10, "effort": "moderate" }
+      }
+    },
+    {
+      "name": "a hard row every week that matters",
+      "pick": "rowing",
+      "minutes": 40,
+      "effort": "hard",
+      "importance": "key",
+      "weekly": true,
+      "kind": "cardio",
+      "document": {
+        "minutes": 40,
+        "reason": "yourPlan",
+        "cardio": { "type": "tempo", "modality": "rowing" },
+        "fixed": true,
+        "activity": {
+          "type": "sport",
+          "modality": "rowing",
+          "effort": "hard",
+          "importance": "key",
+          "repeat": { "every": "week" }
+        }
+      }
+    },
+    {
+      "name": "an easy ride on the stationary bike",
+      "pick": "bike",
+      "minutes": 45,
+      "effort": "easy",
+      "kind": "cardio",
+      "document": {
+        "minutes": 45,
+        "reason": "yourPlan",
+        "cardio": { "type": "easy", "modality": "bike" },
+        "fixed": true,
+        "activity": { "type": "ride", "modality": "bike", "effort": "easy" }
+      }
+    },
+    {
+      "name": "a sport with a name",
+      "pick": "sport",
+      "minutes": 90,
+      "effort": "hard",
+      "title": "Football",
+      "kind": "cardio",
+      "document": {
+        "title": "Football",
+        "minutes": 90,
+        "reason": "yourPlan",
+        "cardio": { "type": "tempo", "modality": "other" },
+        "fixed": true,
+        "activity": { "type": "sport", "effort": "hard" }
+      }
+    },
+    {
+      "name": "a hard day of anything has no session",
+      "pick": "hardDay",
+      "effort": "hard",
+      "title": "Moving house",
+      "kind": "cardio",
+      "document": {
+        "title": "Moving house",
+        "reason": "yourPlan",
+        "fixed": true,
+        "activity": { "type": "hardDay", "effort": "hard" }
+      }
+    },
+    {
+      "name": "a rest day",
+      "pick": "rest",
+      "effort": "easy",
+      "kind": "rest",
+      "document": {
+        "reason": "yourPlan",
+        "fixed": true,
+        "activity": { "type": "rest", "effort": "easy" }
+      }
+    },
+    {
+      "name": "lifting with a routine",
+      "pick": "strength",
+      "minutes": 60,
+      "effort": "moderate",
+      "title": "Push day",
+      "strength": { "source": "routine", "routineId": "r-push" },
+      "kind": "strength",
+      "document": {
+        "title": "Push day",
+        "minutes": 60,
+        "reason": "yourPlan",
+        "strength": { "source": "routine", "routineId": "r-push" },
+        "fixed": true,
+        "activity": { "type": "strength", "effort": "moderate" }
+      }
+    },
+    {
+      "name": "a Smart workout before a race",
+      "pick": "strength",
+      "effort": "easy",
+      "importance": "race",
+      "strength": { "source": "smart" },
+      "kind": "strength",
+      "document": {
+        "reason": "yourPlan",
+        "strength": { "source": "smart" },
+        "fixed": true,
+        "activity": { "type": "strength", "effort": "easy", "importance": "race" }
+      }
+    }
+  ],
+  "built": [
+    {
+      "name": "intervals on the stationary bike",
+      "pick": "bike",
+      "effort": "hard",
+      "kind": "cardio",
+      "document": {
+        "minutes": 15,
+        "reason": "yourPlan",
+        "cardio": {
+          "type": "intervals",
+          "modality": "bike",
+          "segments": [
+            { "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } },
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+            {
+              "seconds": 90,
+              "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 }
+            },
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+            {
+              "seconds": 90,
+              "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 }
+            },
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+            { "seconds": 240, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+          ]
+        },
+        "fixed": true,
+        "activity": { "type": "ride", "modality": "bike", "effort": "hard" }
+      }
+    },
+    {
+      "name": "an easy run with a part by distance",
+      "pick": "run",
+      "distance_km": 4,
+      "effort": "easy",
+      "kind": "cardio",
+      "document": {
+        "minutes": 22,
+        "reason": "yourPlan",
+        "cardio": {
+          "type": "easy",
+          "modality": "run",
+          "segments": [
+            { "seconds": 600, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } },
+            { "meters": 2000, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } }
+          ]
+        },
+        "fixed": true,
+        "activity": { "type": "run", "distanceKm": 4, "effort": "easy" }
+      }
+    }
+  ]
+}

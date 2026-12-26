@@ -1,0 +1,493 @@
+{
+  "about": "The earlier set an empty field of a workout shows, and an untyped tick logs: of the same kind and place, from the sessions of the slot once there are any, from the progress reference on, from a normal week while there is one; no deload set, no slip of the finger; the heaviest, then the most reps, then the latest. Read by the app (TrainingHistory.of, previousValueOf) and the API (api/src/engine/workout/previous-values.ts).",
+  "cases": [
+    {
+      "name": "the heaviest set of the place wins, not the latest",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 80,
+              "reps": 8
+            },
+            {
+              "type": "working",
+              "index": 1,
+              "at": "2026-12-01",
+              "weight": 90,
+              "reps": 5
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "weight": 77.5,
+              "reps": 10
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 80,
+        "reps": 8
+      }
+    },
+    {
+      "name": "at the same weight the most reps, then the latest",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 80,
+              "reps": 8,
+              "rir": 0
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "weight": 80,
+              "reps": 8,
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "at": "2026-12-15",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-15",
+              "weight": 80,
+              "reps": 6
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 80,
+        "reps": 8,
+        "rir": 2
+      }
+    },
+    {
+      "name": "another kind or place is no reference",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "warmup",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 40,
+              "reps": 8
+            },
+            {
+              "type": "working",
+              "index": 1,
+              "at": "2026-12-01",
+              "weight": 80,
+              "reps": 8
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": null
+    },
+    {
+      "name": "once trained in the slot only the slot counts",
+      "slot": "heavy",
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "slot": "light",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 100,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "at": "2026-12-02",
+          "slot": "heavy",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-02",
+              "weight": 90,
+              "reps": 5
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 90,
+        "reps": 5
+      }
+    },
+    {
+      "name": "a slot never trained takes any session",
+      "slot": "new",
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "slot": "light",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 100,
+              "reps": 8
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 100,
+        "reps": 8
+      }
+    },
+    {
+      "name": "a normal week before a deload, a deload when there is nothing else",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 70,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "week": "deload",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "weight": 90,
+              "reps": 8
+            },
+            {
+              "type": "working",
+              "index": 1,
+              "at": "2026-12-08",
+              "weight": 60,
+              "reps": 8
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 70,
+        "reps": 8
+      }
+    },
+    {
+      "name": "only a deload week has the place",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 70,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "week": "deload",
+          "sets": [
+            {
+              "type": "working",
+              "index": 1,
+              "at": "2026-12-08",
+              "weight": 60,
+              "reps": 8
+            }
+          ]
+        }
+      ],
+      "place": ["working", 1],
+      "suggested": {
+        "weight": 60,
+        "reps": 8
+      }
+    },
+    {
+      "name": "an easy set (RIR 3 or more) is no reference",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 70,
+              "reps": 8,
+              "rir": 1
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "weight": 75,
+              "reps": 8,
+              "rir": 3
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 70,
+        "reps": 8,
+        "rir": 1
+      }
+    },
+    {
+      "name": "from the progress reference on: the training it was set on counts",
+      "slot": null,
+      "reset": "2026-12-10",
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 100,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "weight": 60,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "at": "2026-12-15",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-15",
+              "weight": 65,
+              "reps": 8
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 65,
+        "reps": 8
+      }
+    },
+    {
+      "name": "a slip of the finger is left out",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weight": 60,
+              "reps": 8
+            },
+            {
+              "type": "working",
+              "index": 1,
+              "at": "2026-12-01",
+              "weight": 61,
+              "reps": 8
+            },
+            {
+              "type": "working",
+              "index": 2,
+              "at": "2026-12-01",
+              "weight": 62,
+              "reps": 8
+            },
+            {
+              "type": "working",
+              "index": 3,
+              "at": "2026-12-01",
+              "weight": 63,
+              "reps": 8
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "weight": 600,
+              "reps": 8
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weight": 60,
+        "reps": 8
+      }
+    },
+    {
+      "name": "in words the latest one",
+      "slot": null,
+      "byText": true,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "weightText": "Black",
+              "reps": 15
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "weightText": "Red",
+              "reps": 8
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "weightText": "Red",
+        "reps": 8
+      }
+    },
+    {
+      "name": "without weights the latest one, an edit counts as done then",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01",
+              "reps": 15,
+              "edited": "2026-12-09"
+            }
+          ]
+        },
+        {
+          "at": "2026-12-08",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-08",
+              "reps": 20
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": {
+        "reps": 15
+      }
+    },
+    {
+      "name": "a set without any value is none",
+      "slot": null,
+      "sessions": [
+        {
+          "at": "2026-12-01",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "at": "2026-12-01"
+            }
+          ]
+        }
+      ],
+      "place": ["working", 0],
+      "suggested": null
+    }
+  ]
+}

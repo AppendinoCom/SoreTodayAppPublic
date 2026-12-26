@@ -1,0 +1,758 @@
+{
+  "about": "How the weights of a gym change while a lifter edits them (app/lib/features/gyms, app/lib/domain/gym): the web and the app are both held to these cases. Kilograms. `weights` is the stored document, null when the gym says nothing; `after` is what it is once the edit is done.",
+  "usual": {
+    "dumbbells": [
+      1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40,
+      42.5, 45, 47.5, 50
+    ],
+    "kettlebells": [4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32, 36, 40, 48]
+  },
+  "choices": {
+    "dumbbells": {
+      "kg": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40,
+        42.5, 45, 47.5, 50, 52.5, 55, 57.5, 60, 62.5, 65, 67.5, 70, 72.5, 75, 77.5, 80
+      ]
+    },
+    "kettlebells": {
+      "kg": [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 32, 36, 40, 44, 48]
+    }
+  },
+  "series": [
+    {
+      "name": "an even list is one range",
+      "weights": [2, 4, 6, 8, 10],
+      "series": {
+        "lightest": 2,
+        "heaviest": 10,
+        "step": 2,
+        "extras": []
+      }
+    },
+    {
+      "name": "odd weights stay beside the range",
+      "weights": [2, 4, 6, 8, 10, 12.5, 15],
+      "series": {
+        "lightest": 2,
+        "heaviest": 10,
+        "step": 2,
+        "extras": [12.5, 15]
+      }
+    },
+    {
+      "name": "the usual dumbbells are the longer of their two ranges",
+      "weights": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40,
+        42.5, 45, 47.5, 50
+      ],
+      "series": {
+        "lightest": 10,
+        "heaviest": 50,
+        "step": 2.5,
+        "extras": [1, 2, 3, 4, 5, 6, 7, 8, 9]
+      }
+    },
+    {
+      "name": "two weights are no range",
+      "weights": [10, 20],
+      "series": null
+    },
+    {
+      "name": "three uneven weights are no range",
+      "weights": [4, 8, 20],
+      "series": null
+    },
+    {
+      "name": "a tie goes to the lighter start",
+      "weights": [1, 2, 3, 10, 15, 20],
+      "series": {
+        "lightest": 1,
+        "heaviest": 3,
+        "step": 1,
+        "extras": [10, 15, 20]
+      }
+    },
+    {
+      "name": "pounds kept in kilograms are even",
+      "weights": [2.268, 4.536, 6.804, 9.072, 11.34],
+      "series": {
+        "lightest": 2.268,
+        "heaviest": 11.34,
+        "step": 2.268,
+        "extras": []
+      }
+    },
+    {
+      "name": "the order given does not matter",
+      "weights": [30, 10, 20],
+      "series": {
+        "lightest": 10,
+        "heaviest": 30,
+        "step": 10,
+        "extras": []
+      }
+    }
+  ],
+  "changes": [
+    {
+      "name": "a range that ends between two steps ends at the last one",
+      "weights": [2, 4, 6, 8, 10],
+      "change": {
+        "heaviest": 13
+      },
+      "after": [2, 4, 6, 8, 10, 12]
+    },
+    {
+      "name": "a lightest above the heaviest takes it along",
+      "weights": [2, 4, 6],
+      "change": {
+        "lightest": 10
+      },
+      "after": [10]
+    },
+    {
+      "name": "a heaviest below the lightest takes it along",
+      "weights": [10, 12, 14],
+      "change": {
+        "heaviest": 4
+      },
+      "after": [4]
+    },
+    {
+      "name": "another step keeps the odd weights",
+      "weights": [2, 4, 6, 8, 10, 12.5, 15],
+      "change": {
+        "step": 4
+      },
+      "after": [2, 6, 10, 12.5, 15]
+    },
+    {
+      "name": "an odd weight the range now holds counts once",
+      "weights": [2, 4, 6, 8, 10, 15],
+      "change": {
+        "extras": [8, 15, 30]
+      },
+      "after": [2, 4, 6, 8, 10, 15, 30]
+    }
+  ],
+  "opening": [
+    {
+      "kind": "dumbbells",
+      "weights": [2, 4, 6, 8, 10],
+      "mode": "range"
+    },
+    {
+      "kind": "dumbbells",
+      "weights": [3, 8, 20],
+      "mode": "each"
+    },
+    {
+      "kind": "dumbbells",
+      "weights": [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40,
+        42.5, 45, 47.5, 50
+      ],
+      "mode": "each"
+    },
+    {
+      "kind": "kettlebells",
+      "weights": [4, 8, 12, 16],
+      "mode": "each"
+    }
+  ],
+  "edits": [
+    {
+      "name": "the first change starts from the usual set",
+      "weights": null,
+      "edit": {
+        "do": "toggle",
+        "kind": "dumbbells",
+        "kg": 1
+      },
+      "after": {
+        "dumbbells": [
+          2, 3, 4, 5, 6, 7, 8, 9, 10, 12.5, 15, 17.5, 20, 22.5, 25, 27.5, 30, 32.5, 35, 37.5, 40,
+          42.5, 45, 47.5, 50
+        ]
+      }
+    },
+    {
+      "name": "a weight is added in its place",
+      "weights": {
+        "dumbbells": [10, 20]
+      },
+      "edit": {
+        "do": "toggle",
+        "kind": "dumbbells",
+        "kg": 15
+      },
+      "after": {
+        "dumbbells": [10, 15, 20]
+      }
+    },
+    {
+      "name": "a list can be emptied",
+      "weights": {
+        "dumbbells": [10]
+      },
+      "edit": {
+        "do": "toggle",
+        "kind": "dumbbells",
+        "kg": 10
+      },
+      "after": {
+        "dumbbells": []
+      }
+    },
+    {
+      "name": "kettlebells say how many from their first change on",
+      "weights": {
+        "kettlebells": [16, 24]
+      },
+      "edit": {
+        "do": "toggle",
+        "kind": "kettlebells",
+        "kg": 32
+      },
+      "after": {
+        "kettlebells": [16, 24, 32],
+        "kettlebellCounts": []
+      }
+    },
+    {
+      "name": "a kettlebell that goes takes its count along",
+      "weights": {
+        "kettlebells": [16, 24],
+        "kettlebellCounts": [
+          {
+            "kg": 16,
+            "count": 2
+          },
+          {
+            "kg": 24,
+            "count": 3
+          }
+        ]
+      },
+      "edit": {
+        "do": "toggle",
+        "kind": "kettlebells",
+        "kg": 16
+      },
+      "after": {
+        "kettlebells": [24],
+        "kettlebellCounts": [
+          {
+            "kg": 24,
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "one of a weight is not written down",
+      "weights": {
+        "kettlebells": [16],
+        "kettlebellCounts": [
+          {
+            "kg": 16,
+            "count": 2
+          }
+        ]
+      },
+      "edit": {
+        "do": "count",
+        "kg": 16,
+        "count": 1
+      },
+      "after": {
+        "kettlebells": [16],
+        "kettlebellCounts": []
+      }
+    },
+    {
+      "name": "counting a weight puts it on the list",
+      "weights": {
+        "kettlebells": [16]
+      },
+      "edit": {
+        "do": "count",
+        "kg": 20,
+        "count": 2
+      },
+      "after": {
+        "kettlebells": [16, 20],
+        "kettlebellCounts": [
+          {
+            "kg": 20,
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "no more than ten of a weight",
+      "weights": {
+        "kettlebells": [16]
+      },
+      "edit": {
+        "do": "count",
+        "kg": 16,
+        "count": 14
+      },
+      "after": {
+        "kettlebells": [16],
+        "kettlebellCounts": [
+          {
+            "kg": 16,
+            "count": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "an odd weight is typed",
+      "weights": {
+        "dumbbells": [10, 20]
+      },
+      "edit": {
+        "do": "type",
+        "kind": "dumbbells",
+        "kg": 17.25
+      },
+      "after": {
+        "dumbbells": [10, 17.25, 20]
+      }
+    },
+    {
+      "name": "a weight typed twice changes nothing",
+      "weights": {
+        "dumbbells": [10, 20]
+      },
+      "edit": {
+        "do": "type",
+        "kind": "dumbbells",
+        "kg": 20
+      },
+      "after": {
+        "dumbbells": [10, 20]
+      }
+    },
+    {
+      "name": "no weight is over 500 kg",
+      "weights": {
+        "dumbbells": [10, 20]
+      },
+      "edit": {
+        "do": "type",
+        "kind": "dumbbells",
+        "kg": 501
+      },
+      "after": {
+        "dumbbells": [10, 20]
+      }
+    },
+    {
+      "name": "the usual kettlebells again, counts and all",
+      "weights": {
+        "dumbbells": [10],
+        "kettlebells": [16],
+        "kettlebellCounts": []
+      },
+      "edit": {
+        "do": "usual",
+        "kind": "kettlebells"
+      },
+      "after": {
+        "dumbbells": [10]
+      }
+    },
+    {
+      "name": "the last thing said gone, the gym says nothing",
+      "weights": {
+        "dumbbells": [10]
+      },
+      "edit": {
+        "do": "usual",
+        "kind": "dumbbells"
+      },
+      "after": null
+    },
+    {
+      "name": "a plate goes in its place",
+      "weights": {
+        "plates": {
+          "bar": 20,
+          "dumbbell": 2.5,
+          "otherBar": 15,
+          "plates": [20, 5]
+        }
+      },
+      "edit": {
+        "do": "plate",
+        "kg": 10
+      },
+      "after": {
+        "plates": {
+          "bar": 20,
+          "dumbbell": 2.5,
+          "otherBar": 15,
+          "plates": [20, 10, 5]
+        }
+      }
+    },
+    {
+      "name": "a plate goes away",
+      "weights": {
+        "plates": {
+          "bar": 20,
+          "dumbbell": 2.5,
+          "otherBar": 15,
+          "plates": [20, 5]
+        }
+      },
+      "edit": {
+        "do": "plate",
+        "kg": 20
+      },
+      "after": {
+        "plates": {
+          "bar": 20,
+          "dumbbell": 2.5,
+          "otherBar": 15,
+          "plates": [5]
+        }
+      }
+    },
+    {
+      "name": "the last plate stays",
+      "weights": {
+        "plates": {
+          "bar": 20,
+          "dumbbell": 2.5,
+          "otherBar": 15,
+          "plates": [5]
+        }
+      },
+      "edit": {
+        "do": "plate",
+        "kg": 5
+      },
+      "after": {
+        "plates": {
+          "bar": 20,
+          "dumbbell": 2.5,
+          "otherBar": 15,
+          "plates": [5]
+        }
+      }
+    },
+    {
+      "name": "a stack goes higher",
+      "weights": {
+        "stack": {
+          "min": 5,
+          "max": 100,
+          "step": 5
+        }
+      },
+      "edit": {
+        "do": "stack",
+        "max": 120
+      },
+      "after": {
+        "stack": {
+          "min": 5,
+          "max": 120,
+          "step": 5
+        }
+      }
+    },
+    {
+      "name": "a stack never ends below its start",
+      "weights": {
+        "stack": {
+          "min": 5,
+          "max": 100,
+          "step": 5
+        }
+      },
+      "edit": {
+        "do": "stack",
+        "max": 5
+      },
+      "after": {
+        "stack": {
+          "min": 5,
+          "max": 100,
+          "step": 5
+        }
+      }
+    },
+    {
+      "name": "a stack never stands still",
+      "weights": {
+        "stack": {
+          "min": 5,
+          "max": 100,
+          "step": 5
+        }
+      },
+      "edit": {
+        "do": "stack",
+        "step": 0
+      },
+      "after": {
+        "stack": {
+          "min": 5,
+          "max": 100,
+          "step": 5
+        }
+      }
+    },
+    {
+      "name": "the first band is the first colour",
+      "weights": null,
+      "edit": {
+        "do": "addBand"
+      },
+      "after": {
+        "bands": [
+          {
+            "color": "#F9D648"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a new band gets a colour of its own",
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648"
+          },
+          {
+            "color": "#D94141"
+          }
+        ]
+      },
+      "edit": {
+        "do": "addBand"
+      },
+      "after": {
+        "bands": [
+          {
+            "color": "#F9D648"
+          },
+          {
+            "color": "#D94141"
+          },
+          {
+            "color": "#F08A2C"
+          }
+        ]
+      }
+    },
+    {
+      "name": "a band moves up the ladder",
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648"
+          },
+          {
+            "color": "#D94141"
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      },
+      "edit": {
+        "do": "moveBand",
+        "from": 0,
+        "to": 1
+      },
+      "after": {
+        "bands": [
+          {
+            "color": "#D94141"
+          },
+          {
+            "color": "#F9D648"
+          },
+          {
+            "color": "#2B2B2B"
+          }
+        ]
+      }
+    },
+    {
+      "name": "the last band gone, the gym says nothing",
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648"
+          }
+        ]
+      },
+      "edit": {
+        "do": "removeBand",
+        "index": 0
+      },
+      "after": null
+    },
+    {
+      "name": "known bands are sorted before the unknown",
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648"
+          },
+          {
+            "color": "#D94141",
+            "minKg": 20,
+            "maxKg": 30
+          },
+          {
+            "color": "#2B2B2B",
+            "minKg": 5,
+            "maxKg": 10
+          },
+          {
+            "color": "#3C6FD1"
+          }
+        ]
+      },
+      "edit": {
+        "do": "sortBands"
+      },
+      "after": {
+        "bands": [
+          {
+            "color": "#2B2B2B",
+            "minKg": 5,
+            "maxKg": 10
+          },
+          {
+            "color": "#D94141",
+            "minKg": 20,
+            "maxKg": 30
+          },
+          {
+            "color": "#F9D648"
+          },
+          {
+            "color": "#3C6FD1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "one value is a range to itself",
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648"
+          }
+        ]
+      },
+      "edit": {
+        "do": "band",
+        "index": 0,
+        "from": "10",
+        "to": "",
+        "name": " Light ",
+        "count": 1
+      },
+      "after": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "name": "Light",
+            "minKg": 10,
+            "maxKg": 10
+          }
+        ]
+      }
+    },
+    {
+      "name": "a range typed the wrong way round is turned",
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "name": "Light"
+          }
+        ]
+      },
+      "edit": {
+        "do": "band",
+        "index": 0,
+        "from": "16",
+        "to": "7",
+        "name": "",
+        "count": 2
+      },
+      "after": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 7,
+            "maxKg": 16,
+            "count": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "a band whose strength is cleared is not known",
+      "weights": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "minKg": 5,
+            "maxKg": 10,
+            "count": 3
+          }
+        ]
+      },
+      "edit": {
+        "do": "band",
+        "index": 0,
+        "from": "",
+        "to": "",
+        "name": "",
+        "count": 3
+      },
+      "after": {
+        "bands": [
+          {
+            "color": "#F9D648",
+            "count": 3
+          }
+        ]
+      }
+    }
+  ],
+  "labels": [
+    {
+      "bands": [
+        {
+          "color": "#D94141"
+        },
+        {
+          "color": "#D94141"
+        },
+        {
+          "color": "#2B2B2B",
+          "name": "red"
+        },
+        {
+          "color": "#123456"
+        }
+      ],
+      "labels": ["Red", "Red 2", "red 3", "Band"]
+    }
+  ]
+}

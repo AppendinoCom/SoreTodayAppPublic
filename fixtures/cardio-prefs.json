@@ -1,0 +1,305 @@
+{
+  "about": "Shared cases of the cardio settings: what the stored setting `cardio` reads as for a training goal, and what is written back. The app is the reference (app/lib/domain/cardio/cardio_prefs.dart); the API keeps a copy (api/src/engine/cardio/prefs.ts) and must agree. Read by app/test/domain/cardio/cardio_prefs_shared_test.dart and api/src/features/cardio/cardio-prefs.shared.test.ts.",
+  "cases": [
+    {
+      "name": "nothing stored",
+      "goal": "loseFat",
+      "json": null,
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 90,
+        "afterLifting": { "on": true, "minutes": 15 },
+        "standalone": { "on": true, "minutes": 30 },
+        "days": 3,
+        "minutes": 30
+      },
+      "plans_cardio": true,
+      "favourite": null
+    },
+    {
+      "name": "all set",
+      "goal": "loseFat",
+      "json": {
+        "focus": "fiveK",
+        "weeklyMinutes": 150,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "rowing" },
+        "standalone": { "on": true, "minutes": 45, "activity": "run" },
+        "skip": ["swim", "jump-rope"]
+      },
+      "stored": {
+        "focus": "fiveK",
+        "weeklyMinutes": 150,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "rowing" },
+        "standalone": { "on": true, "minutes": 45, "activity": "run" },
+        "days": 4,
+        "minutes": 45,
+        "favourite": "run",
+        "skip": ["jump-rope", "swim"]
+      },
+      "plans_cardio": true,
+      "favourite": "run"
+    },
+    {
+      "name": "out of range",
+      "goal": "loseFat",
+      "json": {
+        "focus": "nope",
+        "weeklyMinutes": 5000,
+        "afterLifting": { "on": true, "minutes": 1 },
+        "standalone": { "on": false, "minutes": 999, "activity": "unicycle" }
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 600,
+        "afterLifting": { "on": true, "minutes": 5 },
+        "standalone": { "on": false, "minutes": 120 },
+        "days": 7,
+        "minutes": 5
+      },
+      "plans_cardio": true,
+      "favourite": null
+    },
+    {
+      "name": "a skipped activity as the favourite",
+      "goal": "loseFat",
+      "json": {
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 10, "activity": "bike" },
+        "standalone": { "on": true, "minutes": 30, "activity": "swim" },
+        "skip": ["bike", "swim"]
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 10, "activity": "bike" },
+        "standalone": { "on": true, "minutes": 30, "activity": "swim" },
+        "days": 2,
+        "minutes": 30,
+        "favourite": "swim",
+        "skip": ["bike", "swim"]
+      },
+      "plans_cardio": true,
+      "favourite": "swim"
+    },
+    {
+      "name": "from before the weekly target",
+      "goal": "loseFat",
+      "json": { "focus": "beginner", "days": 4, "minutes": 25, "favourite": "bike" },
+      "stored": {
+        "focus": "beginner",
+        "weeklyMinutes": 100,
+        "afterLifting": { "on": true, "minutes": 15, "activity": "bike" },
+        "standalone": { "on": true, "minutes": 25, "activity": "bike" },
+        "days": 4,
+        "minutes": 25,
+        "favourite": "bike"
+      },
+      "plans_cardio": true,
+      "favourite": "bike"
+    },
+    {
+      "name": "no target",
+      "goal": "loseFat",
+      "json": {
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": false, "minutes": 15 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": false, "minutes": 15 },
+        "standalone": { "on": true, "minutes": 30 },
+        "days": 1,
+        "minutes": 30
+      },
+      "plans_cardio": false,
+      "favourite": null
+    },
+    {
+      "name": "only blocks after lifting",
+      "goal": "loseFat",
+      "json": {
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "treadmill" },
+        "standalone": { "on": false, "minutes": 30 }
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "treadmill" },
+        "standalone": { "on": false, "minutes": 30 },
+        "days": 3,
+        "minutes": 20,
+        "favourite": "treadmill"
+      },
+      "plans_cardio": true,
+      "favourite": "treadmill"
+    },
+    {
+      "name": "nothing stored",
+      "goal": "generalFitness",
+      "json": null,
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 },
+        "days": 2,
+        "minutes": 30
+      },
+      "plans_cardio": true,
+      "favourite": null
+    },
+    {
+      "name": "nothing stored",
+      "goal": "buildMuscle",
+      "json": null,
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 40,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 20 },
+        "days": 2,
+        "minutes": 20
+      },
+      "plans_cardio": true,
+      "favourite": null
+    },
+    {
+      "name": "nothing stored",
+      "goal": "getStronger",
+      "json": null,
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 20,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 20 },
+        "days": 1,
+        "minutes": 20
+      },
+      "plans_cardio": true,
+      "favourite": null
+    },
+    {
+      "name": "all set",
+      "goal": "getStronger",
+      "json": {
+        "focus": "fiveK",
+        "weeklyMinutes": 150,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "rowing" },
+        "standalone": { "on": true, "minutes": 45, "activity": "run" },
+        "skip": ["swim", "jump-rope"]
+      },
+      "stored": {
+        "focus": "fiveK",
+        "weeklyMinutes": 150,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "rowing" },
+        "standalone": { "on": true, "minutes": 45, "activity": "run" },
+        "days": 4,
+        "minutes": 45,
+        "favourite": "run",
+        "skip": ["jump-rope", "swim"]
+      },
+      "plans_cardio": true,
+      "favourite": "run"
+    },
+    {
+      "name": "out of range",
+      "goal": "getStronger",
+      "json": {
+        "focus": "nope",
+        "weeklyMinutes": 5000,
+        "afterLifting": { "on": true, "minutes": 1 },
+        "standalone": { "on": false, "minutes": 999, "activity": "unicycle" }
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 600,
+        "afterLifting": { "on": true, "minutes": 5 },
+        "standalone": { "on": false, "minutes": 120 },
+        "days": 7,
+        "minutes": 5
+      },
+      "plans_cardio": true,
+      "favourite": null
+    },
+    {
+      "name": "a skipped activity as the favourite",
+      "goal": "getStronger",
+      "json": {
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 10, "activity": "bike" },
+        "standalone": { "on": true, "minutes": 30, "activity": "swim" },
+        "skip": ["bike", "swim"]
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 10, "activity": "bike" },
+        "standalone": { "on": true, "minutes": 30, "activity": "swim" },
+        "days": 2,
+        "minutes": 30,
+        "favourite": "swim",
+        "skip": ["bike", "swim"]
+      },
+      "plans_cardio": true,
+      "favourite": "swim"
+    },
+    {
+      "name": "from before the weekly target",
+      "goal": "getStronger",
+      "json": { "focus": "beginner", "days": 4, "minutes": 25, "favourite": "bike" },
+      "stored": {
+        "focus": "beginner",
+        "weeklyMinutes": 100,
+        "afterLifting": { "on": false, "minutes": 10, "activity": "bike" },
+        "standalone": { "on": true, "minutes": 25, "activity": "bike" },
+        "days": 4,
+        "minutes": 25,
+        "favourite": "bike"
+      },
+      "plans_cardio": true,
+      "favourite": "bike"
+    },
+    {
+      "name": "no target",
+      "goal": "getStronger",
+      "json": {
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": false, "minutes": 15 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": false, "minutes": 15 },
+        "standalone": { "on": true, "minutes": 30 },
+        "days": 1,
+        "minutes": 30
+      },
+      "plans_cardio": false,
+      "favourite": null
+    },
+    {
+      "name": "only blocks after lifting",
+      "goal": "getStronger",
+      "json": {
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "treadmill" },
+        "standalone": { "on": false, "minutes": 30 }
+      },
+      "stored": {
+        "focus": "keepFit",
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": true, "minutes": 20, "activity": "treadmill" },
+        "standalone": { "on": false, "minutes": 30 },
+        "days": 3,
+        "minutes": 20,
+        "favourite": "treadmill"
+      },
+      "plans_cardio": true,
+      "favourite": "treadmill"
+    }
+  ]
+}

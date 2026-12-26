@@ -1,0 +1,35 @@
+# Node
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Settings and secrets
+.env
+.env.*
+!.env.example
+compose.override.yaml
+
+# Backups of a server (deploy/backup.sh)
+/backups/
+
+# Flutter (app/ has its own file too)
+app/build/
+app/.dart_tool/
+app/.flutter-plugins-dependencies
+
+# Which picture of the dataset belongs to which exercise (docs/EXERCISE_PICTURES.md)
+app/assets/library/exercise_media.json
+
+# Supabase CLI
+db/supabase/.temp/
+db/supabase/.branches/
+
+# System and editors
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# What the copy script of the project wrote here
+/.public-copy

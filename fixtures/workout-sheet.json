@@ -1,0 +1,319 @@
+{
+  "about": "How a workout is lined up against its plan: which exercises it has in which order, and which sets each asks for or has logged. A set is `<type><index>`, with `*` when it is logged and `+` before one on top of the plan. A case may bring a plan of its own; `blocks` are the blocks of its cardio sessions done and planned. Read by the app (buildWorkoutSheets) and the API (buildWorkoutSheets in api/src/engine/workout/sheet.ts).",
+  "plan": [
+    {
+      "id": "s1",
+      "exercise": "bench",
+      "warmups": [
+        {
+          "x": 2,
+          "reps": "10"
+        }
+      ],
+      "sets": [
+        {
+          "x": 2,
+          "reps": "6-8",
+          "rest": 120
+        }
+      ],
+      "extensions": [
+        {
+          "type": "drop",
+          "weightChange": "-25%"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "exercise": "row",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "10",
+          "rest": 90
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "exercise": "curl",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "12"
+        }
+      ],
+      "superset": "A",
+      "supersetRest": 60
+    },
+    {
+      "id": "s4",
+      "exercise": "pushdown",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "12"
+        }
+      ],
+      "superset": "A",
+      "supersetRest": 75
+    }
+  ],
+  "cases": [
+    {
+      "name": "nothing logged: every planned set is asked for",
+      "rows": [],
+      "sheets": [
+        ["s1/bench", "warmup0 warmup1 working0 working1 drop0"],
+        ["s2/row", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["s4/pushdown", "working0 working1"]
+      ],
+      "done": 0,
+      "total": 9
+    },
+    {
+      "name": "logged sets take their places, whatever the order they were done in",
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working1", "warmup0"]
+        }
+      ],
+      "sheets": [
+        ["s1/bench", "warmup0* warmup1 working0 working1* drop0"],
+        ["s2/row", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["s4/pushdown", "working0 working1"]
+      ],
+      "done": 1,
+      "total": 9
+    },
+    {
+      "name": "added sets follow the last of their kind, a set logged beyond the plan too",
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["drop1"],
+          "extra": {
+            "working": 1,
+            "partial": 1
+          }
+        }
+      ],
+      "sheets": [
+        ["s1/bench", "warmup0 warmup1 working0 working1 +working2 drop0 +drop1* +partial0"],
+        ["s2/row", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["s4/pushdown", "working0 working1"]
+      ],
+      "done": 1,
+      "total": 12
+    },
+    {
+      "name": "a set taken out leaves its place empty",
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working1"],
+          "removed": {
+            "working": [0],
+            "warmup": [0, 1]
+          }
+        }
+      ],
+      "sheets": [
+        ["s1/bench", "working1* drop0"],
+        ["s2/row", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["s4/pushdown", "working0 working1"]
+      ],
+      "done": 1,
+      "total": 8
+    },
+    {
+      "name": "a skipped or a completed exercise asks for no more than was done",
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working0"],
+          "completed": true
+        },
+        {
+          "exercise": "row",
+          "slot": "s2",
+          "sets": [],
+          "skipped": true
+        }
+      ],
+      "sheets": [
+        ["s1/bench", "warmup0 warmup1 working0* working1 drop0"],
+        ["s2/row", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["s4/pushdown", "working0 working1"]
+      ],
+      "done": 1,
+      "total": 5
+    },
+    {
+      "name": "a swap takes the slot, what was logged before it follows",
+      "rows": [
+        {
+          "exercise": "bench",
+          "slot": "s1",
+          "sets": ["working0"]
+        },
+        {
+          "exercise": "dip",
+          "slot": "s1",
+          "sets": ["working0"]
+        }
+      ],
+      "sheets": [
+        ["s1/dip", "warmup0 warmup1 working0* working1 drop0"],
+        ["s1/bench", "+working0*"],
+        ["s2/row", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["s4/pushdown", "working0 working1"]
+      ],
+      "done": 2,
+      "total": 10
+    },
+    {
+      "name": "an exercise added stands after the plan, with its own sets",
+      "rows": [
+        {
+          "exercise": "press",
+          "sets": [],
+          "extra": {
+            "working": 3
+          }
+        },
+        {
+          "exercise": "bench",
+          "sets": ["working0"]
+        }
+      ],
+      "sheets": [
+        ["s1/bench", "warmup0 warmup1 working0 working1 drop0"],
+        ["s2/row", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["s4/pushdown", "working0 working1"],
+        ["/press", "+working0 +working1 +working2"],
+        ["/bench", "+working0*"]
+      ],
+      "done": 1,
+      "total": 13
+    },
+    {
+      "name": "the lifter's own order; a superset stays together, the unnamed come last",
+      "rows": [
+        {
+          "exercise": "press",
+          "sets": [],
+          "extra": {
+            "working": 1
+          }
+        }
+      ],
+      "order": ["s4", "/press", "s2"],
+      "sheets": [
+        ["s4/pushdown", "working0 working1"],
+        ["s3/curl", "working0 working1"],
+        ["/press", "+working0"],
+        ["s2/row", "working0 working1"],
+        ["s1/bench", "warmup0 warmup1 working0 working1 drop0"]
+      ],
+      "done": 0,
+      "total": 10
+    },
+    {
+      "name": "a cardio session of parts is counted by its blocks, never as sets",
+      "plan": [
+        { "id": "s1", "exercise": "bench", "sets": [{ "x": 2, "reps": "8" }] },
+        {
+          "id": "c1",
+          "exercise": "rower",
+          "inputMode": "distance",
+          "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+          "sets": [
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+            { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+            { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "block": 1 } },
+            { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 3 } }
+          ]
+        },
+        {
+          "id": "c2",
+          "exercise": "bike",
+          "inputMode": "distance",
+          "sets": [{ "seconds": 600 }]
+        }
+      ],
+      "rows": [
+        { "exercise": "bench", "slot": "s1", "sets": ["working0"] },
+        { "exercise": "rower", "slot": "c1", "sets": ["warmup0", "working0", "working1"] }
+      ],
+      "sheets": [
+        ["s1/bench", "working0* working1"],
+        ["c1/rower", "warmup0* working0* working1* working2 working3"],
+        ["c2/bike", "working0"]
+      ],
+      "done": 1,
+      "total": 3,
+      "blocks": [1, 3]
+    }
+  ],
+  "removals": [
+    {
+      "name": "one in between is only marked",
+      "index": 1,
+      "count": 4,
+      "floor": 0,
+      "removed": [],
+      "dropped": 0,
+      "left": [1]
+    },
+    {
+      "name": "the last one goes for good",
+      "index": 3,
+      "count": 4,
+      "floor": 0,
+      "removed": [],
+      "dropped": 1,
+      "left": []
+    },
+    {
+      "name": "and takes those already out before it along",
+      "index": 3,
+      "count": 4,
+      "floor": 0,
+      "removed": [0, 2],
+      "dropped": 2,
+      "left": [0]
+    },
+    {
+      "name": "planned sets of a program stay marked",
+      "index": 2,
+      "count": 3,
+      "floor": 3,
+      "removed": [],
+      "dropped": 0,
+      "left": [2]
+    },
+    {
+      "name": "only added sets are cut",
+      "index": 3,
+      "count": 4,
+      "floor": 3,
+      "removed": [2],
+      "dropped": 1,
+      "left": [2]
+    }
+  ]
+}

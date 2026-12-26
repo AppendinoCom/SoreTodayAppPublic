@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The look of HealthPrivacyActivity: the page, text and accent colours of
+     the app (AppPalette.light; dark in values-night). -->
+<resources>
+    <color name="health_privacy_text">#1A1D21</color>
+    <color name="health_privacy_body">#6B7280</color>
+    <color name="health_privacy_link">#2F7272</color>
+    <bool name="health_privacy_dark_icons">true</bool>
+
+    <style name="HealthPrivacyTheme" parent="NormalTheme">
+        <item name="android:windowLightStatusBar">@bool/health_privacy_dark_icons</item>
+    </style>
+
+    <style name="HealthPrivacyText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">14dp</item>
+        <item name="android:lineSpacingMultiplier">1.2</item>
+        <item name="android:textColor">@color/health_privacy_body</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="HealthPrivacyLink">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?android:attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">@color/health_privacy_link</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

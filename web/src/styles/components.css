@@ -1,0 +1,274 @@
+/* The parts pages are built from; tokens are in ../styles.css, their desktop look in desktop.css. */
+@layer components {
+  .glass {
+    background: var(--glass-fill);
+    border: 1px solid var(--bds);
+    box-shadow: var(--shadow-float);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--bd);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .field {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--bd);
+    border-radius: var(--radius-field);
+    padding: 0.625rem 0.75rem;
+    color: var(--tx);
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+  .field:focus {
+    border-color: var(--ac);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 18%, transparent);
+  }
+  .field::placeholder {
+    color: var(--li);
+  }
+  select.field {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    padding-right: 2rem;
+  }
+  .label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--mu);
+    margin-bottom: 0.35rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: var(--radius-btn);
+    padding: 0.6rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+      transform 80ms ease,
+      opacity 120ms ease,
+      background 120ms ease;
+    white-space: nowrap;
+  }
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--ac);
+    color: var(--on-accent);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--acd);
+  }
+  .btn-secondary {
+    background: var(--card);
+    color: var(--tx);
+    border-color: var(--bd);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--seg);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--mu);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--seg);
+    color: var(--tx);
+  }
+  .btn-danger {
+    background: var(--rdl);
+    color: var(--rd);
+    border-color: color-mix(in srgb, var(--rd) 25%, transparent);
+  }
+  .btn-sm {
+    padding: 0.4rem 0.65rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+  }
+  .btn-icon {
+    padding: 0.45rem;
+    border-radius: 12px;
+  }
+  .eyebrow {
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mu);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: var(--seg);
+    color: var(--mu);
+    white-space: nowrap;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid var(--bd);
+    background: var(--card);
+    color: var(--mu);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip-active {
+    background: var(--acl);
+    color: var(--acd);
+    border-color: color-mix(in srgb, var(--ac) 35%, transparent);
+    font-weight: 600;
+  }
+  .link {
+    color: var(--acd);
+    font-weight: 500;
+  }
+  .link:hover {
+    text-decoration: underline;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+
+  /* Rows with a hairline between them. */
+  .card-rows {
+    overflow: hidden;
+  }
+  .card-rows > * + * {
+    border-top: 1px solid var(--divider);
+  }
+  /* A figure with its label. */
+  .tile {
+    min-width: 0;
+    border-radius: 16px;
+    padding: 0.625rem 0.75rem;
+    background: color-mix(in srgb, var(--seg) 60%, transparent);
+  }
+  /* The fields of a form or an item, set off from what is around them. */
+  .well {
+    border-radius: 16px;
+    padding: 0.75rem;
+    background: color-mix(in srgb, var(--seg) 50%, transparent);
+  }
+  /* A state: a dot in its colour and a word. Never a filled pill. */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--mu);
+  }
+  .status::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--li);
+  }
+  .status-ok::before {
+    background: var(--gr);
+  }
+  .status-warn::before {
+    background: var(--am);
+  }
+  .status-bad::before {
+    background: var(--rd);
+  }
+  .status-ac::before {
+    background: var(--ac);
+  }
+  .status-bl::before {
+    background: var(--bl);
+  }
+  /* A line of a session's block: two rows in a narrow panel, one where there is room. */
+  .session-builder {
+    container-type: inline-size;
+  }
+  .session-line {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2px 6px;
+    padding-block: 6px;
+    font-size: 13.5px;
+  }
+  .session-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    grid-column: 2 / -1;
+    grid-row: 2;
+    margin-left: -6px;
+  }
+  /* The zone goes under the amount when both do not fit beside each other. */
+  .session-fields > :last-child:not(:empty) {
+    min-width: 150px;
+    margin-left: 6px;
+  }
+  /* "Zones 1–2 · Up to 143 bpm" takes more room than the zone alone. */
+  .session-fields > :last-child:has(.zone-beats) {
+    min-width: 230px;
+  }
+  .session-aside {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    color: var(--mu);
+    font-variant-numeric: tabular-nums;
+  }
+  @container (min-width: 560px) {
+    .session-line {
+      grid-template-columns: 16px minmax(0, 1fr) minmax(0, 400px) 84px;
+      padding-block: 4px;
+    }
+    .session-fields {
+      grid-column: auto;
+      grid-row: auto;
+      margin-left: 0;
+      display: grid;
+      grid-template-columns: 206px minmax(0, 1fr);
+    }
+    .session-fields > :last-child:not(:empty) {
+      min-width: 0;
+      margin-left: 0;
+    }
+  }
+}

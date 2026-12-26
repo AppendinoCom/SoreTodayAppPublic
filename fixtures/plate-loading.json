@@ -1,0 +1,161 @@
+{
+  "about": "Which plates make a weight, and the loadable weights around one that no plates make. `side` holds the plates of one side for `atOrBelow`. Kilograms. `bars` says what plates go on for an exercise, null where they make no sense. Read by the app (lib/domain/plates), the web (web/src/live/plates) and, for `bars`, the API (api/src/engine/workout/exercise-load.ts).",
+  "loads": [
+    {
+      "name": "a round weight",
+      "bar": 20,
+      "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+      "sides": 2,
+      "weight": 100,
+      "atOrBelow": 100,
+      "atOrAbove": 100,
+      "side": [
+        [25, 1],
+        [15, 1]
+      ]
+    },
+    {
+      "name": "the bar alone",
+      "bar": 20,
+      "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+      "sides": 2,
+      "weight": 20,
+      "atOrBelow": 20,
+      "atOrAbove": 20,
+      "side": []
+    },
+    {
+      "name": "less than the bar",
+      "bar": 20,
+      "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+      "sides": 2,
+      "weight": 15,
+      "atOrBelow": null,
+      "atOrAbove": 20,
+      "side": []
+    },
+    {
+      "name": "between two loads",
+      "bar": 20,
+      "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+      "sides": 2,
+      "weight": 101,
+      "atOrBelow": 100,
+      "atOrAbove": 102.5,
+      "side": [
+        [25, 1],
+        [15, 1]
+      ]
+    },
+    {
+      "name": "the fewest plates, not the heaviest first",
+      "bar": 20,
+      "plates": [25, 20],
+      "sides": 2,
+      "weight": 100,
+      "atOrBelow": 100,
+      "atOrAbove": 100,
+      "side": [[20, 2]]
+    },
+    {
+      "name": "a weight kept in pounds is off by a few grams",
+      "bar": 20,
+      "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+      "sides": 2,
+      "weight": 102.504,
+      "atOrBelow": 102.5,
+      "atOrAbove": 102.5,
+      "side": [
+        [25, 1],
+        [15, 1],
+        [1.25, 1]
+      ]
+    },
+    {
+      "name": "a single stack",
+      "bar": 0,
+      "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+      "sides": 1,
+      "weight": 32.5,
+      "atOrBelow": 32.5,
+      "atOrAbove": 32.5,
+      "side": [
+        [25, 1],
+        [5, 1],
+        [2.5, 1]
+      ]
+    },
+    {
+      "name": "a loadable dumbbell",
+      "bar": 2.5,
+      "plates": [5, 2.5, 1.25],
+      "sides": 2,
+      "weight": 12.5,
+      "atOrBelow": 12.5,
+      "atOrAbove": 12.5,
+      "side": [[5, 1]]
+    },
+    {
+      "name": "no plates at all",
+      "bar": 20,
+      "plates": [],
+      "sides": 2,
+      "weight": 60,
+      "atOrBelow": 20,
+      "atOrAbove": null,
+      "side": []
+    }
+  ],
+  "bars": [
+    {
+      "exercise": "Barbell Bench Press",
+      "equipment": ["barbell"],
+      "bar": "barbell"
+    },
+    {
+      "exercise": "Something of my own",
+      "equipment": [],
+      "bar": "barbell"
+    },
+    {
+      "exercise": "Dumbbell Row",
+      "equipment": ["dumbbell"],
+      "bar": "dumbbell"
+    },
+    {
+      "exercise": "DB Curl",
+      "equipment": [],
+      "bar": "dumbbell"
+    },
+    {
+      "exercise": "Preacher Curl",
+      "equipment": ["barbell"],
+      "bar": "ezBar"
+    },
+    {
+      "exercise": "Deadlift",
+      "equipment": ["trap-bar"],
+      "bar": "trapBar"
+    },
+    {
+      "exercise": "Smith Machine Squat",
+      "equipment": ["smith-machine"],
+      "bar": "smithMachine"
+    },
+    {
+      "exercise": "Cable Fly",
+      "equipment": ["cable"],
+      "bar": null
+    },
+    {
+      "exercise": "Pull-up",
+      "equipment": ["pull-up-bar"],
+      "bar": null
+    },
+    {
+      "exercise": "Kettlebell Swing",
+      "equipment": ["kettlebell"],
+      "bar": null
+    }
+  ]
+}

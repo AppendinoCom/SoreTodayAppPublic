@@ -1,0 +1,153 @@
+{
+  "about": "How a lifter reads and types weights and effort: stored in kilograms and as reps in reserve, whatever they chose (the app's WeightUnit, EffortScale, tracksEffort and tracksRir). Read by the app and the web.",
+  "weights": [
+    {
+      "unit": "kg",
+      "stored": 82.5,
+      "shown": 82.5
+    },
+    {
+      "unit": "lb",
+      "stored": 60,
+      "shown": 132.3
+    },
+    {
+      "unit": "lb",
+      "stored": 61.23503,
+      "shown": 135
+    },
+    {
+      "unit": "lb",
+      "stored": 102.05828,
+      "shown": 225
+    }
+  ],
+  "typedPounds": [
+    {
+      "typed": 135,
+      "stored": 61.23504
+    },
+    {
+      "typed": 225,
+      "stored": 102.0584
+    }
+  ],
+  "effort": [
+    {
+      "scale": "rir",
+      "stored": 2,
+      "shown": 2
+    },
+    {
+      "scale": "rpe",
+      "stored": 2,
+      "shown": 8
+    },
+    {
+      "scale": "rpe",
+      "stored": 1.5,
+      "shown": 8.5
+    },
+    {
+      "scale": "rpe",
+      "stored": 0,
+      "shown": 10
+    }
+  ],
+  "typedEffort": [
+    {
+      "scale": "rir",
+      "typed": 2,
+      "stored": 2
+    },
+    {
+      "scale": "rir",
+      "typed": -1,
+      "stored": 0
+    },
+    {
+      "scale": "rpe",
+      "typed": 8.5,
+      "stored": 1.5
+    },
+    {
+      "scale": "rpe",
+      "typed": 11,
+      "stored": 0
+    },
+    {
+      "scale": "rpe",
+      "typed": 5,
+      "stored": 5
+    },
+    {
+      "scale": "rpe",
+      "typed": null,
+      "stored": null
+    }
+  ],
+  "tracked": [
+    {
+      "setting": true,
+      "own": null,
+      "tracked": true
+    },
+    {
+      "setting": false,
+      "own": null,
+      "tracked": false
+    },
+    {
+      "setting": false,
+      "own": "on",
+      "tracked": true
+    },
+    {
+      "setting": true,
+      "own": "off",
+      "tracked": false
+    }
+  ],
+  "asked": [
+    {
+      "name": "a plan with a target asks on every set",
+      "sets": [
+        {
+          "reps": "8",
+          "rir": 2
+        },
+        {
+          "reps": "8"
+        }
+      ],
+      "asked": true
+    },
+    {
+      "name": "a plan without a target does not",
+      "sets": [
+        {
+          "reps": "8"
+        }
+      ],
+      "asked": false
+    },
+    {
+      "name": "a target of a warm-up is none",
+      "sets": [
+        {
+          "type": "warmup",
+          "rir": 3
+        },
+        {
+          "reps": "8"
+        }
+      ],
+      "asked": false
+    },
+    {
+      "name": "an exercise without a plan is not asked about",
+      "sets": [],
+      "asked": false
+    }
+  ]
+}

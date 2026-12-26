@@ -1,0 +1,93 @@
+/* The charts of src/ui/charts: marks in the colour of their series, everything else recedes. */
+.chart-axis line {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.chart-axis text {
+  fill: var(--mu);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-axis .chart-reference line {
+  stroke: var(--mu);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+.chart-axis .chart-reference text {
+  fill: var(--tx);
+}
+.chart-band {
+  fill: var(--tx);
+  opacity: 0.06;
+}
+.chart-band-key {
+  display: inline-block;
+  background: color-mix(in srgb, var(--tx) 9%, transparent);
+}
+.chart-cursor {
+  stroke: var(--mu);
+  stroke-width: 1;
+}
+.chart-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chart-line-thin {
+  stroke-width: 1.5;
+}
+.chart-dot {
+  fill: var(--page);
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.chart-dot-full {
+  fill: currentColor;
+  stroke: var(--page);
+}
+.chart-tip {
+  position: fixed;
+  /* Over a dialog too: a chart may be in one. ui/charts/placeTip.ts says where it goes. */
+  z-index: 60;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--raised);
+  box-shadow: var(--shadow-float);
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chart-tip-opens {
+  margin-top: 3px;
+  padding-top: 3px;
+  border-top: 1px solid var(--line);
+  color: var(--mu);
+}
+/* A small chart inside a row that opens as a whole: over the row's own link. */
+.chart-small {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  border-radius: 4px;
+  vertical-align: middle;
+  touch-action: pan-y;
+}
+
+/*
+ * Heart-rate zones 1 to 5, cool to hot: the app's colours (heart_zones.dart) and the only place the
+ * web writes them (src/cardio/zones.ts reads them from here).
+ */
+:root {
+  --chart-zone-1: #5b8db8;
+  --chart-zone-2: #3cc57e;
+  --chart-zone-3: #e8b429;
+  --chart-zone-4: #f07c2e;
+  --chart-zone-5: #ff4f8b;
+}

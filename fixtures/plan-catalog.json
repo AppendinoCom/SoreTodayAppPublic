@@ -1,0 +1,431 @@
+{
+  "about": "The catalogue of ready-made plans: its order, what each filter finds and which plans a lifter has already. `index` has the format of the app's index.json and `templates` that of templates/plans.json; `ids` are in the order of the list, `owned` tells each plan the lifter has and the program it is, null for routines, and `shown` says which of a plan and its public copy is listed. The app is the reference (app/lib/domain/catalogue); the API keeps a copy (api/src/engine/catalog). Read by app/test/domain/catalogue/plan_catalog_shared_test.dart and api/src/library/plan-catalog.shared.test.ts.",
+  "index": {
+    "programs": [
+      {
+        "id": "upper-lower",
+        "name": "Upper/Lower Size and Strength",
+        "file": "upper-lower.json",
+        "daysPerWeek": 4,
+        "weeks": 8,
+        "type": "program",
+        "levels": ["intermediate"],
+        "audience": "all",
+        "visibility": "everyone",
+        "summary": "Four days.",
+        "goals": ["powerbuilding"],
+        "split": ["upperLower"]
+      },
+      {
+        "id": "women",
+        "name": "Women’s Optimization",
+        "file": "women.json",
+        "daysPerWeek": 5,
+        "weeks": 8,
+        "type": "program",
+        "levels": ["beginner", "intermediate"],
+        "audience": "women",
+        "visibility": "everyone",
+        "daysPerWeekMost": 6
+      },
+      {
+        "id": "pull-up",
+        "name": "The Ultimate Pull-Up Program",
+        "file": "pull-up.json",
+        "daysPerWeek": 3,
+        "weeks": 8,
+        "type": "specialization",
+        "levels": [],
+        "audience": "all",
+        "visibility": "everyone"
+      },
+      {
+        "id": "folder-4",
+        "name": "Upper/Lower 4x",
+        "file": "folder-4.json",
+        "daysPerWeek": 4,
+        "weeks": 0,
+        "type": "routines",
+        "levels": ["beginner"],
+        "audience": "all",
+        "visibility": "everyone"
+      },
+      {
+        "id": "ten-days",
+        "name": "Push/Pull/Legs in ten days",
+        "file": "ten-days.json",
+        "daysPerWeek": 4,
+        "weeks": 10,
+        "type": "program",
+        "levels": ["advanced"],
+        "audience": "all",
+        "visibility": "everyone",
+        "daysPerWeekMost": 6,
+        "cycleDays": 10,
+        "formerIds": ["old-ppl"]
+      },
+      {
+        "id": "men",
+        "name": "Shoulders for Men",
+        "file": "men.json",
+        "daysPerWeek": 3,
+        "weeks": 8,
+        "type": "specialization",
+        "levels": ["intermediate"],
+        "audience": "men",
+        "visibility": "owner",
+        "daysPerWeekMost": 5
+      }
+    ]
+  },
+  "templates": {
+    "version": 1,
+    "routines": [
+      {
+        "id": "push",
+        "name": {
+          "en": "Push"
+        },
+        "summary": {
+          "en": "Chest and shoulders."
+        },
+        "levels": ["beginner"],
+        "slots": [
+          {
+            "exercise": "lib.0025",
+            "sets": [
+              {
+                "x": 3,
+                "reps": "6-8",
+                "rest": 180
+              }
+            ]
+          },
+          {
+            "exercise": "lib.0405",
+            "sets": [
+              {
+                "x": 2,
+                "reps": "8-12"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "programs": [
+      {
+        "id": "starter-2",
+        "name": {
+          "en": "Two days"
+        },
+        "summary": {
+          "en": "A simple start."
+        },
+        "levels": ["beginner"],
+        "days": [
+          {
+            "routine": "push"
+          },
+          {
+            "name": {
+              "en": "Legs"
+            },
+            "slots": [
+              {
+                "exercise": "lib.0043",
+                "warmups": [
+                  {
+                    "reps": "5"
+                  }
+                ],
+                "sets": [
+                  {
+                    "x": 3,
+                    "reps": "5"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "weeks": [
+          {
+            "rir": 3
+          },
+          {
+            "rir": 1.5
+          }
+        ]
+      }
+    ]
+  },
+  "filters": [
+    {
+      "name": "nothing asked shows everything, by type and in the order of the files",
+      "filter": {},
+      "ids": ["upper-lower", "women", "ten-days", "starter-2", "pull-up", "men", "folder-4", "push"]
+    },
+    {
+      "name": "spaces ask for nothing",
+      "filter": {
+        "query": "  "
+      },
+      "ids": ["upper-lower", "women", "ten-days", "starter-2", "pull-up", "men", "folder-4", "push"]
+    },
+    {
+      "name": "every word has to be in the name, whatever the case",
+      "filter": {
+        "query": "LOWER upper"
+      },
+      "ids": ["upper-lower", "folder-4"]
+    },
+    {
+      "name": "either apostrophe will do",
+      "filter": {
+        "query": "women's"
+      },
+      "ids": ["women"]
+    },
+    {
+      "name": "one word that is not there is enough to miss",
+      "filter": {
+        "query": "upper arms"
+      },
+      "ids": []
+    },
+    {
+      "name": "any of the types",
+      "filter": {
+        "types": ["specialization", "routines"]
+      },
+      "ids": ["pull-up", "men", "folder-4", "push"]
+    },
+    {
+      "name": "a range of days fits every number in it, a single routine none",
+      "filter": {
+        "days": [5]
+      },
+      "ids": ["women", "ten-days", "men"]
+    },
+    {
+      "name": "any of the days",
+      "filter": {
+        "days": [2, 3]
+      },
+      "ids": ["starter-2", "pull-up", "men"]
+    },
+    {
+      "name": "a day nobody trains",
+      "filter": {
+        "days": [7]
+      },
+      "ids": []
+    },
+    {
+      "name": "a level that is not known is not held against a plan",
+      "filter": {
+        "levels": ["advanced"]
+      },
+      "ids": ["ten-days", "pull-up"]
+    },
+    {
+      "name": "any of the levels",
+      "filter": {
+        "levels": ["beginner", "advanced"]
+      },
+      "ids": ["women", "ten-days", "starter-2", "pull-up", "folder-4", "push"]
+    },
+    {
+      "name": "a plan for everyone fits women, after the ones made for them",
+      "filter": {
+        "audience": "women"
+      },
+      "ids": ["women", "upper-lower", "ten-days", "starter-2", "pull-up", "folder-4", "push"]
+    },
+    {
+      "name": "the ones made for men come first of their type, not of the whole list",
+      "filter": {
+        "audience": "men"
+      },
+      "ids": ["upper-lower", "ten-days", "starter-2", "men", "pull-up", "folder-4", "push"]
+    },
+    {
+      "name": "asking for everyone asks for nothing",
+      "filter": {
+        "audience": "all"
+      },
+      "ids": ["upper-lower", "women", "ten-days", "starter-2", "pull-up", "men", "folder-4", "push"]
+    },
+    {
+      "name": "every part that is set has to fit",
+      "filter": {
+        "query": "up",
+        "types": ["program", "specialization", "routines"],
+        "days": [4],
+        "levels": ["intermediate"],
+        "audience": "men"
+      },
+      "ids": ["upper-lower"]
+    }
+  ],
+  "owned": [
+    {
+      "name": "nothing is owned at first",
+      "programs": [],
+      "routines": [],
+      "owned": {}
+    },
+    {
+      "name": "a program is known by its id, whatever its days say",
+      "programs": [
+        {
+          "id": "upper-lower",
+          "name": "Mine",
+          "days": [
+            {
+              "id": "d1",
+              "name": "d1"
+            }
+          ]
+        }
+      ],
+      "routines": [],
+      "owned": {
+        "upper-lower": "upper-lower"
+      }
+    },
+    {
+      "name": "and by an id it had before",
+      "programs": [
+        {
+          "id": "old-ppl",
+          "name": "Old",
+          "days": []
+        }
+      ],
+      "routines": [],
+      "owned": {
+        "ten-days": "old-ppl"
+      }
+    },
+    {
+      "name": "a starter program by a day that is left of it",
+      "programs": [
+        {
+          "id": "own.1",
+          "name": "Renamed",
+          "days": [
+            {
+              "id": "x",
+              "name": "x"
+            },
+            {
+              "id": "d2",
+              "name": "d2",
+              "origin": "starter-2"
+            }
+          ]
+        }
+      ],
+      "routines": [],
+      "owned": {
+        "starter-2": "own.1"
+      }
+    },
+    {
+      "name": "a folder and a starter routine by a routine that is left of them",
+      "programs": [],
+      "routines": [
+        {
+          "id": "r1",
+          "name": "r1",
+          "origin": "folder-4"
+        },
+        {
+          "id": "r2",
+          "name": "r2",
+          "origin": "push"
+        },
+        {
+          "id": "r3",
+          "name": "r3"
+        }
+      ],
+      "owned": {
+        "folder-4": null,
+        "push": null
+      }
+    },
+    {
+      "name": "a routine from a program does not own the program",
+      "programs": [],
+      "routines": [
+        {
+          "id": "r1",
+          "name": "r1",
+          "origin": "upper-lower"
+        }
+      ],
+      "owned": {}
+    },
+    {
+      "name": "a program of the lifter's own with a day of a folder does not own the folder",
+      "programs": [
+        {
+          "id": "own.2",
+          "name": "Mixed",
+          "days": [
+            {
+              "id": "d1",
+              "name": "d1",
+              "origin": "folder-4"
+            }
+          ]
+        }
+      ],
+      "routines": [],
+      "owned": {}
+    }
+  ],
+  "shown": {
+    "plans": [
+      {
+        "id": "copy"
+      },
+      {
+        "id": "other"
+      },
+      {
+        "id": "original",
+        "publicCopy": "copy"
+      },
+      {
+        "id": "alone",
+        "publicCopy": "gone"
+      }
+    ],
+    "cases": [
+      {
+        "name": "a plan with a public copy is offered as the copy",
+        "owned": [],
+        "ids": ["copy", "other", "alone"]
+      },
+      {
+        "name": "once the lifter has it, it stands in the place of its copy",
+        "owned": ["original"],
+        "ids": ["original", "other", "alone"]
+      },
+      {
+        "name": "having the copy changes nothing",
+        "owned": ["copy"],
+        "ids": ["copy", "other", "alone"]
+      },
+      {
+        "name": "who has both finds both",
+        "owned": ["copy", "original"],
+        "ids": ["original", "copy", "other", "alone"]
+      }
+    ]
+  }
+}

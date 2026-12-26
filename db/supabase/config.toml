@@ -1,0 +1,88 @@
+# Supabase CLI configuration of the local stack (`corepack pnpm --filter @soretoday/db start`).
+# A project at Supabase is set up in its dashboard; the schema comes only from migrations/.
+project_id = "soretoday"
+
+[api]
+enabled = true
+port = 54321
+# Only `public` goes through the Data API; the tables live in `app`, reached only by api/.
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 17
+
+[db.migrations]
+enabled = true
+
+[db.seed]
+enabled = false
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[storage]
+enabled = false
+
+[realtime]
+enabled = false
+
+[edge_runtime]
+enabled = false
+
+[analytics]
+enabled = false
+
+[auth]
+enabled = true
+# The web portal (its dev server is on :5173) and the app's sign-in callback.
+site_url = "http://localhost:5173"
+additional_redirect_urls = [
+  "com.techcloud.soretoday://login-callback",
+  "http://localhost:5173/auth/callback",
+  "http://127.0.0.1:5173/auth/callback",
+]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+double_confirm_changes = true
+max_frequency = "1s"
+otp_length = 6
+otp_expiry = 3600
+
+# App and web sign in with the six-digit code, so both e-mails carry {{ .Token }} (a project at
+# Supabase needs the same in its dashboard templates). Locally they land in Mailpit
+# (http://127.0.0.1:54324).
+[auth.email.template.confirmation]
+subject = "Your Sore Today code"
+content_path = "./supabase/templates/otp.html"
+
+[auth.email.template.magic_link]
+subject = "Your Sore Today code"
+content_path = "./supabase/templates/otp.html"
+
+# Apple and Google need credentials of a developer account of one's own, so they stay off locally.
+[auth.external.apple]
+enabled = false
+client_id = "com.techcloud.soretoday"
+secret = "env(SUPABASE_AUTH_EXTERNAL_APPLE_SECRET)"
+
+[auth.external.google]
+enabled = false
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET)"
+skip_nonce_check = true

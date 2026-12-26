@@ -1,0 +1,210 @@
+{
+  "about": "The sets marked as a record while training: `liveRecords` of app/lib/domain/stats/live_records.dart. `best` is the heaviest weight of each exercise before the workout; expected are `<exercise>|<slot>|<type>|<index>`.",
+  "cases": [
+    {
+      "name": "heavier than ever",
+      "best": {
+        "press": 80
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "minute": 1,
+              "weight": 80,
+              "reps": 8
+            },
+            {
+              "type": "working",
+              "index": 1,
+              "minute": 2,
+              "weight": 82.5,
+              "reps": 6
+            }
+          ]
+        }
+      ],
+      "expected": ["press|a|working|1"]
+    },
+    {
+      "name": "each new best, not one that only matches it",
+      "best": {
+        "press": 80
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "minute": 1,
+              "weight": 85,
+              "reps": 5
+            },
+            {
+              "type": "working",
+              "index": 1,
+              "minute": 2,
+              "weight": 85,
+              "reps": 5
+            },
+            {
+              "type": "working",
+              "index": 2,
+              "minute": 3,
+              "weight": 90,
+              "reps": 1
+            },
+            {
+              "type": "working",
+              "index": 3,
+              "minute": 4,
+              "weight": 87.5,
+              "reps": 3
+            }
+          ]
+        }
+      ],
+      "expected": ["press|a|working|0", "press|a|working|2"]
+    },
+    {
+      "name": "the first time sets none",
+      "best": {},
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "minute": 1,
+              "weight": 100,
+              "reps": 5
+            }
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "warm-ups, holds without reps and no weight set none",
+      "best": {
+        "press": 20
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "warmup",
+              "index": 0,
+              "minute": 1,
+              "weight": 40,
+              "reps": 5
+            },
+            {
+              "type": "working",
+              "index": 0,
+              "minute": 2,
+              "weight": 60,
+              "reps": null
+            },
+            {
+              "type": "working",
+              "index": 1,
+              "minute": 3,
+              "weight": 60,
+              "reps": 0
+            },
+            {
+              "type": "working",
+              "index": 2,
+              "minute": 4,
+              "weight": null,
+              "reps": 12
+            }
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "a drop set can be one",
+      "best": {
+        "press": 20
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "drop",
+              "index": 0,
+              "minute": 1,
+              "weight": 30,
+              "reps": 5
+            }
+          ]
+        }
+      ],
+      "expected": ["press|a|drop|0"]
+    },
+    {
+      "name": "by the time logged, across the slots of an exercise",
+      "best": {
+        "press": 80
+      },
+      "exercises": [
+        {
+          "exercise": "press",
+          "slot": "a",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "minute": 5,
+              "weight": 85,
+              "reps": 5
+            }
+          ]
+        },
+        {
+          "exercise": "press",
+          "slot": "b",
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "minute": 2,
+              "weight": 87.5,
+              "reps": 5
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "slot": null,
+          "sets": [
+            {
+              "type": "working",
+              "index": 0,
+              "minute": 3,
+              "weight": 60,
+              "reps": 5
+            }
+          ]
+        }
+      ],
+      "expected": ["press|b|working|0"]
+    }
+  ]
+}

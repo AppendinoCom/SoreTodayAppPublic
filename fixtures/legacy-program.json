@@ -1,0 +1,234 @@
+{
+  "about": "Programs of SoreToday v2 (`program_name` and every week written out) and what they become. Read by app/test/domain/legacy_program_shared_test.dart and api/src/features/sharing/legacy-program.shared.test.ts.",
+  "cases": [
+    {
+      "name": "weeks become base days and what each week changes",
+      "legacy": {
+        "program_name": "Two Weeks!",
+        "version": "2026-01-16",
+        "short_description": "Short",
+        "program_description": "Long\ntext",
+        "Last-Set Intensity Techniques": [{ "Name": "Drop Sets", "Description": "Two of them." }],
+        "weekly_schedule": [
+          { "day": "Monday", "type": "workout", "workout_day": "Day 1: Push" },
+          { "day": "Tuesday", "type": "rest" },
+          { "day": "Someday", "type": "rest" }
+        ],
+        "weeks": {
+          "Week 2": {
+            "subtitle": "Block 1 - Deload Week",
+            "notes": "Go easy",
+            "Day 1: Push light": [
+              {
+                "exercise name": "Lateral Raise",
+                "muscle_group": "Side Delts",
+                "working-sets": [{ "rep-range": "12-15", "rir": 2, "rest-seconds": 60 }],
+                "last-intensity-technique": "Drop Sets",
+                "last-intensity-sets": [
+                  { "rep-range": "to failure", "weight-change": "-25%", "rest-seconds": 0 },
+                  { "rep-range": "to failure", "weight-change": "-25%", "rest-seconds": 0 }
+                ]
+              },
+              {
+                "exercise name": "Bench Press",
+                "muscle_group": "Chest/Triceps",
+                "youtube url": "https://youtu.be/aaaaaaaaaaa",
+                "notes": "Pause",
+                "warm-up-sets": [{ "reps": "10", "intensity": "light", "rest-seconds": 15 }],
+                "working-sets": [{ "rep-range": "8-10", "rir": 3, "rest-seconds": 180 }],
+                "alternatives": [{ "name": "Dip", "youtube url": "https://youtu.be/ddddddddddd" }]
+              }
+            ]
+          },
+          "Week 1": {
+            "Day 1: Push": [
+              {
+                "exercise name": "Bench Press",
+                "muscle_group": "Chest/Triceps",
+                "youtube url": "https://youtu.be/aaaaaaaaaaa",
+                "notes": "Pause",
+                "warm-up-sets": [{ "reps": "10", "intensity": "light", "rest-seconds": 15 }],
+                "working-sets": [
+                  { "rep-range": "8-10", "rir": 1, "rest-seconds": 180 },
+                  { "rep-range": "8-10", "rir": 1, "rest-seconds": 180 }
+                ],
+                "alternatives": [{ "name": "Dip", "youtube url": "https://youtu.be/ddddddddddd" }]
+              },
+              {
+                "exercise name": "Lateral Raise",
+                "muscle_group": "Side Delts",
+                "working-sets": [{ "rep-range": "12-15", "rir": 2, "rest-seconds": 60 }]
+              }
+            ]
+          }
+        }
+      },
+      "program": {
+        "id": "two-weeks",
+        "name": "Two Weeks!",
+        "version": "2026-01-16",
+        "shortDescription": "Short",
+        "description": "Long\ntext",
+        "techniques": [{ "id": "drop-sets", "name": "Drop Sets", "description": "Two of them." }],
+        "schedule": [{ "weekday": 1, "day": "d1" }, { "weekday": 2 }],
+        "exercises": [
+          {
+            "id": "bench-press",
+            "name": "Bench Press",
+            "muscles": ["Chest", "Triceps"],
+            "video": "https://youtu.be/aaaaaaaaaaa",
+            "note": "Pause",
+            "subs": ["dip"]
+          },
+          { "id": "dip", "name": "Dip", "video": "https://youtu.be/ddddddddddd" },
+          { "id": "lateral-raise", "name": "Lateral Raise", "muscles": ["Side Delts"] }
+        ],
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1: Push",
+            "slots": [
+              {
+                "id": "d1.bench-press",
+                "exercise": "bench-press",
+                "warmups": [{ "reps": "10", "rest": 15, "intensity": "light" }],
+                "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 180 }]
+              },
+              {
+                "id": "d1.lateral-raise",
+                "exercise": "lateral-raise",
+                "sets": [{ "reps": "12-15", "rir": 2, "rest": 60 }]
+              }
+            ]
+          }
+        ],
+        "weeks": [
+          {},
+          {
+            "label": "Block 1 - Deload Week",
+            "note": "Go easy",
+            "kind": "deload",
+            "dayNames": { "d1": "Day 1: Push light" },
+            "order": { "d1": ["d1.lateral-raise", "d1.bench-press"] },
+            "patches": {
+              "d1.bench-press": { "sets": [{ "reps": "8-10", "rir": 3, "rest": 180 }] },
+              "d1.lateral-raise": {
+                "extensions": [
+                  {
+                    "x": 2,
+                    "type": "drop",
+                    "reps": "to failure",
+                    "rest": 0,
+                    "weightChange": "-25%"
+                  }
+                ],
+                "technique": "drop-sets"
+              }
+            }
+          }
+        ]
+      },
+      "warnings": ["Unknown weekday \"Someday\" in the schedule"]
+    },
+    {
+      "name": "exercises of some weeks only, supersets, own notes, videos that differ",
+      "legacy": {
+        "program_name": "Pull",
+        "program_id": "Own-Pull",
+        "weekly_schedule": [{ "day": "Friday", "type": "workout", "workout_day": "Day 9: Gone" }],
+        "weeks": {
+          "Week 1": {
+            "subtitle": "Intro Week",
+            "Day 1": [
+              {
+                "exercise name": "Pull-Up",
+                "sets_input_mode": "text",
+                "superset-group": "ss-1",
+                "superset-rest-seconds": 0,
+                "rest": "2-3 min",
+                "youtube url": "https://youtu.be/bbbbbbbbbbb",
+                "working-sets": [{ "rep-range": 8, "rest-seconds": 0 }],
+                "last-intensity-sets": [
+                  { "reps": "5", "rom": "partial-stretched" },
+                  { "hold-seconds": 30, "hold-position": "stretched" },
+                  { "rep-range": "4", "allow-extra-sets": true },
+                  { "tempo": "3-1-1-0", "technique": "slow" }
+                ]
+              }
+            ]
+          },
+          "Week 2": {
+            "Day 1": [
+              {
+                "exercise name": "Curl",
+                "working-sets": [{ "rep-range": "10-10", "rest-seconds": 90 }]
+              },
+              {
+                "exercise name": "Pull-Up",
+                "sets_input_mode": "text",
+                "superset-group": "ss-1",
+                "superset-rest-seconds": 0,
+                "rest": "2-3 min",
+                "notes": "Wide",
+                "youtube url": "https://youtu.be/ccccccccccc",
+                "working-sets": [{ "rep-range": 8, "rest-seconds": 0 }],
+                "last-intensity-sets": [
+                  { "reps": "5", "rom": "partial-stretched" },
+                  { "hold-seconds": 30, "hold-position": "stretched" },
+                  { "rep-range": "4", "allow-extra-sets": true },
+                  { "tempo": "3-1-1-0", "technique": "slow" }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "program": {
+        "id": "Own-Pull",
+        "name": "Pull",
+        "schedule": [{ "weekday": 5 }],
+        "exercises": [
+          { "id": "pull-up", "name": "Pull-Up", "video": "https://youtu.be/bbbbbbbbbbb" },
+          { "id": "curl", "name": "Curl" }
+        ],
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "d1.curl",
+                "exercise": "curl",
+                "sets": [{ "reps": "10", "rest": 90 }],
+                "weeks": [2]
+              },
+              {
+                "id": "d1.pull-up",
+                "exercise": "pull-up",
+                "sets": [{ "reps": "8", "rest": 0 }],
+                "extensions": [
+                  { "type": "partial", "reps": "5", "rom": "partial-stretched" },
+                  { "type": "hold", "holdSeconds": 30, "holdPosition": "stretched" },
+                  { "type": "myoRep", "reps": "4", "allowExtraSets": true },
+                  { "type": "extension", "tempo": "3-1-1-0", "technique": "slow" }
+                ],
+                "restNote": "2-3 min",
+                "input": "text",
+                "superset": "ss-1",
+                "supersetRest": 0
+              }
+            ]
+          }
+        ],
+        "weeks": [
+          { "label": "Intro Week", "kind": "intro" },
+          { "patches": { "d1.pull-up": { "note": "Wide" } } }
+        ]
+      },
+      "warnings": [
+        "Schedule points to an unknown day \"Day 9: Gone\"",
+        "\"Pull-Up\" has more than one video link; kept the most used"
+      ]
+    }
+  ]
+}

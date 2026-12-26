@@ -1,0 +1,6122 @@
+{
+  "about": "Weight tips where many things meet at once (gym, unit, rule, week, Readiness, today's sets), drawn at random and answered by the app. What each rule says alone is in weight-tips.json and progression-rules.json. Sets are written `<kind><index> <weight>x<reps>@<rir> <seconds>s`, `-` for no weight; `ago`, `lastTrained` and `reset` are days before the tips are asked for. `expected.lines` has the tip of every set of the sheet, null where there is none; weights in kilograms, to four decimals.",
+  "cases": [
+    {
+      "name": "mixed 1",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12"
+          },
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 1
+          },
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 2.5,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 1,
+            "rest": 60
+          }
+        ],
+        "extensions": [
+          {
+            "type": "extension",
+            "reps": "8",
+            "weightChange": "-25%"
+          },
+          {
+            "type": "partial",
+            "reps": "8",
+            "weightChange": "+5%",
+            "rir": 1
+          }
+        ],
+        "progression": "time",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 4.75x8", "working0 12.0x8@1", "working1 12.0x4"]
+        }
+      ],
+      "today": ["working0 10.75x15", "working1 10.25x10@0", "working2 11.25x9@0"],
+      "week": {
+        "previousRir": 0,
+        "isKindSet": false
+      },
+      "lastTrained": 40,
+      "routineRule": "double",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 12,
+            "reps": [8, 12],
+            "baseWeight": 12,
+            "baseReps": 8
+          },
+          "working1": {
+            "reason": "sessionIncrease",
+            "trend": "up",
+            "weight": 20,
+            "reps": [8, 12],
+            "baseWeight": 10.75,
+            "baseReps": 15,
+            "repsOff": 3
+          },
+          "working2": {
+            "reason": "aimHigher",
+            "trend": "steady",
+            "weight": 10.25,
+            "reps": [12, 12],
+            "baseWeight": 10.25,
+            "baseReps": 10
+          },
+          "working3": {
+            "reason": "aimHigher",
+            "trend": "steady",
+            "weight": 11.25,
+            "reps": [12, 12],
+            "baseWeight": 11.25,
+            "baseReps": 9
+          },
+          "extension0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 20,
+            "reps": [8, 8],
+            "baseWeight": 11.25,
+            "factor": 0.75
+          },
+          "partial0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 20,
+            "reps": [8, 8],
+            "baseWeight": 11.25,
+            "factor": 1.8667
+          }
+        },
+        "next": "working3",
+        "breakDays": 40
+      }
+    },
+    {
+      "name": "mixed 2",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 2,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 2.5,
+            "rest": 120
+          }
+        ],
+        "progression": "linear"
+      },
+      "settings": {
+        "plates": {
+          "bar": 0,
+          "plates": [20, 10, 5, 2.5, 1, 0.5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "intro",
+          "sets": ["warmup0 21.75x9", "working0 56.25x15"]
+        },
+        {
+          "ago": 4.5,
+          "ease": "hold",
+          "sets": [
+            "warmup0 20.75x5",
+            "warmup1 28.25x7",
+            "working0 56.0x8",
+            "working1 51.0x8@0",
+            "drop0 46.25x8"
+          ]
+        },
+        {
+          "ago": 9.5,
+          "sets": [
+            "warmup0 25.75x7",
+            "warmup1 29.0x8",
+            "working0 49.0x12",
+            "working1 51.75x8@1",
+            "drop0 35.0x10"
+          ]
+        },
+        {
+          "ago": 12.5,
+          "sets": ["warmup0 25.75x2", "working0 48.0x3@3"]
+        }
+      ],
+      "week": {
+        "isKindSet": false
+      },
+      "lastTrained": 11,
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 56,
+            "reps": [8, 10],
+            "baseWeight": 56,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 56,
+              "baseWeight": 56,
+              "reached": 8,
+              "misses": 2,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 56,
+            "reps": [10, 10],
+            "baseWeight": 56,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 56,
+              "baseWeight": 56,
+              "reached": 8,
+              "misses": 2,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0",
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 3",
+      "exercise": {
+        "name": "Lever Hack Squat",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 4,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2.5,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2
+          },
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2.5,
+            "rest": 120
+          }
+        ],
+        "progression": "none"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell-handles",
+          "barbell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "plates": {
+            "bar": 15,
+            "plates": [20, 10, 5],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          }
+        }
+      },
+      "today": ["warmup0 31.75x7", "working0 80.25x11"],
+      "week": {
+        "kind": "intro",
+        "isKindSet": false
+      },
+      "lastTrained": 40,
+      "ease": "lighter",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "working0": null,
+          "working1": {
+            "reason": "intro",
+            "trend": "steady",
+            "weight": 80.25,
+            "reps": [6, 8],
+            "baseWeight": 80.25,
+            "baseReps": 11
+          },
+          "working2": {
+            "reason": "intro",
+            "trend": "steady",
+            "weight": 80.25,
+            "reps": [6, 8],
+            "baseWeight": 80.25,
+            "baseReps": 11
+          }
+        },
+        "next": "working1",
+        "easyWeek": "intro"
+      }
+    },
+    {
+      "name": "mixed 4",
+      "exercise": {
+        "name": "EZ Bar Curl",
+        "equipment": ["ez-bar", "barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 4
+          }
+        ],
+        "extensions": [
+          {
+            "type": "myoRep",
+            "reps": "4-6",
+            "weightChange": "-10lb"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false,
+        "plates": {
+          "bar": 20,
+          "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "leg-press",
+          "cable",
+          "machine",
+          "pull-up-bar"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "slot": "a",
+          "sets": ["warmup0 10.25x9", "warmup1 13.0x8", "working0 26.75x10@2"]
+        },
+        {
+          "ago": 6.5,
+          "slot": "a",
+          "sets": ["warmup0 11.75x8", "warmup1 16.5x8", "warmup2 16.5x6", "working0 24.75x4@1.5"]
+        },
+        {
+          "ago": 9.5,
+          "week": "deload",
+          "slot": "a",
+          "sets": ["warmup0 9.25x8", "warmup1 16.5x9", "working0 23.5x13@3"]
+        },
+        {
+          "ago": 11.5,
+          "sets": [
+            "warmup0 11.5x6",
+            "warmup1 15.5x6",
+            "working0 25.0x10",
+            "working1 29.0x4@0",
+            "drop0 19.5x8"
+          ]
+        }
+      ],
+      "today": ["warmup0 11.5x9", "working0 26.0x9@1.5", "working1 23.75x13@1.5"],
+      "lastTrained": 2,
+      "reset": 6,
+      "routineRule": "double",
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 10.25,
+            "reps": [9, 9],
+            "baseWeight": 10.25,
+            "baseReps": 9,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 15,
+            "reps": [8, 8],
+            "baseWeight": 13,
+            "baseReps": 8,
+            "factor": 1
+          },
+          "warmup2": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 20,
+            "reps": [6, 6],
+            "baseWeight": 17.5,
+            "baseReps": 6,
+            "factor": 1.0808
+          },
+          "warmup3": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 17.5,
+            "reps": [5, 5],
+            "baseWeight": 15,
+            "factor": 0.85
+          },
+          "warmup4": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 17.5,
+            "reps": [5, 5],
+            "baseWeight": 15,
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 26.75,
+            "reps": [10, 10],
+            "baseWeight": 26.75,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 26.75,
+              "baseWeight": 26.75,
+              "reps": 11,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": null,
+          "myoRep0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 22.5,
+            "reps": [4, 6],
+            "rir": 0,
+            "baseWeight": 26,
+            "factor": 0.8255
+          }
+        },
+        "next": "myoRep0"
+      }
+    },
+    {
+      "name": "mixed 5",
+      "exercise": {
+        "name": "Double Kettlebell Press",
+        "equipment": ["kettlebell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rir": 6,
+            "rest": 60
+          }
+        ],
+        "extensions": [
+          {
+            "type": "extension",
+            "weightChange": "+5%"
+          }
+        ],
+        "input": "time",
+        "progression": "time",
+        "restNote": "150 s"
+      },
+      "settings": {
+        "weightUnit": "lb"
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "slot": "a",
+          "sets": ["warmup0 17.5x7", "warmup1 22.0x2", "working0 28"]
+        },
+        {
+          "ago": 6.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["warmup0 16.0x2", "warmup1 18.5x10", "working0 30", "working1 60"]
+        },
+        {
+          "ago": 7.5,
+          "slot": "a",
+          "sets": ["working0 60"]
+        },
+        {
+          "ago": 10.5,
+          "slot": "a",
+          "sets": ["warmup0 14.5x2", "working0 28", "drop0 22.75x5"]
+        }
+      ],
+      "today": ["warmup0 16.5x3", "working0 28", "working1 28"],
+      "lastTrained": 9,
+      "extra": true,
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [15, 20],
+            "seconds": 30,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeUp",
+              "seconds": 30,
+              "baseSeconds": 25,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": null,
+          "extension0": null
+        },
+        "next": "extension0"
+      }
+    },
+    {
+      "name": "mixed 6",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2
+          },
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2
+          }
+        ],
+        "progression": "greyskull",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "showPlatesCalculator": false,
+        "plates": {
+          "bar": 15,
+          "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "deload",
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 21.0x8", "working0 55.75x20@1.5", "drop0 35.75x9"]
+        },
+        {
+          "ago": 6.5,
+          "slot": "a",
+          "sets": ["warmup0 -x3", "working0 54.0x11@3", "working1 60.0x7@0", "working2 55.5x15"]
+        }
+      ],
+      "today": [
+        "warmup0 24.75x7",
+        "warmup1 33.5x6",
+        "working0 61.0x13@0",
+        "working1 53.0x7",
+        "drop0 37.5x5"
+      ],
+      "lastTrained": 9,
+      "reset": 6,
+      "routineRule": "linear",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 21,
+            "reps": [8, 8],
+            "baseWeight": 21,
+            "baseReps": 8,
+            "factor": 0.9865
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 37.5,
+            "reps": [5, 5],
+            "baseWeight": 32.5,
+            "factor": 0.6
+          },
+          "warmup2": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 42.5,
+            "reps": [5, 5],
+            "factor": 0.75
+          },
+          "warmup3": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 47.5,
+            "reps": [5, 5],
+            "factor": 0.85
+          },
+          "warmup4": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 47.5,
+            "reps": [5, 5],
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 55,
+            "reps": [6, 8],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "reset",
+              "weight": 55,
+              "baseWeight": 60,
+              "reached": 6,
+              "misses": 1,
+              "missLimit": 1
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 55,
+            "reps": [6, 8],
+            "baseWeight": 60,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "reset",
+              "weight": 55,
+              "baseWeight": 60,
+              "reached": 6,
+              "misses": 1,
+              "missLimit": 1
+            }
+          },
+          "drop0": null
+        }
+      }
+    },
+    {
+      "name": "mixed 7",
+      "exercise": {
+        "name": "Smith Squat",
+        "equipment": ["smith-machine"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 3,
+            "rest": 180
+          }
+        ],
+        "progression": "double",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "showPlatesCalculator": false
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell-handles",
+          "barbell",
+          "kettlebell",
+          "single-cable",
+          "cable",
+          "smith-machine",
+          "hack-squat"
+        ],
+        "weights": {
+          "kettlebells": [8, 12, 16, 20, 24, 32],
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "stack": {
+            "min": 2.5,
+            "max": 80,
+            "step": 7.5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "week": "intro",
+          "ease": "lighter",
+          "sets": ["warmup0 15.0x7", "warmup1 25.0x6", "working0 39.25x6", "working1 43.0x5@3"]
+        }
+      ],
+      "week": {
+        "kind": "deload",
+        "previousRir": 1,
+        "isKindSet": true
+      },
+      "lastTrained": 9,
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "deload",
+            "trend": "down",
+            "weight": 32.5,
+            "reps": [10, 10],
+            "baseWeight": 39.25,
+            "baseReps": 6,
+            "factor": 0.8
+          }
+        },
+        "next": "working0",
+        "easyWeek": "deload",
+        "deloadRir": 3
+      }
+    },
+    {
+      "name": "mixed 8",
+      "exercise": {
+        "name": "Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 3,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 3,
+            "rest": 120
+          }
+        ],
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "week": "intro",
+          "slot": "a",
+          "sets": ["working0 58.75x10@2", "working1 53.75x10"]
+        },
+        {
+          "ago": 4.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 23.25x3", "warmup1 28.75x8", "working0 66.75x6@2", "drop0 40.0x5"]
+        }
+      ],
+      "today": ["warmup0 25.5x5", "working0 59.0x13@2", "working1 55.5x12"],
+      "routineRule": "greyskull",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 23.814,
+            "reps": [3, 3],
+            "baseWeight": 23.25,
+            "baseReps": 3,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 28.35,
+            "reps": [8, 8],
+            "baseWeight": 28.75,
+            "baseReps": 8,
+            "factor": 1
+          },
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 66.75,
+            "reps": [6, 8],
+            "baseWeight": 66.75,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "hold",
+              "weight": 66.75,
+              "baseWeight": 66.75,
+              "reached": 6,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 66.75,
+            "reps": [6, 8],
+            "baseWeight": 66.75,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "hold",
+              "weight": 66.75,
+              "baseWeight": 66.75,
+              "reached": 6,
+              "misses": 0,
+              "missLimit": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mixed 9",
+      "exercise": {
+        "name": "Lever Hack Squat",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 6,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2.5,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 0,
+            "rest": 120
+          }
+        ],
+        "progression": "time",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "plates": {
+          "bar": 20,
+          "plates": [20.41, 11.34, 4.54, 2.27],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["warmup0 22.5x3", "warmup1 30.0x5", "working0 54.75x4", "working1 59.5x8@2"]
+        },
+        {
+          "ago": 4.5,
+          "slot": "a",
+          "sets": [
+            "warmup0 24.0x2",
+            "warmup1 33.75x3",
+            "working0 54.25x10",
+            "working1 63.25x6@1",
+            "working2 60.0x12@3",
+            "drop0 40.25x6"
+          ]
+        },
+        {
+          "ago": 9.5,
+          "slot": "a",
+          "sets": ["warmup0 27.0x2", "warmup1 29.5x4", "working0 62.25x20", "working1 56.25x11@3"]
+        }
+      ],
+      "today": ["warmup0 28.0x9", "working0 -x3@1.5", "working1 66.25x6@2", "working2 58.25x5@1"],
+      "lastTrained": 9,
+      "reset": 6,
+      "routineRule": "double",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 70.3069,
+            "reps": [3, 3],
+            "baseWeight": 62.25,
+            "baseReps": 20,
+            "repsOff": 17
+          },
+          "working1": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 68.0389,
+            "reps": [3, 3],
+            "baseWeight": 63.25,
+            "baseReps": 6,
+            "repsOff": 3
+          },
+          "working2": {
+            "reason": "sessionIncrease",
+            "trend": "up",
+            "weight": 68.0389,
+            "reps": [3, 3],
+            "baseWeight": 66.25,
+            "baseReps": 6,
+            "repsOff": 3
+          }
+        }
+      }
+    },
+    {
+      "name": "mixed 10",
+      "exercise": {
+        "name": "Double Kettlebell Press",
+        "equipment": ["kettlebell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 4
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "AMRAP",
+            "rir": 6,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "AMRAP",
+            "rir": 2.5,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "AMRAP",
+            "rir": 6,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 3,
+            "rest": 180
+          }
+        ],
+        "restNote": "150 s"
+      },
+      "settings": {
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "ease": "lighter",
+          "sets": [
+            "warmup0 36.75x6",
+            "warmup1 45.25x5",
+            "working0 -x13@3",
+            "working1 -x7@3",
+            "working2 -x20@1"
+          ]
+        },
+        {
+          "ago": 4.5,
+          "slot": "a",
+          "sets": ["warmup0 36.75x8", "working0 -x3@3", "working1 -x9@0", "working2 -x8@0"]
+        },
+        {
+          "ago": 9.5,
+          "ease": "lighter",
+          "sets": [
+            "warmup0 29.25x4",
+            "warmup1 40.0x7",
+            "working0 -x5@3",
+            "working1 -x11@1.5",
+            "working2 -x13",
+            "drop0 61.5x5"
+          ]
+        }
+      ],
+      "routineRule": "linear",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [8, 8],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsHold",
+              "reps": 8,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [8, 8],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsHold",
+              "reps": 8,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [8, 8],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsHold",
+              "reps": 8,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working3": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [8, 8],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsHold",
+              "reps": 8,
+              "reached": 8,
+              "misses": 0
+            }
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "mixed 11",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 4
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 1,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 1,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 6,
+            "rest": 120
+          }
+        ],
+        "input": "time",
+        "progression": "greyskull",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "slot": "a",
+          "sets": ["warmup0 26.0x3", "warmup1 33.0x7", "working0 28", "working1 30", "working2 60"]
+        },
+        {
+          "ago": 6.5,
+          "week": "intro",
+          "sets": [
+            "warmup0 20.75x8",
+            "warmup1 27.75x7",
+            "working0 30",
+            "working1 28",
+            "working2 30"
+          ]
+        },
+        {
+          "ago": 8.5,
+          "sets": [
+            "warmup0 22.5x9",
+            "warmup1 34.0x9",
+            "warmup2 45.75x2",
+            "working0 60",
+            "working1 45"
+          ]
+        }
+      ],
+      "today": ["warmup0 22.0x7", "working0 30", "working1 28", "working2 35", "drop0 45.0x5"],
+      "ease": "hold",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "reps": [8, 10],
+            "seconds": 8,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeUp",
+              "seconds": 13,
+              "baseSeconds": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "reps": [8, 10],
+            "seconds": 8,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeUp",
+              "seconds": 13,
+              "baseSeconds": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "reps": [8, 10],
+            "seconds": 8,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeUp",
+              "seconds": 13,
+              "baseSeconds": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "drop0": null
+        }
+      }
+    },
+    {
+      "name": "mixed 12",
+      "exercise": {
+        "name": "EZ Bar Curl",
+        "equipment": ["ez-bar", "barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 3,
+            "rest": 60
+          }
+        ],
+        "progression": "time",
+        "restNote": "150 s"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": false
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell-handles",
+          "barbell",
+          "kettlebell",
+          "leg-press",
+          "cable",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "slot": "b",
+          "sets": ["warmup0 36.25x5", "working0 113.0x15@1"]
+        },
+        {
+          "ago": 5.5,
+          "week": "intro",
+          "slot": "a",
+          "sets": [
+            "warmup0 35.25x5",
+            "working0 85.25x8@2",
+            "working1 107.75x11@0",
+            "drop0 62.75x10"
+          ]
+        }
+      ],
+      "today": ["warmup0 49.0x3", "working0 115.75x5@0", "working1 -x7@1"],
+      "extra": true,
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 48.761,
+            "reps": [5, 5],
+            "baseWeight": 35.25,
+            "baseReps": 5,
+            "factor": 1.3967
+          },
+          "working0": {
+            "reason": "warmupIncrease",
+            "trend": "up",
+            "weight": 119.068,
+            "reps": [6, 8],
+            "baseWeight": 85.25,
+            "baseReps": 8,
+            "factor": 1.3939
+          },
+          "working1": null
+        }
+      }
+    },
+    {
+      "name": "mixed 13",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "AMRAP",
+            "rir": 0,
+            "rest": 180
+          }
+        ],
+        "progression": "double",
+        "restNote": "1,5 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "coarse",
+        "showPlatesCalculator": false
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "barbell",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "dumbbells": [5, 7.5, 10, 12.5, 15, 20, 25, 30],
+          "kettlebells": [8, 12, 16, 20, 24, 32],
+          "plates": {
+            "bar": 20,
+            "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          },
+          "stack": {
+            "min": 5,
+            "max": 100,
+            "step": 5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "slot": "a",
+          "sets": ["warmup0 16.25x7", "working0 42.5x8@1.5", "working1 39.25x20"]
+        },
+        {
+          "ago": 6.5,
+          "slot": "a",
+          "sets": ["warmup0 13.5x10", "working0 35.25x11@1.5", "working1 36.75x11@1"]
+        },
+        {
+          "ago": 9.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 14.25x9", "working0 44.0x4@2", "drop0 23.5x6"]
+        }
+      ],
+      "today": ["warmup0 17.0x6", "working0 42.25x9"],
+      "lastTrained": 9,
+      "reset": 6,
+      "routineRule": "greyskull",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 20,
+            "reps": [7, 7],
+            "baseWeight": 16.25,
+            "baseReps": 7,
+            "factor": 0.8235
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 25,
+            "reps": [5, 5],
+            "baseWeight": 30,
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "warmupDecrease",
+            "trend": "down",
+            "weight": 35,
+            "baseWeight": 42.5,
+            "factor": 0.85
+          }
+        }
+      }
+    },
+    {
+      "name": "mixed 14",
+      "exercise": {
+        "name": "Smith Squat",
+        "equipment": ["smith-machine"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rir": 1,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rir": 1,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 4,
+            "rest": 60
+          }
+        ]
+      },
+      "settings": {
+        "suggestedWeightStep": "fine",
+        "showPlatesCalculator": false
+      },
+      "today": [
+        "warmup0 22.5x7",
+        "warmup1 30.25x4",
+        "working0 52.5x11@1",
+        "working1 -x8",
+        "working2 52.75x12",
+        "drop0 37.0x10"
+      ],
+      "lastTrained": 11,
+      "routineRule": "greyskull",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "working0": null,
+          "working1": {
+            "reason": "sessionDecrease",
+            "trend": "down",
+            "weight": 51.5,
+            "reps": [15, 20],
+            "baseWeight": 52.5,
+            "baseReps": 11,
+            "repsOff": -4
+          },
+          "working2": null,
+          "drop0": null
+        },
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 15",
+      "exercise": {
+        "name": "EZ Bar Curl",
+        "equipment": ["ez-bar", "barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rest": 180
+          }
+        ],
+        "extensions": [
+          {
+            "type": "partial",
+            "reps": "4-6",
+            "weightChange": "-25%",
+            "rir": 1
+          },
+          {
+            "type": "hold",
+            "reps": "4-6",
+            "weightChange": "-10lb",
+            "rir": 1
+          },
+          {
+            "type": "extension",
+            "reps": "4-6",
+            "weightChange": "-10lb"
+          }
+        ],
+        "input": "time",
+        "progression": "double"
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "kettlebell",
+          "cable",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "dumbbells": [5, 7.5, 10, 12.5, 15, 20, 25, 30],
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "plates": {
+            "bar": 0,
+            "plates": [20.41, 11.34, 4.54, 2.27],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "slot": "b",
+          "sets": ["working0 45", "working1 28"]
+        }
+      ],
+      "today": ["warmup0 4.5x9", "warmup1 6.25x6", "warmup2 8.25x8", "working0 60", "working1 45"],
+      "week": {
+        "previousRir": 0,
+        "isKindSet": false
+      },
+      "lastTrained": 15,
+      "reset": 6,
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "reps": [8, 12],
+            "seconds": 8,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeUp",
+              "seconds": 13,
+              "baseSeconds": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": null,
+          "partial0": null,
+          "hold0": null,
+          "extension0": null
+        },
+        "next": "partial0",
+        "breakDays": 15
+      }
+    },
+    {
+      "name": "mixed 16",
+      "exercise": {
+        "name": "Double Kettlebell Press",
+        "equipment": ["kettlebell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 0,
+            "rest": 180
+          }
+        ],
+        "extensions": [
+          {
+            "type": "hold",
+            "weightChange": "less"
+          }
+        ],
+        "input": "time",
+        "progression": "linear",
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "suggestedWeightStep": "coarse"
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "slot": "a",
+          "sets": ["working0 45", "working1 60"]
+        },
+        {
+          "ago": 6.5,
+          "week": "deload",
+          "slot": "a",
+          "sets": [
+            "warmup0 23.25x10",
+            "warmup1 33.25x2",
+            "working0 45",
+            "working1 35",
+            "working2 45",
+            "working3 30",
+            "drop0 46.5x8"
+          ]
+        },
+        {
+          "ago": 7.5,
+          "week": "deload",
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 23.0x6", "warmup1 29.5x4", "working0 28", "working1 60"]
+        },
+        {
+          "ago": 10.5,
+          "sets": ["working0 60", "working1 60"]
+        }
+      ],
+      "week": {
+        "previousRir": 2,
+        "isKindSet": false
+      },
+      "lastTrained": 9,
+      "ease": "hold",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [3, 3],
+            "seconds": 3,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeHold",
+              "seconds": 3,
+              "baseSeconds": 3,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [3, 3],
+            "seconds": 3,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeHold",
+              "seconds": 3,
+              "baseSeconds": 3,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [3, 3],
+            "seconds": 3,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeHold",
+              "seconds": 3,
+              "baseSeconds": 3,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working3": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [10, 10],
+            "seconds": 3,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeHold",
+              "seconds": 3,
+              "baseSeconds": 3,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "hold0": null
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "mixed 17",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "10-12",
+            "rir": 1,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "10-12",
+            "rir": 1,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "10-12",
+            "rir": 1,
+            "rest": 120
+          }
+        ],
+        "extensions": [
+          {
+            "type": "extension",
+            "reps": "4-6",
+            "rir": 1
+          }
+        ],
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true,
+        "plates": {
+          "bar": 15,
+          "plates": [20, 10, 5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "machine",
+          "smith-machine"
+        ],
+        "weights": {
+          "kettlebells": [8, 12, 16, 20, 24, 32],
+          "plates": {
+            "bar": 15,
+            "plates": [20, 10, 5],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          },
+          "stack": {
+            "min": 5,
+            "max": 100,
+            "step": 5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "slot": "a",
+          "sets": [
+            "warmup0 8.5x5",
+            "warmup1 11.5x2",
+            "warmup2 15.5x2",
+            "working0 -x9@2",
+            "working1 -x5@1.5",
+            "working2 -x3@1"
+          ]
+        },
+        {
+          "ago": 5.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["working0 -x4@1.5", "working1 -x8"]
+        },
+        {
+          "ago": 8.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 7.75x5", "working0 -x5@1.5", "working1 -x12", "drop0 15.0x7"]
+        },
+        {
+          "ago": 10.5,
+          "sets": ["warmup0 8.25x7", "working0 -x8@3", "working1 -x5"]
+        }
+      ],
+      "today": ["warmup0 10.0x7", "warmup1 11.25x7", "working0 -x12@1", "drop0 16.25x7"],
+      "lastTrained": 2,
+      "routineRule": "double",
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [10, 10],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsHold",
+              "reps": 10,
+              "reached": 10,
+              "misses": 0
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [10, 10],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsHold",
+              "reps": 10,
+              "reached": 10,
+              "misses": 0
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [10, 10],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsHold",
+              "reps": 10,
+              "reached": 10,
+              "misses": 0
+            }
+          },
+          "drop0": null,
+          "extension0": null
+        },
+        "next": "extension0"
+      }
+    },
+    {
+      "name": "mixed 18",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 1,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2.5,
+            "rest": 60
+          }
+        ],
+        "progression": "double",
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "ease": "hold",
+          "slot": "b",
+          "sets": ["working0 69.0x15", "working1 -x20@2", "working2 56.25x3@1", "drop0 41.75x8"]
+        },
+        {
+          "ago": 4.5,
+          "sets": ["warmup0 21.75x10", "working0 68.5x5", "working1 63.75x8@1.5"]
+        },
+        {
+          "ago": 7.5,
+          "week": "deload",
+          "sets": [
+            "warmup0 25.75x8",
+            "warmup1 29.0x7",
+            "working0 54.0x4",
+            "working1 64.5x3@1.5",
+            "working2 -x8@1.5"
+          ]
+        }
+      ],
+      "today": ["warmup0 26.5x7", "working0 56.75x7@0", "working1 70.0x6@3"],
+      "ease": "lighter",
+      "effort": "off",
+      "extra": true,
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 21.75,
+            "reps": [10, 10],
+            "baseWeight": 21.75,
+            "baseReps": 10,
+            "factor": 0.9489
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 42.5,
+            "reps": [7, 7],
+            "baseWeight": 35,
+            "baseReps": 7,
+            "factor": 1.2037
+          },
+          "warmup2": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [3, 5],
+            "baseWeight": 50,
+            "factor": 0.75
+          },
+          "warmup3": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 67.5,
+            "reps": [2, 4],
+            "baseWeight": 55,
+            "factor": 0.85
+          },
+          "warmup4": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 67.5,
+            "reps": [2, 4],
+            "baseWeight": 55,
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 65,
+            "reps": [6, 8],
+            "baseWeight": 69,
+            "factor": 0.942,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 69,
+              "baseWeight": 69,
+              "reps": 6,
+              "reached": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 65,
+            "reps": [6, 8],
+            "baseWeight": 69,
+            "factor": 0.942,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 69,
+              "baseWeight": 69,
+              "reps": 6,
+              "reached": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 65,
+            "reps": [6, 8],
+            "baseWeight": 69,
+            "factor": 0.942,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 69,
+              "baseWeight": 69,
+              "reps": 6,
+              "reached": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working3": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 65,
+            "reps": [6, 8],
+            "baseWeight": 69,
+            "factor": 0.942,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 69,
+              "baseWeight": 69,
+              "reps": 6,
+              "reached": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working4": null
+        },
+        "next": "working2"
+      }
+    },
+    {
+      "name": "mixed 19",
+      "exercise": {
+        "name": "Dumbbell Press",
+        "equipment": ["dumbbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "5",
+            "rir": 2.5
+          },
+          {
+            "x": 1,
+            "reps": "5",
+            "rir": 0,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "5",
+            "rir": 2.5,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 2.5,
+            "rest": 120
+          }
+        ],
+        "progression": "none",
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "lb"
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "machine",
+          "smith-machine",
+          "pull-up-bar"
+        ],
+        "weights": {
+          "kettlebells": [8, 12, 16, 20, 24, 32]
+        }
+      },
+      "today": ["warmup0 -x6", "warmup1 6.25x9", "working0 13.0x7@3", "working1 11.75x5@0"],
+      "lastTrained": 2,
+      "reset": 6,
+      "routineRule": "linear",
+      "ease": "hold",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "working0": null,
+          "working1": {
+            "reason": "sessionIncrease",
+            "trend": "up",
+            "weight": 15,
+            "reps": [5, 5],
+            "baseWeight": 13,
+            "baseReps": 7,
+            "repsOff": 2
+          },
+          "working2": {
+            "reason": "sessionTopHit",
+            "trend": "up",
+            "weight": 12.5,
+            "reps": [5, 5],
+            "baseWeight": 11.75,
+            "baseReps": 5
+          },
+          "working3": null
+        },
+        "next": "working2"
+      }
+    },
+    {
+      "name": "mixed 20",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 6,
+            "rest": 180
+          }
+        ],
+        "extensions": [
+          {
+            "type": "extension",
+            "reps": "4-6"
+          },
+          {
+            "type": "drop",
+            "reps": "4-6",
+            "weightChange": "less"
+          },
+          {
+            "type": "drop",
+            "reps": "4-6",
+            "weightChange": "-5",
+            "rir": 1
+          }
+        ],
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "usual",
+        "plates": {
+          "bar": 15,
+          "plates": [20, 10, 5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "cable"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "sets": ["working0 -x3@1"]
+        },
+        {
+          "ago": 6.5,
+          "slot": "a",
+          "sets": ["warmup0 10.25x7", "warmup1 14.5x8", "working0 -x13@2", "working1 -x10"]
+        },
+        {
+          "ago": 9.5,
+          "ease": "hold",
+          "sets": [
+            "warmup0 11.5x4",
+            "warmup1 14.75x2",
+            "working0 -x6",
+            "working1 -x13@0",
+            "working2 -x4@1"
+          ]
+        }
+      ],
+      "today": ["warmup0 10.5x6", "working0 -x6", "working1 -x11", "drop0 20.5x7"],
+      "routineRule": "greyskull",
+      "ease": "hold",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "reps": [8, 8],
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working1": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "reps": [8, 8],
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "extension0": null,
+          "drop0": null,
+          "drop1": null
+        },
+        "next": "drop1"
+      }
+    },
+    {
+      "name": "mixed 21",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 2.5
+          },
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 6,
+            "rest": 120
+          }
+        ],
+        "extensions": [
+          {
+            "type": "myoRep",
+            "reps": "8",
+            "weightChange": "-25%"
+          },
+          {
+            "type": "myoRep",
+            "reps": "8",
+            "weightChange": "-10lb",
+            "rir": 1
+          },
+          {
+            "type": "drop",
+            "reps": "4-6",
+            "weightChange": "+5%"
+          }
+        ],
+        "progression": "none",
+        "restNote": "150 s"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["working0 10.5x3@3", "working1 13.25x10"]
+        }
+      ],
+      "today": ["warmup0 4.5x9", "warmup1 7.5x10", "working0 11.25x20@1.5", "working1 10.75x20@2"],
+      "week": {
+        "previousRir": 3,
+        "isKindSet": true
+      },
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 5,
+            "reps": [5, 5],
+            "factor": 0.5
+          },
+          "warmup1": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 5,
+            "reps": [5, 5],
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "warmupBased",
+            "trend": "steady",
+            "weight": 10,
+            "reps": [6, 8],
+            "factor": 0.75
+          },
+          "working1": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 15,
+            "reps": [10, 10],
+            "baseWeight": 13.25,
+            "baseReps": 10,
+            "repsOff": 0
+          },
+          "myoRep0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 7.5,
+            "reps": [8, 8],
+            "rir": 0,
+            "baseWeight": 10.75,
+            "factor": 0.75
+          },
+          "myoRep1": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 2.5,
+            "reps": [8, 8],
+            "baseWeight": 10.75,
+            "factor": 0.2757
+          },
+          "drop0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 2.5,
+            "reps": [4, 6],
+            "rir": 0,
+            "baseWeight": 10.75,
+            "factor": 0.2442
+          }
+        },
+        "next": "myoRep0"
+      }
+    },
+    {
+      "name": "mixed 22",
+      "exercise": {
+        "name": "Plank",
+        "equipment": ["bodyweight"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rir": 3,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rir": 2,
+            "rest": 180
+          }
+        ],
+        "extensions": [
+          {
+            "type": "myoRep",
+            "reps": "8",
+            "weightChange": "less"
+          },
+          {
+            "type": "drop",
+            "reps": "4-6",
+            "weightChange": "-5",
+            "rir": 1
+          }
+        ],
+        "progression": "none",
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": false
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "single-cable",
+          "leg-press",
+          "machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "plates": {
+            "bar": 15,
+            "plates": [20.41, 11.34, 4.54, 2.27],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          },
+          "stack": {
+            "min": 5,
+            "max": 120,
+            "step": 2.268
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "slot": "a",
+          "sets": ["warmup0 4.5x2", "working0 10.5x10@1", "working1 12.25x20@1"]
+        },
+        {
+          "ago": 6.5,
+          "week": "deload",
+          "slot": "a",
+          "sets": ["working0 11.0x7"]
+        },
+        {
+          "ago": 9.5,
+          "week": "deload",
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 5.25x5", "working0 12.5x3@1.5"]
+        },
+        {
+          "ago": 11.5,
+          "sets": [
+            "warmup0 4.5x10",
+            "warmup1 5.75x7",
+            "warmup2 8.25x10",
+            "working0 12.75x4@3",
+            "working1 10.75x3@2",
+            "drop0 9.0x8"
+          ]
+        },
+        {
+          "ago": 13.5,
+          "week": "intro",
+          "slot": "a",
+          "sets": [
+            "warmup0 4.5x10",
+            "warmup1 5.5x8",
+            "working0 11.25x15@1",
+            "working1 12.0x5@0",
+            "working2 11.25x5"
+          ]
+        }
+      ],
+      "today": ["warmup0 5.0x6", "working0 11.25x8@3", "working1 14.0x10@1.5"],
+      "ease": "hold",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "historyDecrease",
+            "trend": "down",
+            "weight": 7.5,
+            "reps": [15, 20],
+            "baseWeight": 10.5,
+            "baseReps": 10,
+            "repsOff": -5
+          },
+          "working1": {
+            "reason": "sessionDecrease",
+            "trend": "down",
+            "weight": 10,
+            "reps": [15, 20],
+            "baseWeight": 11.25,
+            "baseReps": 8,
+            "repsOff": -7
+          },
+          "myoRep0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 15,
+            "reps": [8, 8],
+            "rir": 0,
+            "baseWeight": 14,
+            "factor": 1
+          },
+          "drop0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 10,
+            "reps": [4, 6],
+            "baseWeight": 14,
+            "factor": 0.7143
+          }
+        },
+        "next": "myoRep0"
+      }
+    },
+    {
+      "name": "mixed 23",
+      "exercise": {
+        "name": "Sled 45 Leg Press",
+        "equipment": ["sled-machine"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 1,
+            "rest": 120
+          }
+        ],
+        "extensions": [
+          {
+            "type": "drop",
+            "reps": "8",
+            "weightChange": "+5%"
+          },
+          {
+            "type": "extension",
+            "reps": "4-6",
+            "weightChange": "-10lb"
+          }
+        ],
+        "progression": "none",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "showPlatesCalculator": true
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "machine",
+          "smith-machine",
+          "hack-squat"
+        ],
+        "weights": {
+          "dumbbells": [5, 7.5, 10, 12.5, 15, 20, 25, 30],
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "plates": {
+            "bar": 15,
+            "plates": [20, 10, 5],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          },
+          "stack": {
+            "min": 5,
+            "max": 120,
+            "step": 2.268
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "sets": ["warmup0 14.25x3", "working0 36.5x8", "drop0 30.75x7"]
+        }
+      ],
+      "today": ["warmup0 16.25x7", "working0 43.0x7@3", "working1 42.25x5@1", "working2 40.0x4@2"],
+      "week": {
+        "previousRir": 2,
+        "isKindSet": false
+      },
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 14.25,
+            "reps": [3, 3],
+            "baseWeight": 14.25,
+            "baseReps": 3,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 30,
+            "reps": [4, 6],
+            "baseWeight": 30,
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 36.5,
+            "reps": [3, 3],
+            "baseWeight": 36.5,
+            "baseReps": 8
+          },
+          "working1": {
+            "reason": "aimHigher",
+            "trend": "steady",
+            "weight": 43,
+            "reps": [3, 3],
+            "baseWeight": 43,
+            "baseReps": 7
+          },
+          "working2": null,
+          "drop0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 40,
+            "reps": [8, 8],
+            "rir": 0,
+            "baseWeight": 42.25,
+            "factor": 1.05
+          },
+          "extension0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 40,
+            "reps": [4, 6],
+            "rir": 0,
+            "baseWeight": 42.25,
+            "factor": 0.8394
+          }
+        },
+        "next": "drop0"
+      }
+    },
+    {
+      "name": "mixed 24",
+      "exercise": {
+        "name": "Dumbbell Press",
+        "equipment": ["dumbbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 4,
+            "reps": "8-10"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 6,
+            "rest": 60
+          }
+        ],
+        "progression": "greyskull",
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "deload",
+          "ease": "hold",
+          "slot": "a",
+          "sets": [
+            "warmup0 15.5x6",
+            "warmup1 21.5x8",
+            "warmup2 26.75x10",
+            "working0 -x3@3",
+            "working1 -x6@1.5"
+          ]
+        },
+        {
+          "ago": 5.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["warmup0 17.25x10", "working0 -x6", "drop0 27.25x9"]
+        },
+        {
+          "ago": 8.5,
+          "sets": ["warmup0 15.0x4", "warmup1 -x9", "warmup2 -x5", "working0 -x8@1.5"]
+        },
+        {
+          "ago": 10.5,
+          "slot": "a",
+          "sets": ["working0 -x6@3", "working1 -x6@2", "drop0 29.75x6"]
+        }
+      ],
+      "lastTrained": 2,
+      "effort": "off",
+      "extra": true,
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [8, 8],
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "repsHold",
+              "reps": 8,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working1": null
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "mixed 25",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 0,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 6,
+            "rest": 180
+          }
+        ],
+        "restNote": "1,5 min"
+      },
+      "settings": {
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "deload",
+          "sets": ["warmup0 26.25x8", "warmup1 35.75x10", "working0 -x12", "working1 -x15@0"]
+        },
+        {
+          "ago": 6.5,
+          "slot": "a",
+          "sets": ["working0 -x13@3", "working1 -x11", "working2 -x3@1"]
+        },
+        {
+          "ago": 9.5,
+          "slot": "a",
+          "sets": ["warmup0 21.75x7", "warmup1 28.75x5", "working0 -x5@3", "working1 -x5"]
+        },
+        {
+          "ago": 10.5,
+          "ease": "hold",
+          "sets": ["warmup0 -x10", "warmup1 30.5x5", "working0 -x10@2"]
+        }
+      ],
+      "today": ["warmup0 -x3", "warmup1 30.75x8", "working0 -x10@2", "working1 -x15@2"],
+      "routineRule": "double",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "warmup4": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [5, 5],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsUp",
+              "reps": 5,
+              "reached": 4,
+              "misses": 0
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [5, 5],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsUp",
+              "reps": 5,
+              "reached": 4,
+              "misses": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mixed 26",
+      "exercise": {
+        "name": "Lever Hack Squat",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "15-20",
+            "rest": 120
+          }
+        ],
+        "progression": "time",
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true,
+        "plates": {
+          "bar": 0,
+          "plates": [20.41, 11.34, 4.54, 2.27],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "barbell",
+          "kettlebell",
+          "leg-press",
+          "cable",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "kettlebells": [8, 12, 16, 20, 24, 32],
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ]
+        }
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "slot": "b",
+          "sets": ["working0 -x12", "working1 8.25x7", "drop0 5.0x8"]
+        },
+        {
+          "ago": 4.5,
+          "ease": "hold",
+          "sets": [
+            "warmup0 3.5x10",
+            "warmup1 4.0x9",
+            "working0 6.5x15@3",
+            "working1 7.75x3@3",
+            "working2 7.75x3@1"
+          ]
+        },
+        {
+          "ago": 8.5,
+          "week": "deload",
+          "slot": "b",
+          "sets": ["warmup0 3.25x10", "warmup1 4.5x10", "working0 7.5x8", "working1 7.75x3@3"]
+        }
+      ],
+      "today": ["warmup0 2.75x5", "warmup1 3.75x9", "working0 7.0x12@3", "working1 8.5x15@1"],
+      "lastTrained": 11,
+      "routineRule": "double",
+      "extra": true,
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "working0": null,
+          "working1": {
+            "reason": "sessionDecrease",
+            "trend": "down",
+            "weight": 6,
+            "reps": [15, 20],
+            "baseWeight": 7,
+            "baseReps": 12,
+            "repsOff": -3
+          },
+          "working2": {
+            "reason": "sessionCarry",
+            "trend": "up",
+            "weight": 8.5,
+            "reps": [15, 20],
+            "baseWeight": 7.75,
+            "baseReps": 15
+          },
+          "working3": {
+            "reason": "aimHigher",
+            "trend": "steady",
+            "weight": 8.5,
+            "reps": [20, 20],
+            "baseWeight": 8.5,
+            "baseReps": 15
+          },
+          "working4": null
+        },
+        "next": "working2",
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 27",
+      "exercise": {
+        "name": "Lever Hack Squat",
+        "equipment": ["machine"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 3
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "5"
+          }
+        ],
+        "progression": "linear",
+        "restNote": "1,5 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "coarse",
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 23.75x9", "working0 61.5x9@0"]
+        },
+        {
+          "ago": 4.5,
+          "ease": "lighter",
+          "sets": [
+            "warmup0 25.0x10",
+            "warmup1 37.0x10",
+            "working0 63.25x6@0",
+            "working1 59.75x15@0"
+          ]
+        }
+      ],
+      "reset": 6,
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 24.948,
+            "reps": [9, 9],
+            "baseWeight": 23.75,
+            "baseReps": 9,
+            "factor": 1.0326
+          },
+          "warmup1": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 40.823,
+            "reps": [4, 6],
+            "factor": 0.65
+          },
+          "warmup2": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 54.431,
+            "reps": [3, 4],
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 63.503,
+            "reps": [5, 5],
+            "baseWeight": 61.5,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 63.503,
+              "baseWeight": 61.5,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "mixed 28",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 3,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rest": 60
+          }
+        ],
+        "progression": "double",
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "week": "intro",
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 28.0x7", "working0 70.25x10", "working1 93.25x13@2"]
+        },
+        {
+          "ago": 4.5,
+          "sets": [
+            "warmup0 32.25x8",
+            "warmup1 38.25x3",
+            "warmup2 -x9",
+            "working0 76.5x11",
+            "working1 -x12@1"
+          ]
+        },
+        {
+          "ago": 8.5,
+          "week": "deload",
+          "slot": "a",
+          "sets": [
+            "warmup0 32.5x2",
+            "warmup1 48.75x10",
+            "warmup2 59.5x4",
+            "working0 81.75x6",
+            "working1 86.75x15@2"
+          ]
+        },
+        {
+          "ago": 11.5,
+          "week": "intro",
+          "slot": "a",
+          "sets": [
+            "warmup0 33.25x10",
+            "warmup1 48.75x9",
+            "warmup2 61.0x10",
+            "working0 83.0x12@1",
+            "working1 75.5x10",
+            "working2 78.25x12@0"
+          ]
+        }
+      ],
+      "today": ["warmup0 29.5x6", "warmup1 36.5x6", "working0 84.5x10", "working1 81.25x3@1"],
+      "lastTrained": 11,
+      "ease": "lighter",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 31,
+            "reps": [7, 7],
+            "baseWeight": 28,
+            "baseReps": 7,
+            "factor": 1.1246
+          },
+          "warmup1": null,
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 79,
+            "reps": [3, 3],
+            "baseWeight": 83,
+            "baseReps": 12,
+            "factor": 0.9518
+          },
+          "working1": {
+            "reason": "aimHigher",
+            "trend": "steady",
+            "weight": 84.5,
+            "reps": [3, 3],
+            "baseWeight": 84.5,
+            "baseReps": 10
+          },
+          "working2": {
+            "reason": "sessionCarry",
+            "trend": "up",
+            "weight": 81.25,
+            "reps": [3, 3],
+            "baseWeight": 78.25,
+            "baseReps": 3
+          },
+          "working3": {
+            "reason": "aimHigher",
+            "trend": "steady",
+            "weight": 81.25,
+            "reps": [3, 3],
+            "baseWeight": 81.25,
+            "baseReps": 3
+          }
+        },
+        "next": "working2",
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 29",
+      "exercise": {
+        "name": "Double Kettlebell Press",
+        "equipment": ["kettlebell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 2.5,
+            "rest": 120
+          }
+        ],
+        "progression": "greyskull"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": false
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "kettlebell",
+          "leg-press",
+          "cable",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "week": "intro",
+          "ease": "lighter",
+          "sets": ["warmup0 44.75x5", "working0 86.5x20@1.5"]
+        },
+        {
+          "ago": 5.5,
+          "week": "intro",
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["working0 95.25x8@2", "working1 93.25x4"]
+        },
+        {
+          "ago": 7.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 34.25x6", "warmup1 46.5x2", "warmup2 57.5x10", "working0 88.75x20"]
+        }
+      ],
+      "today": ["warmup0 35.0x6", "working0 97.0x8@1.5", "working1 89.5x7@1"],
+      "ease": "hold",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 88.75,
+            "reps": [8, 10],
+            "baseWeight": 88.75,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "doubleUp",
+              "weight": 91,
+              "baseWeight": 88.75,
+              "reached": 20,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": null
+        }
+      }
+    },
+    {
+      "name": "mixed 30",
+      "exercise": {
+        "name": "Plank",
+        "equipment": ["bodyweight"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 4
+          }
+        ],
+        "restNote": "60-90 s"
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "slot": "a",
+          "sets": ["working0 -x15"]
+        },
+        {
+          "ago": 4.5,
+          "slot": "a",
+          "sets": ["warmup0 23.5x10", "warmup1 30.25x9", "working0 -x7@0"]
+        }
+      ],
+      "today": [
+        "warmup0 22.0x2",
+        "warmup1 26.0x9",
+        "working0 -x5@2",
+        "working1 -x8@3",
+        "drop0 32.5x6"
+      ],
+      "lastTrained": 11,
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "warmup4": null,
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "reps": [7, 7],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsUp",
+              "reps": 8,
+              "reached": 7,
+              "misses": 0
+            }
+          },
+          "working1": null,
+          "drop0": null
+        },
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 31",
+      "exercise": {
+        "name": "Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 3,
+            "reps": "8-10"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 1
+          }
+        ],
+        "progression": "double",
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "showPlatesCalculator": false,
+        "plates": {
+          "bar": 20,
+          "plates": [20, 10, 5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell-handles",
+          "barbell",
+          "single-cable",
+          "cable",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "kettlebells": [8, 12, 16, 20, 24, 32],
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "stack": {
+            "min": 2.5,
+            "max": 80,
+            "step": 7.5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "deload",
+          "slot": "a",
+          "sets": ["working0 8.5x10"]
+        },
+        {
+          "ago": 5.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["working0 6.25x11@1.5", "drop0 -x5"]
+        },
+        {
+          "ago": 8.5,
+          "slot": "a",
+          "sets": ["working0 -x13@2"]
+        }
+      ],
+      "today": ["warmup0 -x8", "working0 8.0x7@1"],
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 20,
+            "reps": [8, 10],
+            "factor": 0.45
+          },
+          "warmup1": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 20,
+            "reps": [8, 10],
+            "factor": 0.65
+          },
+          "warmup2": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 20,
+            "reps": [8, 10],
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 20,
+            "reps": [8, 8],
+            "baseWeight": 6.25,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 20,
+              "baseWeight": 6.25,
+              "reps": 8,
+              "reached": 10,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "mixed 32",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 1
+          }
+        ],
+        "extensions": [
+          {
+            "type": "hold",
+            "reps": "4-6",
+            "weightChange": "less"
+          },
+          {
+            "type": "extension",
+            "reps": "4-6",
+            "weightChange": "less"
+          },
+          {
+            "type": "hold",
+            "weightChange": "less",
+            "rir": 1
+          }
+        ],
+        "progression": "greyskull",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "coarse",
+        "plates": {
+          "bar": 15,
+          "plates": [20, 10, 5, 2.5, 1, 0.5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "machine",
+          "pull-up-bar",
+          "hack-squat"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "slot": "a",
+          "sets": ["warmup0 48.25x8", "working0 156.0x15@0", "working1 123.0x10"]
+        }
+      ],
+      "today": ["working0 117.0x10", "working1 -x4"],
+      "reset": 6,
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 160,
+            "reps": [3, 3],
+            "baseWeight": 156,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "doubleUp",
+              "weight": 160,
+              "baseWeight": 156,
+              "reached": 15,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": null,
+          "hold0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 117.5,
+            "reps": [4, 6],
+            "rir": 0,
+            "baseWeight": 117,
+            "factor": 1
+          },
+          "extension0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 117.5,
+            "reps": [4, 6],
+            "rir": 0,
+            "baseWeight": 117,
+            "factor": 1.0043
+          },
+          "hold1": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 117.5,
+            "baseWeight": 117,
+            "factor": 1.0043
+          }
+        },
+        "next": "hold0"
+      }
+    },
+    {
+      "name": "mixed 33",
+      "exercise": {
+        "name": "Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "10-12",
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "10-12",
+            "rir": 1
+          },
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 2.5
+          }
+        ],
+        "extensions": [
+          {
+            "type": "myoRep",
+            "reps": "4-6"
+          }
+        ]
+      },
+      "settings": {
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "sets": [
+            "working0 -x12",
+            "working1 11.75x10",
+            "working2 12.5x6",
+            "working3 10.75x20@2",
+            "drop0 7.75x7"
+          ]
+        },
+        {
+          "ago": 4.5,
+          "sets": [
+            "warmup0 4.0x7",
+            "warmup1 7.25x9",
+            "warmup2 8.0x10",
+            "working0 13.25x6",
+            "working1 10.5x10@2"
+          ]
+        },
+        {
+          "ago": 8.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["warmup0 4.25x7", "warmup1 6.75x10", "working0 12.25x20@0", "working1 -x3@1.5"]
+        },
+        {
+          "ago": 10.5,
+          "slot": "a",
+          "sets": ["working0 11.25x9@1.5", "working1 12.0x4", "working2 11.5x6@1"]
+        }
+      ],
+      "today": ["warmup0 4.25x8", "working0 10.5x15@1", "working1 9.25x10@3", "drop0 7.25x6"],
+      "week": {
+        "previousRir": 1,
+        "isKindSet": false
+      },
+      "lastTrained": 9,
+      "routineRule": "linear",
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 11,
+            "reps": [10, 12],
+            "baseWeight": 12,
+            "factor": 0.9167,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 12,
+              "baseWeight": 12,
+              "reached": 10,
+              "misses": 1,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 12,
+            "reps": [10, 12],
+            "baseWeight": 12,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 12,
+              "baseWeight": 12,
+              "reached": 10,
+              "misses": 1,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 12,
+            "reps": [10, 10],
+            "baseWeight": 12,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 12,
+              "baseWeight": 12,
+              "reached": 10,
+              "misses": 1,
+              "missLimit": 3
+            }
+          },
+          "drop0": null,
+          "myoRep0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 12,
+            "reps": [4, 6],
+            "rir": 0,
+            "baseWeight": 12,
+            "factor": 1
+          }
+        },
+        "next": "myoRep0"
+      }
+    },
+    {
+      "name": "mixed 34",
+      "exercise": {
+        "name": "Smith Squat",
+        "equipment": ["smith-machine"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 1,
+            "rest": 60
+          }
+        ],
+        "extensions": [
+          {
+            "type": "myoRep",
+            "reps": "8",
+            "weightChange": "-5",
+            "rir": 1
+          }
+        ],
+        "progression": "greyskull",
+        "restNote": "150 s"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": false
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "single-cable",
+          "machine",
+          "smith-machine",
+          "hack-squat"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "intro",
+          "slot": "a",
+          "sets": ["warmup0 14.0x9", "warmup1 22.0x7", "working0 -x5@1"]
+        },
+        {
+          "ago": 5.5,
+          "slot": "a",
+          "sets": ["warmup0 16.25x8", "warmup1 19.0x7", "working0 -x15@1", "working1 -x15"]
+        }
+      ],
+      "today": ["warmup0 16.0x9", "working0 -x5@3"],
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "warmup4": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [4, 4],
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "repsUp",
+              "reps": 4,
+              "reached": 3,
+              "misses": 0
+            }
+          },
+          "myoRep0": null
+        },
+        "next": "myoRep0"
+      }
+    },
+    {
+      "name": "mixed 35",
+      "exercise": {
+        "name": "Sled 45 Leg Press",
+        "equipment": ["sled-machine"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 6,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 1
+          },
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 6,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 6,
+            "rest": 120
+          }
+        ],
+        "progression": "linear"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": true,
+        "plates": {
+          "bar": 20,
+          "plates": [20, 10, 5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "ease": "lighter",
+          "slot": "b",
+          "sets": [
+            "warmup0 23.0x9",
+            "warmup1 35.25x4",
+            "working0 63.0x9@3",
+            "working1 56.5x7",
+            "working2 61.5x3",
+            "working3 61.5x7"
+          ]
+        },
+        {
+          "ago": 6.5,
+          "slot": "a",
+          "sets": ["warmup0 27.0x4", "working0 51.25x6", "working1 67.5x6@1.5"]
+        },
+        {
+          "ago": 9.5,
+          "slot": "a",
+          "sets": ["working0 52.5x20@0", "working1 59.75x6@2"]
+        },
+        {
+          "ago": 11.5,
+          "slot": "a",
+          "sets": ["warmup0 19.75x7", "warmup1 27.25x3", "warmup2 45.75x5", "working0 50.75x7@0"]
+        }
+      ],
+      "today": ["warmup0 26.0x8", "working0 60.0x11@0"],
+      "lastTrained": 2,
+      "routineRule": "greyskull",
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 31.7515,
+            "reps": [4, 4],
+            "baseWeight": 27,
+            "baseReps": 4,
+            "factor": 1.1948
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 24.9476,
+            "reps": [3, 3],
+            "baseWeight": 31.7515,
+            "baseReps": 3,
+            "factor": 1.2066
+          },
+          "warmup2": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 45.3593,
+            "reps": [5, 5],
+            "baseWeight": 54.4311,
+            "baseReps": 5,
+            "factor": 1.2066
+          },
+          "warmup3": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 24.9476,
+            "reps": [2, 4],
+            "baseWeight": 31.7515,
+            "factor": 0.85
+          },
+          "warmup4": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 24.9476,
+            "reps": [2, 4],
+            "baseWeight": 31.7515,
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 61.235,
+            "reps": [8, 10],
+            "baseWeight": 67.5,
+            "rule": {
+              "rule": "linear",
+              "outcome": "reset",
+              "weight": 61.235,
+              "baseWeight": 67.5,
+              "reached": 8,
+              "misses": 3,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 61.235,
+            "reps": [8, 10],
+            "baseWeight": 67.5,
+            "rule": {
+              "rule": "linear",
+              "outcome": "reset",
+              "weight": 61.235,
+              "baseWeight": 67.5,
+              "reached": 8,
+              "misses": 3,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 61.235,
+            "reps": [8, 10],
+            "baseWeight": 67.5,
+            "rule": {
+              "rule": "linear",
+              "outcome": "reset",
+              "weight": 61.235,
+              "baseWeight": 67.5,
+              "reached": 8,
+              "misses": 3,
+              "missLimit": 3
+            }
+          },
+          "working3": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 61.235,
+            "reps": [10, 10],
+            "baseWeight": 67.5,
+            "rule": {
+              "rule": "linear",
+              "outcome": "reset",
+              "weight": 61.235,
+              "baseWeight": 67.5,
+              "reached": 8,
+              "misses": 3,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working1"
+      }
+    },
+    {
+      "name": "mixed 36",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "10-12",
+            "rir": 1,
+            "rest": 120
+          }
+        ],
+        "progression": "linear",
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "barbell",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "stack": {
+            "min": 2.5,
+            "max": 80,
+            "step": 7.5
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["working0 84.0x12@0"]
+        },
+        {
+          "ago": 6.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["warmup0 28.5x5", "warmup1 38.0x9", "working0 83.0x8@1.5", "working1 72.0x9@0"]
+        },
+        {
+          "ago": 9.5,
+          "slot": "a",
+          "sets": ["working0 68.5x10"]
+        }
+      ],
+      "today": ["working0 76.0x10@1"],
+      "lastTrained": 15,
+      "routineRule": "double",
+      "ease": "hold",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 25,
+            "reps": [5, 5],
+            "baseWeight": 28.5,
+            "baseReps": 5,
+            "factor": 0.8253
+          },
+          "warmup1": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 32.5,
+            "reps": [9, 9],
+            "baseWeight": 38,
+            "baseReps": 9,
+            "factor": 0.8253
+          },
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 68.5,
+            "reps": [10, 12],
+            "baseWeight": 68.5,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 70,
+              "baseWeight": 68.5,
+              "reached": 10,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "breakDays": 15
+      }
+    },
+    {
+      "name": "mixed 37",
+      "exercise": {
+        "name": "Double Kettlebell Press",
+        "equipment": ["kettlebell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2,
+            "reps": "8-10"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "5"
+          }
+        ],
+        "progression": "greyskull",
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true,
+        "plates": {
+          "bar": 0,
+          "plates": [20, 10, 5, 2.5, 1, 0.5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 9.25x6", "warmup1 10.75x4", "working0 20.75x6@1.5"]
+        },
+        {
+          "ago": 4.5,
+          "slot": "a",
+          "sets": ["working0 18.25x20@2"]
+        }
+      ],
+      "today": ["warmup0 7.25x2", "working0 19.75x10@0"],
+      "lastTrained": 11,
+      "routineRule": "double",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 9.072,
+            "reps": [6, 6],
+            "baseWeight": 9.25,
+            "baseReps": 6,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 7.938,
+            "reps": [4, 4],
+            "baseWeight": 10.206,
+            "baseReps": 4,
+            "factor": 1
+          },
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 20.75,
+            "reps": [5, 5],
+            "baseWeight": 20.75,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "up",
+              "weight": 21.546,
+              "baseWeight": 20.75,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 1
+            }
+          }
+        },
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 38",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rest": 60
+          }
+        ],
+        "extensions": [
+          {
+            "type": "hold",
+            "reps": "4-6",
+            "weightChange": "+5%"
+          },
+          {
+            "type": "drop",
+            "weightChange": "-25%"
+          }
+        ],
+        "progression": "greyskull"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "sets": ["warmup0 26.75x9", "working0 -x15", "working1 -x12@3"]
+        }
+      ],
+      "today": ["working0 -x10", "working1 -x3@2"],
+      "lastTrained": 40,
+      "extra": true,
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "reps": [3, 3],
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "repsUp",
+              "reps": 4,
+              "reached": 3,
+              "misses": 0
+            }
+          },
+          "working1": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "reps": [3, 3],
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "repsUp",
+              "reps": 4,
+              "reached": 3,
+              "misses": 0
+            }
+          },
+          "working2": null,
+          "hold0": null,
+          "drop0": null
+        },
+        "next": "working2",
+        "breakDays": 40
+      }
+    },
+    {
+      "name": "mixed 39",
+      "exercise": {
+        "name": "Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 4,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 3,
+            "rest": 180
+          }
+        ],
+        "extensions": [
+          {
+            "type": "drop",
+            "reps": "8",
+            "weightChange": "less"
+          },
+          {
+            "type": "extension",
+            "reps": "8",
+            "weightChange": "-25%",
+            "rir": 1
+          }
+        ],
+        "progression": "linear",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "suggestedWeightStep": "fine"
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "barbell",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "machine",
+          "smith-machine",
+          "hack-squat"
+        ],
+        "weights": {
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "stack": {
+            "min": 5,
+            "max": 120,
+            "step": 2.268
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "slot": "b",
+          "sets": ["warmup0 24.0x7", "warmup1 35.75x10", "working0 64.5x8@2", "drop0 40.75x5"]
+        }
+      ],
+      "today": ["warmup0 26.75x6", "warmup1 35.5x7", "working0 -x10", "working1 63.75x15"],
+      "week": {
+        "previousRir": 0,
+        "isKindSet": true
+      },
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 24,
+            "reps": [7, 7],
+            "baseWeight": 24,
+            "baseReps": 7,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 40,
+            "reps": [10, 10],
+            "baseWeight": 36,
+            "baseReps": 10,
+            "factor": 1
+          },
+          "warmup2": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 38.5,
+            "reps": [5, 5],
+            "factor": 0.75
+          },
+          "warmup3": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 44,
+            "reps": [5, 5],
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 64.5,
+            "reps": [8, 12],
+            "baseWeight": 64.5,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 65,
+              "baseWeight": 64.5,
+              "reached": 8,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": null,
+          "drop0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 48.5,
+            "reps": [8, 8],
+            "rir": 0,
+            "baseWeight": 64.5,
+            "factor": 0.75
+          },
+          "extension0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 36.5,
+            "reps": [8, 8],
+            "baseWeight": 64.5,
+            "factor": 0.564
+          }
+        },
+        "next": "drop0"
+      }
+    },
+    {
+      "name": "mixed 40",
+      "exercise": {
+        "name": "Bench Press",
+        "equipment": ["barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 0,
+            "rest": 60
+          }
+        ],
+        "extensions": [
+          {
+            "type": "partial",
+            "reps": "8",
+            "weightChange": "less"
+          },
+          {
+            "type": "drop",
+            "reps": "8",
+            "weightChange": "-5"
+          },
+          {
+            "type": "extension",
+            "reps": "4-6",
+            "weightChange": "+5%"
+          }
+        ],
+        "progression": "greyskull",
+        "restNote": "1,5 min"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "coarse",
+        "showPlatesCalculator": true,
+        "plates": {
+          "bar": 15,
+          "plates": [20, 10, 5, 2.5, 1, 0.5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "sets": ["warmup0 33.25x7", "working0 94.75x6@1.5", "working1 93.25x15@1.5"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 97.5,
+            "reps": [3, 3],
+            "baseWeight": 94.75,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "up",
+              "weight": 97.5,
+              "baseWeight": 94.75,
+              "reached": 3,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "partial0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 97.5,
+            "reps": [8, 8],
+            "rir": 0,
+            "baseWeight": 97.5,
+            "factor": 1
+          },
+          "drop0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 92.5,
+            "reps": [8, 8],
+            "rir": 0,
+            "baseWeight": 97.5,
+            "factor": 0.9487
+          },
+          "extension0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 97.5,
+            "reps": [4, 6],
+            "rir": 0,
+            "baseWeight": 97.5,
+            "factor": 0.9962
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "mixed 41",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 3
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rest": 120
+          }
+        ],
+        "progression": "linear",
+        "restNote": "150 s"
+      },
+      "settings": {
+        "suggestedWeightStep": "usual",
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "slot": "a",
+          "sets": ["warmup0 31.5x2", "working0 -x15@0", "drop0 53.5x6"]
+        }
+      ],
+      "today": ["warmup0 31.0x10", "warmup1 43.25x5", "working0 -x20@2", "working1 -x3@2"],
+      "lastTrained": 2,
+      "routineRule": "linear",
+      "ease": "hold",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "reps": [8, 8],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working1": null
+        }
+      }
+    },
+    {
+      "name": "mixed 42",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2,
+            "reps": "8-10"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 1,
+            "rest": 120
+          }
+        ],
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "coarse",
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "week": "deload",
+          "sets": ["warmup0 26.25x7", "warmup1 35.0x10", "working0 53.75x9@0"]
+        },
+        {
+          "ago": 5.5,
+          "slot": "a",
+          "sets": ["warmup0 23.5x6", "working0 52.75x12"]
+        },
+        {
+          "ago": 9.5,
+          "slot": "a",
+          "sets": [
+            "warmup0 20.75x6",
+            "warmup1 32.5x5",
+            "working0 61.25x12@1",
+            "working1 52.0x5@1.5"
+          ]
+        }
+      ],
+      "today": ["warmup0 24.0x5", "warmup1 37.0x5", "working0 64.5x9@1"],
+      "lastTrained": 11,
+      "routineRule": "greyskull",
+      "effort": "off",
+      "extra": true,
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 22.5,
+            "reps": [6, 6],
+            "baseWeight": 23.5,
+            "baseReps": 6,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 27.5,
+            "reps": [5, 5],
+            "baseWeight": 32.5,
+            "baseReps": 5,
+            "factor": 0.8612
+          },
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 52.75,
+            "reps": [8, 12],
+            "baseWeight": 52.75,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "doubleUp",
+              "weight": 57.5,
+              "baseWeight": 52.75,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": null
+        },
+        "next": "working1",
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 43",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2,
+            "reps": "8-10"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 1,
+            "rest": 120
+          }
+        ],
+        "progression": "double",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "showPlatesCalculator": false,
+        "plates": {
+          "bar": 20,
+          "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "slot": "a",
+          "sets": ["warmup0 21.75x10", "warmup1 -x4", "warmup2 47.0x2", "working0 60.0x20@1.5"]
+        },
+        {
+          "ago": 5.5,
+          "sets": ["warmup0 23.0x3", "warmup1 29.75x9", "warmup2 39.75x2", "working0 65.75x15@2"]
+        },
+        {
+          "ago": 7.5,
+          "slot": "b",
+          "sets": ["working0 61.0x6@3"]
+        },
+        {
+          "ago": 10.5,
+          "week": "deload",
+          "sets": [
+            "warmup0 26.0x7",
+            "warmup1 -x9",
+            "warmup2 36.0x7",
+            "working0 56.5x4@1.5",
+            "working1 59.75x9"
+          ]
+        },
+        {
+          "ago": 13.5,
+          "week": "intro",
+          "sets": ["warmup0 25.25x2", "working0 59.5x4@1.5", "working1 58.0x3"]
+        }
+      ],
+      "today": ["warmup0 23.25x8", "working0 65.5x11@1"],
+      "lastTrained": 15,
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 21.75,
+            "reps": [10, 10],
+            "baseWeight": 21.75,
+            "baseReps": 10,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 43.0913,
+            "reps": [8, 10],
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 61.235,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 10,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "breakDays": 15
+      }
+    },
+    {
+      "name": "mixed 44",
+      "exercise": {
+        "name": "Double Kettlebell Press",
+        "equipment": ["kettlebell"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 4,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 1,
+            "rest": 120
+          }
+        ],
+        "progression": "double",
+        "restNote": "2-3 min"
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "week": "deload",
+          "ease": "hold",
+          "slot": "b",
+          "sets": ["warmup0 5.0x3", "warmup1 7.5x7", "working0 -x12@0", "working1 -x20@2"]
+        },
+        {
+          "ago": 6.5,
+          "ease": "hold",
+          "sets": ["warmup0 4.5x3", "working0 -x7@0", "working1 -x3@2"]
+        },
+        {
+          "ago": 7.5,
+          "slot": "a",
+          "sets": ["working0 -x9@0"]
+        },
+        {
+          "ago": 11.5,
+          "sets": ["warmup0 4.25x6", "warmup1 5.75x8", "working0 -x4@2", "working1 -x4"]
+        }
+      ],
+      "lastTrained": 15,
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "warmup2": null,
+          "warmup3": null,
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "reps": [8, 8],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          }
+        },
+        "next": "warmup0",
+        "breakDays": 15
+      }
+    },
+    {
+      "name": "mixed 45",
+      "exercise": {
+        "name": "Old Lift",
+        "equipment": []
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2,
+            "reps": "5"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 2.5,
+            "rest": 120
+          }
+        ],
+        "extensions": [
+          {
+            "type": "hold",
+            "reps": "4-6",
+            "weightChange": "-5",
+            "rir": 1
+          },
+          {
+            "type": "hold",
+            "weightChange": "-5"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": true
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "dumbbells": [5, 7.5, 10, 12.5, 15, 20, 25, 30],
+          "plates": {
+            "bar": 20,
+            "plates": [20, 10, 5, 2.5, 1, 0.5],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "intro",
+          "sets": [
+            "warmup0 27.25x6",
+            "warmup1 29.5x8",
+            "warmup2 46.0x8",
+            "working0 63.75x3@3",
+            "working1 56.0x3"
+          ]
+        },
+        {
+          "ago": 6.5,
+          "sets": ["warmup0 24.25x7", "working0 -x20"]
+        }
+      ],
+      "routineRule": "linear",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [9, 9],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "hold0": null,
+          "hold1": null
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "mixed 46",
+      "exercise": {
+        "name": "EZ Bar Curl",
+        "equipment": ["ez-bar", "barbell"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rir": 3,
+            "rest": 120
+          }
+        ],
+        "extensions": [
+          {
+            "type": "hold",
+            "weightChange": "-5"
+          }
+        ],
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "showPlatesCalculator": true,
+        "plates": {
+          "bar": 15,
+          "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "barbell",
+          "kettlebell",
+          "single-cable",
+          "leg-press",
+          "cable",
+          "smith-machine",
+          "pull-up-bar"
+        ]
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": [
+            "warmup0 23.5x2",
+            "warmup1 36.0x9",
+            "warmup2 47.5x10",
+            "working0 63.0x15@1.5",
+            "working1 61.0x11@1"
+          ]
+        },
+        {
+          "ago": 4.5,
+          "slot": "a",
+          "sets": ["warmup0 20.5x3", "warmup1 29.75x2", "warmup2 40.25x3", "working0 56.75x8@0"]
+        },
+        {
+          "ago": 8.5,
+          "slot": "a",
+          "sets": ["warmup0 23.0x3", "warmup1 28.5x9", "working0 65.75x10", "working1 49.25x8@0"]
+        }
+      ],
+      "today": ["working0 66.0x5", "working1 64.75x10@3"],
+      "lastTrained": 11,
+      "routineRule": "greyskull",
+      "ease": "lighter",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 55,
+            "reps": [8, 12],
+            "baseWeight": 56.75,
+            "factor": 0.9692,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "up",
+              "weight": 60,
+              "baseWeight": 56.75,
+              "reached": 8,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": null,
+          "hold0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 60,
+            "baseWeight": 66,
+            "factor": 0.9242
+          }
+        },
+        "next": "hold0",
+        "breakDays": 11
+      }
+    },
+    {
+      "name": "mixed 47",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "5",
+            "rir": 1,
+            "rest": 120
+          },
+          {
+            "x": 1,
+            "reps": "8-12",
+            "rest": 180
+          }
+        ],
+        "extensions": [
+          {
+            "type": "drop",
+            "reps": "4-6"
+          },
+          {
+            "type": "drop",
+            "reps": "4-6",
+            "weightChange": "less",
+            "rir": 1
+          }
+        ],
+        "progression": "greyskull",
+        "restNote": "0.5-1 min"
+      },
+      "settings": {
+        "weightUnit": "lb"
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "sets": ["warmup0 35.25x6", "warmup1 46.75x7", "working0 89.75x12@1.5"]
+        }
+      ],
+      "lastTrained": 2,
+      "routineRule": "linear",
+      "ease": "lighter",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 34.0195,
+            "reps": [6, 6],
+            "baseWeight": 35.25,
+            "baseReps": 6,
+            "factor": 0.9603
+          },
+          "warmup1": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 45.3593,
+            "reps": [7, 7],
+            "baseWeight": 46.75,
+            "baseReps": 7,
+            "factor": 0.9603
+          },
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 86.1827,
+            "reps": [5, 5],
+            "baseWeight": 89.75,
+            "factor": 0.9603,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "hold",
+              "weight": 89.75,
+              "baseWeight": 89.75,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 86.1827,
+            "reps": [8, 12],
+            "baseWeight": 89.75,
+            "factor": 0.9603,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "hold",
+              "weight": 89.75,
+              "baseWeight": 89.75,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "drop0": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 65.771,
+            "reps": [4, 6],
+            "baseWeight": 86.1827,
+            "factor": 0.75
+          },
+          "drop1": {
+            "reason": "derived",
+            "trend": "steady",
+            "weight": 45.3593,
+            "reps": [4, 6],
+            "baseWeight": 86.1827,
+            "factor": 0.5132
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "mixed 48",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "8-10",
+            "rir": 2
+          }
+        ],
+        "extensions": [
+          {
+            "type": "extension",
+            "weightChange": "-10lb"
+          },
+          {
+            "type": "extension",
+            "reps": "8",
+            "weightChange": "-25%",
+            "rir": 1
+          }
+        ],
+        "progression": "double",
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "coarse",
+        "showPlatesCalculator": false,
+        "plates": {
+          "bar": 20,
+          "plates": [20, 10, 5, 2.5, 1, 0.5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "slot": "a",
+          "sets": ["working0 -x13@2", "working1 -x15"]
+        },
+        {
+          "ago": 5.5,
+          "slot": "a",
+          "sets": ["warmup0 11.5x8", "working0 -x9", "working1 -x10@3", "drop0 19.25x7"]
+        },
+        {
+          "ago": 7.5,
+          "sets": ["warmup0 11.5x2", "working0 -x11", "working1 -x12@0"]
+        },
+        {
+          "ago": 10.5,
+          "slot": "a",
+          "sets": ["working0 -x13@1", "working1 -x13@1.5"]
+        }
+      ],
+      "today": ["working0 -x11@2"],
+      "lastTrained": 2,
+      "routineRule": "linear",
+      "ease": "hold",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "reps": [10, 10],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsUp",
+              "reps": 11,
+              "reached": 10,
+              "misses": 0
+            }
+          },
+          "extension0": null,
+          "extension1": null
+        },
+        "next": "extension0"
+      }
+    },
+    {
+      "name": "mixed 49",
+      "exercise": {
+        "name": "Sled 45 Leg Press",
+        "equipment": ["sled-machine"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 1,
+            "rest": 60
+          }
+        ],
+        "progression": "double"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": true,
+        "plates": {
+          "bar": 15,
+          "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "slot": "a",
+          "sets": ["warmup0 41.5x5", "working0 112.75x15@1", "working1 104.5x15@1"]
+        },
+        {
+          "ago": 6.5,
+          "slot": "a",
+          "sets": ["working0 101.0x11@0", "working1 100.5x6@2", "drop0 76.75x6"]
+        },
+        {
+          "ago": 8.5,
+          "slot": "a",
+          "sets": ["warmup0 40.25x8", "working0 82.5x11@3"]
+        }
+      ],
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 112.75,
+            "reps": [10, 10],
+            "baseWeight": 112.75,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 113.398,
+              "baseWeight": 112.75,
+              "reps": 10,
+              "reached": 10,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "mixed 50",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 3
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 180
+          },
+          {
+            "x": 1,
+            "reps": "3",
+            "rir": 2,
+            "rest": 60
+          }
+        ]
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "fine",
+        "showPlatesCalculator": false,
+        "plates": {
+          "bar": 20,
+          "plates": [20, 10, 5, 2.5, 1, 0.5],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "barbell",
+          "kettlebell",
+          "cable",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "dumbbells": [10, 14, 18, 24, 30, 40, 60],
+          "plates": {
+            "bar": 20,
+            "plates": [20, 10, 5, 2.5, 1, 0.5],
+            "dumbbell": 2.5,
+            "otherBar": 10
+          },
+          "stack": {
+            "min": 5,
+            "max": 120,
+            "step": 2.268
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "sets": ["warmup0 12.25x6", "working0 -x10", "working1 29.5x11@2", "drop0 17.25x5"]
+        },
+        {
+          "ago": 5.5,
+          "week": "intro",
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 10.0x2", "warmup1 15.5x6", "working0 25.25x9", "working1 23.75x6@1.5"]
+        },
+        {
+          "ago": 8.5,
+          "week": "intro",
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["warmup0 9.0x7", "working0 25.5x10", "drop0 18.25x6"]
+        },
+        {
+          "ago": 10.5,
+          "slot": "a",
+          "sets": [
+            "warmup0 11.25x9",
+            "warmup1 12.0x8",
+            "working0 27.75x11@1.5",
+            "working1 27.75x3@1"
+          ]
+        },
+        {
+          "ago": 15.5,
+          "week": "deload",
+          "slot": "a",
+          "sets": ["warmup0 10.5x9", "working0 28.0x20", "working1 22.25x7@1", "working2 23.0x3@1"]
+        }
+      ],
+      "week": {
+        "isKindSet": false
+      },
+      "routineRule": "greyskull",
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 11.804,
+            "reps": [9, 9],
+            "baseWeight": 11.25,
+            "baseReps": 9,
+            "factor": 1
+          },
+          "warmup1": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 11.804,
+            "reps": [8, 8],
+            "baseWeight": 12,
+            "baseReps": 8,
+            "factor": 1
+          },
+          "warmup2": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 23.144,
+            "reps": [3, 4],
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 27.75,
+            "reps": [3, 3],
+            "baseWeight": 27.75,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "up",
+              "weight": 29.948,
+              "baseWeight": 27.75,
+              "reached": 3,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 27.75,
+            "reps": [3, 3],
+            "baseWeight": 27.75,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "up",
+              "weight": 29.948,
+              "baseWeight": 27.75,
+              "reached": 3,
+              "misses": 0,
+              "missLimit": 1
+            }
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "mixed 51",
+      "exercise": {
+        "name": "Plank",
+        "equipment": ["bodyweight"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 5,
+            "reps": "8-10"
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "10",
+            "rir": 0,
+            "rest": 180
+          }
+        ],
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "lb",
+        "showPlatesCalculator": false,
+        "plates": {
+          "bar": 15,
+          "plates": [25, 20, 15, 10, 5, 2.5, 1.25],
+          "dumbbell": 2.5,
+          "otherBar": 10
+        }
+      },
+      "gym": {
+        "equipment": ["dumbbell", "dumbbell-handles", "cable", "smith-machine", "pull-up-bar"]
+      },
+      "sessions": [
+        {
+          "ago": 1.5,
+          "week": "deload",
+          "ease": "lighter",
+          "sets": ["warmup0 52.0x4", "working0 147.0x20", "working1 120.25x10@3"]
+        },
+        {
+          "ago": 4.5,
+          "slot": "a",
+          "sets": ["warmup0 57.75x8", "warmup1 74.75x9", "working0 129.25x10@1"]
+        },
+        {
+          "ago": 8.5,
+          "ease": "lighter",
+          "slot": "b",
+          "sets": ["warmup0 49.0x3", "warmup1 68.5x2", "working0 122.0x10@0"]
+        },
+        {
+          "ago": 12.5,
+          "ease": "lighter",
+          "slot": "b",
+          "sets": ["warmup0 58.5x9", "working0 143.5x11", "working1 118.25x20"]
+        }
+      ],
+      "today": [
+        "warmup0 48.75x10",
+        "warmup1 80.5x10",
+        "working0 141.25x11@0",
+        "working1 150.75x5@0"
+      ],
+      "routineRule": "greyskull",
+      "ease": "lighter",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 54.4311,
+            "reps": [8, 8],
+            "baseWeight": 57.75,
+            "baseReps": 8,
+            "factor": 0.9475
+          },
+          "warmup1": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 63.503,
+            "reps": [9, 9],
+            "baseWeight": 70.3069,
+            "baseReps": 9,
+            "factor": 0.9475
+          },
+          "warmup2": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 106.5943,
+            "reps": [8, 10],
+            "baseWeight": 92.9865,
+            "factor": 0.75
+          },
+          "warmup3": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 120.2021,
+            "reps": [8, 10],
+            "baseWeight": 104.3264,
+            "factor": 0.85
+          },
+          "warmup4": {
+            "reason": "warmupAdjusted",
+            "trend": "steady",
+            "weight": 120.2021,
+            "reps": [8, 10],
+            "baseWeight": 104.3264,
+            "factor": 0.85
+          },
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 122.4701,
+            "reps": [10, 10],
+            "baseWeight": 129.25,
+            "factor": 0.9475,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "doubleUp",
+              "weight": 133.8099,
+              "baseWeight": 129.25,
+              "reached": 10,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": null
+        }
+      }
+    },
+    {
+      "name": "mixed 52",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "10-12",
+            "rir": 2.5,
+            "rest": 60
+          }
+        ],
+        "progression": "double"
+      },
+      "settings": {
+        "suggestedWeightStep": "fine",
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 2.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["working0 -x11", "working1 85.25x9"]
+        },
+        {
+          "ago": 6.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["working0 111.5x12@1"]
+        },
+        {
+          "ago": 7.5,
+          "week": "deload",
+          "sets": ["working0 84.75x3@0", "working1 83.25x7@1"]
+        },
+        {
+          "ago": 11.5,
+          "slot": "b",
+          "sets": ["warmup0 36.25x10", "working0 107.25x10@1.5", "working1 98.75x13@1.5"]
+        }
+      ],
+      "today": [
+        "warmup0 34.75x8",
+        "warmup1 42.75x3",
+        "working0 80.5x9@1",
+        "working1 96.5x3@3",
+        "drop0 69.75x10"
+      ],
+      "lastTrained": 9,
+      "ease": "lighter",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "warmup1": null,
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 106,
+            "reps": [10, 12],
+            "baseWeight": 111.5,
+            "factor": 0.9507,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 112,
+              "baseWeight": 111.5,
+              "reps": 10,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": null,
+          "drop0": null
+        }
+      }
+    },
+    {
+      "name": "mixed 53",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 1,
+            "reps": "5",
+            "rir": 0,
+            "rest": 60
+          },
+          {
+            "x": 1,
+            "reps": "5",
+            "rir": 0,
+            "rest": 180
+          }
+        ],
+        "restNote": "2-3 min"
+      },
+      "settings": {
+        "weightUnit": "kg",
+        "suggestedWeightStep": "coarse",
+        "showPlatesCalculator": true
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "ease": "lighter",
+          "slot": "a",
+          "sets": ["warmup0 10.25x9", "working0 25.75x8", "working1 25.5x15@2"]
+        }
+      ],
+      "today": ["warmup0 11.0x5", "working0 30.0x4@1", "working1 27.25x13@2", "working2 -x20@1.5"],
+      "week": {
+        "previousRir": 0,
+        "isKindSet": false
+      },
+      "routineRule": "greyskull",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "syncedToHeaviest",
+            "trend": "up",
+            "weight": 32.5,
+            "reps": [5, 5],
+            "baseWeight": 25.75,
+            "baseReps": 8
+          },
+          "working1": {
+            "reason": "sessionDecrease",
+            "trend": "down",
+            "weight": 27.5,
+            "reps": [5, 5],
+            "baseWeight": 30,
+            "baseReps": 4,
+            "repsOff": -1
+          },
+          "working2": null
+        }
+      }
+    },
+    {
+      "name": "mixed 54",
+      "exercise": {
+        "name": "Cable Row",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2
+          }
+        ],
+        "sets": [
+          {
+            "x": 1,
+            "reps": "6-8",
+            "rir": 0,
+            "rest": 60
+          }
+        ],
+        "restNote": "60-90 s"
+      },
+      "settings": {
+        "suggestedWeightStep": "whole",
+        "showPlatesCalculator": false
+      },
+      "gym": {
+        "equipment": [
+          "dumbbell",
+          "dumbbell-handles",
+          "cable",
+          "machine",
+          "smith-machine",
+          "pull-up-bar",
+          "hack-squat"
+        ],
+        "weights": {
+          "kettlebellCounts": [
+            {
+              "kg": 12,
+              "count": 2
+            },
+            {
+              "kg": 24,
+              "count": 2
+            },
+            {
+              "kg": 32,
+              "count": 1
+            }
+          ],
+          "stack": {
+            "min": 5,
+            "max": 120,
+            "step": 2.268
+          }
+        }
+      },
+      "sessions": [
+        {
+          "ago": 3.5,
+          "week": "deload",
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["working0 61.0x4@1"]
+        },
+        {
+          "ago": 6.5,
+          "ease": "hold",
+          "slot": "a",
+          "sets": ["warmup0 24.0x6", "working0 67.25x15"]
+        }
+      ],
+      "today": ["working0 66.75x3", "working1 51.75x15@2"],
+      "lastTrained": 15,
+      "routineRule": "linear",
+      "ease": "lighter",
+      "effort": "off",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmupHistory",
+            "trend": "steady",
+            "weight": 23.144,
+            "reps": [6, 6],
+            "baseWeight": 24,
+            "baseReps": 6,
+            "factor": 0.9512
+          },
+          "warmup1": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 45.824,
+            "reps": [4, 6],
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 63.968,
+            "reps": [6, 8],
+            "baseWeight": 67.25,
+            "factor": 0.9512,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 68.504,
+              "baseWeight": 67.25,
+              "reached": 6,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": null
+        },
+        "breakDays": 15
+      }
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "about": "Shared cases of the activity map of a year. The app is the reference (app/lib/domain/stats/activity.dart, activity_year.dart); the API (api/src/engine/stats/activity-year.ts) must give the same. Read by app/test/domain/stats/activity_year_shared_test.dart and api/src/features/stats/progress.shared.test.ts. Workouts are at noon UTC, so no time zone moves them to another day; `firstWeekday` is 1 for Monday to 7 for Sunday, a set with `times` stands for as many alike.",
+  "cases": [
+    {
+      "name": "an empty log",
+      "year": 2026,
+      "today": "2026-04-26",
+      "firstWeekday": 1,
+      "workouts": [],
+      "expected": {
+        "year": 2026,
+        "workouts": 0,
+        "trainingDays": 0,
+        "longestRun": 0,
+        "averagePerWeek": 0,
+        "weeks": 53,
+        "firstWeek": "2025-12-29",
+        "lastWeek": "2026-12-28",
+        "years": [2026],
+        "currentRun": 0,
+        "levels": {}
+      }
+    },
+    {
+      "name": "a year shared by two: shades from all days, runs within the year",
+      "year": 2026,
+      "today": "2026-02-18",
+      "firstWeekday": 1,
+      "workouts": [
+        {
+          "id": "w121",
+          "startedAt": "2025-12-15T12:00:00Z",
+          "completedAt": "2025-12-15T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 10, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w122",
+          "startedAt": "2025-12-23T12:00:00Z",
+          "completedAt": "2025-12-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 12, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w123",
+          "startedAt": "2025-12-30T12:00:00Z",
+          "completedAt": "2025-12-30T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 14, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w124",
+          "startedAt": "2026-01-02T12:00:00Z",
+          "completedAt": "2026-01-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 16, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w125",
+          "startedAt": "2026-01-06T12:00:00Z",
+          "completedAt": "2026-01-06T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 18, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w126",
+          "startedAt": "2026-01-06T12:00:00Z",
+          "completedAt": "2026-01-06T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 4, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w127",
+          "startedAt": "2026-01-14T12:00:00Z",
+          "completedAt": "2026-01-14T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 20, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w128",
+          "startedAt": "2026-01-29T12:00:00Z",
+          "completedAt": "2026-01-29T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 8, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w129",
+          "startedAt": "2026-02-03T12:00:00Z",
+          "completedAt": "2026-02-03T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 15, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w130",
+          "startedAt": "2026-02-11T12:00:00Z",
+          "completedAt": "2026-02-11T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 15, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "year": 2026,
+        "workouts": 7,
+        "trainingDays": 6,
+        "longestRun": 3,
+        "averagePerWeek": 1,
+        "weeks": 53,
+        "firstWeek": "2025-12-29",
+        "lastWeek": "2026-12-28",
+        "years": [2026, 2025],
+        "currentRun": 3,
+        "levels": {
+          "2025-12-15": 1,
+          "2025-12-23": 2,
+          "2025-12-30": 2,
+          "2026-01-02": 4,
+          "2026-01-06": 4,
+          "2026-01-14": 4,
+          "2026-01-29": 1,
+          "2026-02-03": 3,
+          "2026-02-11": 3
+        }
+      }
+    },
+    {
+      "name": "the year before of the same log",
+      "year": 2025,
+      "today": "2026-02-18",
+      "firstWeekday": 1,
+      "workouts": [
+        {
+          "id": "w131",
+          "startedAt": "2025-12-15T12:00:00Z",
+          "completedAt": "2025-12-15T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 10, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w132",
+          "startedAt": "2025-12-23T12:00:00Z",
+          "completedAt": "2025-12-23T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 12, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w133",
+          "startedAt": "2025-12-30T12:00:00Z",
+          "completedAt": "2025-12-30T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 14, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w134",
+          "startedAt": "2026-01-02T12:00:00Z",
+          "completedAt": "2026-01-02T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 16, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        }
+      ],
+      "expected": {
+        "year": 2025,
+        "workouts": 3,
+        "trainingDays": 3,
+        "longestRun": 3,
+        "averagePerWeek": 1.2352941176470589,
+        "weeks": 53,
+        "firstWeek": "2024-12-30",
+        "lastWeek": "2025-12-29",
+        "years": [2026, 2025],
+        "currentRun": 0,
+        "levels": { "2025-12-15": 1, "2025-12-23": 2, "2025-12-30": 3, "2026-01-02": 4 }
+      }
+    },
+    {
+      "name": "every day the same sets; weeks from Sunday; an unfinished empty workout is no activity",
+      "year": 2026,
+      "today": "2026-03-15",
+      "firstWeekday": 7,
+      "workouts": [
+        {
+          "id": "w135",
+          "startedAt": "2026-03-01T12:00:00Z",
+          "completedAt": "2026-03-01T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 5, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w136",
+          "startedAt": "2026-03-07T12:00:00Z",
+          "completedAt": "2026-03-07T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 5, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w137",
+          "startedAt": "2026-03-08T12:00:00Z",
+          "completedAt": "2026-03-08T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 5, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w138",
+          "startedAt": "2026-03-14T12:00:00Z",
+          "completedAt": "2026-03-14T13:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "times": 5, "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w139",
+          "startedAt": "2026-03-15T12:00:00Z",
+          "completedAt": null,
+          "exercises": []
+        }
+      ],
+      "expected": {
+        "year": 2026,
+        "workouts": 4,
+        "trainingDays": 4,
+        "longestRun": 2,
+        "averagePerWeek": 1.8666666666666667,
+        "weeks": 53,
+        "firstWeek": "2025-12-28",
+        "lastWeek": "2026-12-27",
+        "years": [2026],
+        "currentRun": 2,
+        "levels": { "2026-03-01": 3, "2026-03-07": 3, "2026-03-08": 3, "2026-03-14": 3 }
+      }
+    }
+  ]
+}

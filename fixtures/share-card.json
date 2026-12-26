@@ -1,0 +1,826 @@
+{
+  "about": "What the image of a finished workout shows: `buildShareCard` of app/lib/domain/share/share_card.dart, read by app/test/domain/share/share_card_shared_test.dart and web/src/features/workouts/share/shareCard.shared.test.ts. Weights in kilograms, times in seconds, distances in metres.",
+  "cases": [
+    {
+      "name": "more than a square has room for: records first, then the earliest",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "bench",
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": 40,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 100,
+              "weight_text": null,
+              "reps": 5,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 92.5,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "pullup",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": 12,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "plank",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 75,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "band",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": "Red",
+              "reps": 15,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "run",
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 300,
+              "meters": 800
+            },
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 1530,
+              "meters": 5000
+            }
+          ]
+        },
+        {
+          "exercise": "curl",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 14,
+              "weight_text": null,
+              "reps": 12,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {
+        "bench": ["weight", "oneRepMax"],
+        "run": ["distance"]
+      },
+      "distance_ids": [],
+      "body_weight": 82.4,
+      "card": {
+        "volume": 2008.0,
+        "meters": 5800,
+        "body_weight": 82.4,
+        "records": 3,
+        "more": 3,
+        "rows": [
+          {
+            "exercise": "bench",
+            "sets": 2,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 92.5,
+              "reps": 8
+            },
+            "records": ["weight", "oneRepMax"]
+          },
+          {
+            "exercise": "pullup",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "reps",
+              "reps": 12
+            },
+            "records": []
+          },
+          {
+            "exercise": "plank",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "timed",
+              "seconds": 75
+            },
+            "records": []
+          },
+          {
+            "exercise": "run",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "cardio",
+              "seconds": 1830,
+              "meters": 5800
+            },
+            "records": ["distance"]
+          }
+        ]
+      }
+    },
+    {
+      "name": "a story has room for all seven",
+      "format": "story",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "bench",
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": 40,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 100,
+              "weight_text": null,
+              "reps": 5,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 92.5,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "pullup",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": 12,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "plank",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 75,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "band",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": "Red",
+              "reps": 15,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "row",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "run",
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 300,
+              "meters": 800
+            },
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 1530,
+              "meters": 5000
+            }
+          ]
+        },
+        {
+          "exercise": "curl",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 14,
+              "weight_text": null,
+              "reps": 12,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {
+        "bench": ["weight", "oneRepMax"],
+        "run": ["distance"]
+      },
+      "distance_ids": [],
+      "body_weight": null,
+      "card": {
+        "volume": 2008.0,
+        "meters": 5800,
+        "body_weight": null,
+        "records": 3,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "bench",
+            "sets": 2,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 92.5,
+              "reps": 8
+            },
+            "records": ["weight", "oneRepMax"]
+          },
+          {
+            "exercise": "pullup",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "reps",
+              "reps": 12
+            },
+            "records": []
+          },
+          {
+            "exercise": "plank",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "timed",
+              "seconds": 75
+            },
+            "records": []
+          },
+          {
+            "exercise": "band",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "label",
+              "label": "Red",
+              "reps": 15
+            },
+            "records": []
+          },
+          {
+            "exercise": "row",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 60,
+              "reps": 10
+            },
+            "records": []
+          },
+          {
+            "exercise": "run",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "cardio",
+              "seconds": 1830,
+              "meters": 5800
+            },
+            "records": ["distance"]
+          },
+          {
+            "exercise": "curl",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 14,
+              "reps": 12
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "weights hidden take the body weight and the volume along",
+      "format": "square",
+      "hide_weights": true,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "bench",
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": 40,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 100,
+              "weight_text": null,
+              "reps": 5,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 92.5,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {},
+      "distance_ids": [],
+      "body_weight": 82.4,
+      "card": {
+        "volume": null,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "bench",
+            "sets": 2,
+            "warmup": false,
+            "best": {
+              "kind": "reps",
+              "reps": 8
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "the body weight alone is hidden",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": true,
+      "exercises": [
+        {
+          "exercise": "bench",
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": 40,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 100,
+              "weight_text": null,
+              "reps": 5,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 92.5,
+              "weight_text": null,
+              "reps": 8,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {},
+      "distance_ids": [],
+      "body_weight": 82.4,
+      "card": {
+        "volume": 1240,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "bench",
+            "sets": 2,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 92.5,
+              "reps": 8
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "sets past the rep cap give no estimate: the heaviest is the best",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "press",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weight_text": null,
+              "reps": 15,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 62.5,
+              "weight_text": null,
+              "reps": 13,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 62.5,
+              "weight_text": null,
+              "reps": 14,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {},
+      "distance_ids": [],
+      "body_weight": null,
+      "card": {
+        "volume": 2587.5,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "press",
+            "sets": 3,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 62.5,
+              "reps": 14
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "one set with an estimate wins over heavier endurance",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "press",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 80,
+              "weight_text": null,
+              "reps": 20,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "working",
+              "weight": 70,
+              "weight_text": null,
+              "reps": 6,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {},
+      "distance_ids": [],
+      "body_weight": null,
+      "card": {
+        "volume": 2020,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "press",
+            "sets": 2,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 70,
+              "reps": 6
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "warm-ups alone still say what was done",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "bench",
+          "sets": [
+            {
+              "type": "warmup",
+              "weight": 20,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "warmup",
+              "weight": 40,
+              "weight_text": null,
+              "reps": 5,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "empty",
+          "sets": []
+        }
+      ],
+      "records": {},
+      "distance_ids": [],
+      "body_weight": null,
+      "card": {
+        "volume": null,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "bench",
+            "sets": 2,
+            "warmup": true,
+            "best": {
+              "kind": "weighted",
+              "weight": 40,
+              "reps": 5
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "timed cardio without a distance counts by its exercise",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "bike",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 1200,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {},
+      "distance_ids": ["bike"],
+      "body_weight": null,
+      "card": {
+        "volume": null,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "bike",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "cardio",
+              "seconds": 1200,
+              "meters": 0
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "a static hold alone is no work",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "row",
+          "sets": [
+            {
+              "type": "working",
+              "weight": 60,
+              "weight_text": null,
+              "reps": 10,
+              "seconds": null,
+              "meters": null
+            },
+            {
+              "type": "hold",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 30,
+              "meters": null
+            }
+          ]
+        },
+        {
+          "exercise": "hang",
+          "sets": [
+            {
+              "type": "hold",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": 40,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {},
+      "distance_ids": [],
+      "body_weight": null,
+      "card": {
+        "volume": 600,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": [
+          {
+            "exercise": "row",
+            "sets": 1,
+            "warmup": false,
+            "best": {
+              "kind": "weighted",
+              "weight": 60,
+              "reps": 10
+            },
+            "records": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "nothing done, nothing shown",
+      "format": "square",
+      "hide_weights": false,
+      "hide_body_weight": false,
+      "exercises": [
+        {
+          "exercise": "bench",
+          "sets": [
+            {
+              "type": "working",
+              "weight": null,
+              "weight_text": null,
+              "reps": null,
+              "seconds": null,
+              "meters": null
+            }
+          ]
+        }
+      ],
+      "records": {},
+      "distance_ids": [],
+      "body_weight": null,
+      "card": {
+        "volume": null,
+        "meters": null,
+        "body_weight": null,
+        "records": 0,
+        "more": 0,
+        "rows": []
+      }
+    }
+  ]
+}

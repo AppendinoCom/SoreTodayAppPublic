@@ -1,0 +1,2044 @@
+{
+  "about": "Exports of the old SoreToday app (\"Export progress\") and what is made of them, in the shapes of a backup. The app is the reference: app/test/domain/legacy_export_shared_test.dart writes `expected` with WRITE_SHARED_CASES set; the API is held to it in api/src/features/history-import/old-app/old-app-export.shared.test.ts.",
+  "cases": [
+    {
+      "name": "a run in its second cycle, with swaps, a custom exercise and a set redone",
+      "export": {
+        "programId": "p",
+        "cycleCount": 2,
+        "program": {
+          "program_name": "P",
+          "program_id": "p",
+          "weeks": {
+            "Week 2": {
+              "Day 2: B": [
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ],
+              "subtitle": "Block",
+              "Day 1: A": [
+                {
+                  "exercise name": "Press",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": [
+                    {
+                      "name": "Dip",
+                      "youtube url": "https://v/Dip"
+                    }
+                  ]
+                },
+                {
+                  "exercise name": "Curl",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ]
+            },
+            "Week 1": {
+              "Day 2: B": [
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ],
+              "subtitle": "Block",
+              "Day 1: A": [
+                {
+                  "exercise name": "Press",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": [
+                    {
+                      "name": "Dip",
+                      "youtube url": "https://v/Dip"
+                    }
+                  ]
+                },
+                {
+                  "exercise name": "Curl",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ]
+            }
+          }
+        },
+        "logs": {
+          "Press": [
+            {
+              "date": "2026-01-05T10:02:00Z",
+              "sessionId": "s1",
+              "cycle": 1,
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 50,
+              "reps": 8,
+              "rir": 1
+            },
+            {
+              "date": "2026-01-05T10:00:00Z",
+              "sessionId": "s1",
+              "cycle": 1,
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "setType": "warmup",
+              "setIndex": 0,
+              "weight": 20,
+              "reps": 8
+            }
+          ],
+          "Curl": [
+            {
+              "date": "2026-01-05T10:30:00Z",
+              "cycle": 1,
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": "Z",
+              "reps": 8
+            },
+            {
+              "date": "2026-01-05T10:40:00Z",
+              "sessionId": "s1b",
+              "cycle": 1,
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "setType": "working",
+              "setIndex": 1,
+              "weight": 12,
+              "reps": 8
+            },
+            {
+              "date": "2026-01-07T18:00:00Z",
+              "sessionId": "s1c",
+              "cycle": 1,
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "setType": "working",
+              "setIndex": 1,
+              "weight": 14,
+              "reps": 8
+            }
+          ],
+          "Dip": [
+            {
+              "date": "2026-01-05T10:05:00Z",
+              "sessionId": "s2",
+              "cycle": 2,
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 50,
+              "reps": 8,
+              "modifiedAt": "2026-03-02T09:00:00Z",
+              "progressReferenceResetAt": "2026-03-01T00:00:00Z"
+            }
+          ],
+          "Hammer": [
+            {
+              "date": "2026-03-09T09:00:00Z",
+              "sessionId": "s3",
+              "cycle": 2,
+              "week": "Week 2",
+              "day": "Day 1: A",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 50,
+              "reps": 8
+            }
+          ]
+        },
+        "globalExerciseHistory": {
+          "Press": [
+            {
+              "date": "2026-01-05T10:02:00Z",
+              "sessionId": "s1",
+              "cycle": 1,
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 50,
+              "reps": 8
+            }
+          ],
+          "Row": [
+            {
+              "date": "2025-12-20T08:00:00Z",
+              "cycle": 1,
+              "week": "Week 2",
+              "day": "Day 2: B",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 50,
+              "reps": 8
+            }
+          ]
+        },
+        "completedDays": {
+          "Week 1_Day 1: A": {
+            "sessionId": "s1",
+            "completedAt": "2026-01-05T11:00:00Z"
+          },
+          "Cycle 2_Week 1_Day 1: A": {
+            "sessionId": "s2",
+            "completedAt": "2026-03-02T10:00:00Z"
+          }
+        },
+        "exerciseNotes": {
+          "Press": [
+            {
+              "text": "L3, ski handle",
+              "date": "2026-01-05T10:10:00Z",
+              "week": "Week 1",
+              "day": "Day 1: A",
+              "cycle": 1
+            }
+          ]
+        },
+        "exerciseAlternatives": {
+          "Press": {
+            "changes": [
+              {
+                "alternative": {
+                  "name": "Dip",
+                  "youtube url": "https://v/Dip"
+                },
+                "appliedFromCycle": 2,
+                "appliedFromWeek": "Week 1",
+                "appliedFromDay": "Day 1: A"
+              }
+            ]
+          },
+          "Curl": {
+            "changes": [
+              {
+                "alternative": {
+                  "name": "Hammer",
+                  "isCustom": true,
+                  "customExercise": {
+                    "exercise name": "Hammer",
+                    "muscle_group": "Biceps",
+                    "warm-up-sets": [],
+                    "working-sets": [
+                      {
+                        "rep-range": "10-12",
+                        "rir": 0,
+                        "rest-seconds": 60
+                      }
+                    ],
+                    "last-intensity-sets": [],
+                    "rest": "1 min"
+                  }
+                },
+                "appliedFromCycle": 2,
+                "appliedFromWeek": "Week 2",
+                "appliedFromDay": "Day 1: A"
+              },
+              {
+                "alternative": null,
+                "appliedFromCycle": 3,
+                "appliedFromWeek": "Week 1",
+                "appliedFromDay": "Day 1: A"
+              }
+            ]
+          }
+        },
+        "settings": {
+          "weightUnit": "kg",
+          "timerEnabled": false,
+          "timerBeepMode": "5sec",
+          "allowExtraSets": true,
+          "showSchedule": false,
+          "platesConfig": {
+            "barWeight": 15,
+            "dumbbellBarWeight": 2,
+            "otherBarWeight": 10,
+            "availablePlates": [2.5, 20, 10, 5]
+          }
+        }
+      },
+      "expected": {
+        "program": {
+          "schema": 3,
+          "id": "p",
+          "name": "P",
+          "days": [
+            {
+              "id": "d1",
+              "name": "Day 1: A",
+              "slots": [
+                {
+                  "id": "d1.press",
+                  "exercise": "press",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 15,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    }
+                  ]
+                },
+                {
+                  "id": "d1.curl",
+                  "exercise": "curl",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 15,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d2",
+              "name": "Day 2: B",
+              "slots": [
+                {
+                  "id": "d2.row",
+                  "exercise": "row",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 15,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "weeks": [
+            {
+              "label": "Block"
+            },
+            {
+              "label": "Block"
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "id": "press",
+            "name": "Press",
+            "muscles": ["Chest"],
+            "subs": ["dip"]
+          },
+          {
+            "id": "dip",
+            "name": "Dip",
+            "video": "https://v/Dip"
+          },
+          {
+            "id": "curl",
+            "name": "Curl",
+            "muscles": ["Chest"]
+          },
+          {
+            "id": "row",
+            "name": "Row",
+            "muscles": ["Chest"]
+          },
+          {
+            "id": "hammer",
+            "name": "Hammer",
+            "muscles": ["Biceps"]
+          }
+        ],
+        "cycle": 2,
+        "changes": [
+          {
+            "slot": "d1.press",
+            "cycle": 2,
+            "week": 1,
+            "day": "d1",
+            "patch": {
+              "exercise": "dip",
+              "note": null
+            }
+          },
+          {
+            "slot": "d1.curl",
+            "cycle": 2,
+            "week": 2,
+            "day": "d1",
+            "patch": {
+              "exercise": "hammer",
+              "note": null,
+              "warmups": null,
+              "sets": [
+                {
+                  "reps": "10-12",
+                  "rir": 0,
+                  "rest": 60
+                }
+              ],
+              "extensions": null,
+              "restNote": "1 min"
+            }
+          },
+          {
+            "slot": "d1.curl",
+            "cycle": 3,
+            "week": 1,
+            "day": "d1"
+          }
+        ],
+        "workouts": [
+          {
+            "id": "p-c1-w2-d2",
+            "startedAt": "2025-12-20T08:00:00.000Z",
+            "position": {
+              "program": "p",
+              "cycle": 1,
+              "week": 2,
+              "day": "d2"
+            },
+            "exercises": [
+              {
+                "exercise": "row",
+                "slot": "d2.row",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 50,
+                    "reps": 8,
+                    "at": "2025-12-20T08:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "p-c1-w1-d1",
+            "startedAt": "2026-01-05T10:00:00.000Z",
+            "completedAt": "2026-01-05T11:00:00.000Z",
+            "position": {
+              "program": "p",
+              "cycle": 1,
+              "week": 1,
+              "day": "d1"
+            },
+            "exercises": [
+              {
+                "exercise": "press",
+                "slot": "d1.press",
+                "sets": [
+                  {
+                    "type": "warmup",
+                    "index": 0,
+                    "weight": 20,
+                    "reps": 8,
+                    "at": "2026-01-05T10:00:00.000Z"
+                  },
+                  {
+                    "index": 0,
+                    "weight": 50,
+                    "reps": 8,
+                    "rir": 1,
+                    "at": "2026-01-05T10:02:00.000Z"
+                  }
+                ]
+              },
+              {
+                "exercise": "curl",
+                "slot": "d1.curl",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weightText": "Z",
+                    "reps": 8,
+                    "at": "2026-01-05T10:30:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "weight": 14,
+                    "reps": 8,
+                    "at": "2026-01-07T18:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "p-c2-w1-d1",
+            "startedAt": "2026-03-02T09:00:00.000Z",
+            "completedAt": "2026-03-02T10:00:00.000Z",
+            "position": {
+              "program": "p",
+              "cycle": 2,
+              "week": 1,
+              "day": "d1"
+            },
+            "exercises": [
+              {
+                "exercise": "dip",
+                "slot": "d1.press",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 50,
+                    "reps": 8,
+                    "at": "2026-03-02T09:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "p-c2-w2-d1",
+            "startedAt": "2026-03-09T09:00:00.000Z",
+            "position": {
+              "program": "p",
+              "cycle": 2,
+              "week": 2,
+              "day": "d1"
+            },
+            "exercises": [
+              {
+                "exercise": "hammer",
+                "slot": "d1.curl",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 50,
+                    "reps": 8,
+                    "at": "2026-03-09T09:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "exercise": "press",
+            "text": "L3, ski handle",
+            "createdAt": "2026-01-05T10:10:00.000Z",
+            "position": {
+              "program": "p",
+              "cycle": 1,
+              "week": 1,
+              "day": "d1"
+            }
+          }
+        ],
+        "progressResets": {
+          "dip": "2026-03-01T00:00:00.000Z"
+        },
+        "settings": {
+          "weightUnit": "kg",
+          "timerEnabled": false,
+          "timerBeep": "last5",
+          "allowExtraSets": true,
+          "showSchedule": false,
+          "plates": {
+            "bar": 15,
+            "dumbbell": 2,
+            "otherBar": 10,
+            "plates": [20, 10, 5, 2.5]
+          }
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "an older export: bare swaps, sets outside the program, weights as text, another program",
+      "export": {
+        "program": {
+          "program_name": "Upper Lower",
+          "program_description": "Two days.",
+          "version": "1.2",
+          "Last-Set Intensity Techniques": [
+            {
+              "Name": "Myo-reps",
+              "Description": "Short rests."
+            }
+          ],
+          "weeks": {
+            "Week 1": {
+              "subtitle": "Block 1",
+              "Day 1: Upper": [
+                {
+                  "exercise name": "Bench Press",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": [
+                    {
+                      "name": "Push-Up"
+                    }
+                  ]
+                },
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Back/Biceps",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                },
+                {
+                  "exercise name": "Bench press!",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ],
+              "Day 2: Lower": [
+                {
+                  "exercise name": "Squat",
+                  "muscle_group": "Quads",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                },
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Back/Biceps",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ]
+            },
+            "Week 2": {
+              "subtitle": "Deload",
+              "Day 1: Upper": [
+                {
+                  "exercise name": "Bench Press",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": [
+                    {
+                      "name": "Push-Up"
+                    }
+                  ]
+                },
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Back/Biceps",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                },
+                {
+                  "exercise name": "Bench press!",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ],
+              "Day 2: Lower (easy)": [
+                {
+                  "exercise name": "Squat",
+                  "muscle_group": "Quads",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                },
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Back/Biceps",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 60
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    },
+                    {
+                      "rep-range": "6-8",
+                      "rir": 0,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ]
+            }
+          }
+        },
+        "weightUnit": "lbs",
+        "themeMode": "dark",
+        "timerBeepMode": "10sec",
+        "timerStyle": "loud",
+        "platesConfig": {
+          "barWeight": -1,
+          "availablePlates": [10, 20, 20, "x"]
+        },
+        "logs": {
+          "Bench Press": [
+            {
+              "date": "2026-02-02T09:00:00.500Z",
+              "week": "Week 1",
+              "day": "Day 1: Upper",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": "52.5",
+              "reps": 8,
+              "rir": 1,
+              "restSecondsActual": 95
+            },
+            {
+              "date": "2026-02-02T09:00:00.500Z",
+              "week": "Week 1",
+              "day": "Day 1: Upper",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": "52.5",
+              "reps": 8
+            },
+            {
+              "date": "2026-02-02T09:05:00Z",
+              "week": "Week 1",
+              "day": "Day 1: Upper",
+              "setType": "working",
+              "setIndex": 1,
+              "weight": "",
+              "reps": 8,
+              "rir": null
+            },
+            {
+              "date": "2026-02-04T09:00:00+01:00",
+              "week": "Week 1",
+              "day": "Day 1: Upper",
+              "setType": "working",
+              "setIndex": 1,
+              "weight": 55,
+              "reps": 8
+            }
+          ],
+          "Push-Up": [
+            {
+              "date": "2026-02-09T08:00:00Z",
+              "week": "Week 2",
+              "day": "Day 1: Upper",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": "BW",
+              "reps": 8
+            }
+          ],
+          "Row": [
+            {
+              "date": "2026-02-10T08:00:00Z",
+              "week": "Week 2",
+              "day": "Day 2: Lower (easy)",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 60,
+              "reps": 8,
+              "progressReferenceResetAt": "2026-02-01T00:00:00Z"
+            },
+            {
+              "date": "2026-02-10T08:03:00Z",
+              "week": "Week 2",
+              "day": "Day 2: Lower (easy)",
+              "setType": "working",
+              "setIndex": 1,
+              "weight": 60,
+              "reps": 8,
+              "progressReferenceResetAt": "2026-02-03T00:00:00Z"
+            }
+          ],
+          "Face Pull": [
+            {
+              "date": "2026-02-11T23:30:00Z",
+              "week": null,
+              "day": null,
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 20,
+              "reps": 8
+            },
+            {
+              "date": "2026-02-11T23:35:00Z",
+              "week": null,
+              "day": null,
+              "setType": "working",
+              "setIndex": 1,
+              "weight": 20,
+              "reps": 8
+            }
+          ],
+          "Curl": [
+            {
+              "date": "2026-02-12T10:00:00Z",
+              "week": null,
+              "day": null,
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 12,
+              "reps": 8,
+              "sessionId": "session-9"
+            }
+          ],
+          "Dead Hang": [
+            {
+              "date": "2026-02-13T10:00:00Z",
+              "week": "Week 1",
+              "day": "Day 1: Upper",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 0,
+              "reps": 8,
+              "programId": "another",
+              "cycle": 3
+            }
+          ]
+        },
+        "globalExerciseHistory": {
+          "Bench Press": [
+            {
+              "date": "2025-11-02T09:00:00Z",
+              "week": "Week 1",
+              "day": "Old Day",
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 45,
+              "reps": 8
+            }
+          ],
+          "Curl": [
+            {
+              "date": "2026-02-12T10:00:00Z",
+              "week": null,
+              "day": null,
+              "setType": "working",
+              "setIndex": 0,
+              "weight": 12,
+              "reps": 8,
+              "sessionId": "session-9"
+            }
+          ]
+        },
+        "completedDays": {
+          "Week 1_Day 1: Upper": {
+            "completedAt": "2026-02-02T10:00:00Z"
+          },
+          "Cycle 1_Week 2_Day 2: Lower (easy)": {
+            "completedAt": "2026-02-10T09:00:00Z"
+          }
+        },
+        "exerciseNotes": {
+          "Bench Press": [
+            {
+              "text": "Pause at the bottom",
+              "date": "2026-02-02T09:10:00Z",
+              "editedAt": "2026-02-03T09:00:00Z",
+              "week": "Week 1",
+              "day": "Day 1: Upper"
+            },
+            {
+              "text": "No day",
+              "date": "2026-02-05T09:10:00Z"
+            }
+          ],
+          "Plank": [
+            {
+              "text": "New one",
+              "date": "2026-02-06T09:10:00Z",
+              "week": "x",
+              "day": "Day 1: Upper"
+            }
+          ]
+        },
+        "exerciseAlternatives": {
+          "Row": "Seal Row",
+          "Squat": {
+            "alternative": {
+              "name": "Leg Press",
+              "muscle_group": "Quads/Glutes",
+              "youtube_url": "https://v/legpress",
+              "notes": "Feet high"
+            },
+            "appliedFromWeek": "Week 2",
+            "appliedFromDay": "Day 2: Lower (easy)",
+            "updatedAt": "2026-02-10T07:00:00Z"
+          },
+          "Bench Press": {
+            "changes": [
+              {
+                "alternative": {
+                  "exercise": {
+                    "exercise name": "Machine Press",
+                    "muscle_group": "Chest",
+                    "notes": " ",
+                    "last-intensity-technique": "Drop set",
+                    "sets_input_mode": "numeric",
+                    "alternatives": [
+                      {
+                        "exercise name": "Pec Deck",
+                        "youtube url": "https://v/pecdeck"
+                      }
+                    ]
+                  },
+                  "notes": "Seat 4"
+                },
+                "appliedFromCycle": 2
+              },
+              {
+                "alternative": {
+                  "customExercise": {
+                    "warm-up-sets": [],
+                    "working-sets": [
+                      {
+                        "rep-range": "AMRAP",
+                        "rir": 0,
+                        "rest-seconds": 60
+                      },
+                      {
+                        "rep-range": "AMRAP",
+                        "rir": 0,
+                        "rest-seconds": 60
+                      }
+                    ],
+                    "last-intensity-sets": [
+                      {
+                        "rep-range": "3-5",
+                        "allow-extra-sets": true,
+                        "rest-seconds": 10
+                      }
+                    ],
+                    "last-intensity-technique": "Myo-reps",
+                    "rest": null,
+                    "sets_input_mode": "text"
+                  }
+                },
+                "appliedFromCycle": 2,
+                "appliedFromWeek": "Week 2"
+              }
+            ]
+          },
+          "Pullover": {
+            "changes": [
+              {
+                "alternative": null
+              }
+            ]
+          }
+        }
+      },
+      "expected": {
+        "program": {
+          "schema": 3,
+          "id": "upper-lower",
+          "name": "Upper Lower",
+          "version": "1.2",
+          "description": "Two days.",
+          "techniques": [
+            {
+              "id": "myo-reps",
+              "name": "Myo-reps",
+              "description": "Short rests."
+            }
+          ],
+          "days": [
+            {
+              "id": "d1",
+              "name": "Day 1: Upper",
+              "slots": [
+                {
+                  "id": "d1.bench-press",
+                  "exercise": "bench-press",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 60,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    },
+                    {
+                      "reps": "6-8",
+                      "rir": 0,
+                      "rest": 120
+                    }
+                  ]
+                },
+                {
+                  "id": "d1.row",
+                  "exercise": "row",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 60,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    },
+                    {
+                      "reps": "6-8",
+                      "rir": 0,
+                      "rest": 120
+                    }
+                  ]
+                },
+                {
+                  "id": "d1.bench-press-2",
+                  "exercise": "bench-press-2",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 60,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    },
+                    {
+                      "reps": "6-8",
+                      "rir": 0,
+                      "rest": 120
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d2",
+              "name": "Day 2: Lower",
+              "slots": [
+                {
+                  "id": "d2.squat",
+                  "exercise": "squat",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 60,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    },
+                    {
+                      "reps": "6-8",
+                      "rir": 0,
+                      "rest": 120
+                    }
+                  ]
+                },
+                {
+                  "id": "d2.row",
+                  "exercise": "row",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 60,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    },
+                    {
+                      "reps": "6-8",
+                      "rir": 0,
+                      "rest": 120
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "weeks": [
+            {
+              "label": "Block 1"
+            },
+            {
+              "label": "Deload",
+              "kind": "deload",
+              "dayNames": {
+                "d2": "Day 2: Lower (easy)"
+              }
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "id": "bench-press",
+            "name": "Bench Press",
+            "muscles": ["Chest"],
+            "subs": ["push-up"]
+          },
+          {
+            "id": "push-up",
+            "name": "Push-Up"
+          },
+          {
+            "id": "row",
+            "name": "Row",
+            "muscles": ["Back", "Biceps"]
+          },
+          {
+            "id": "bench-press-2",
+            "name": "Bench press!",
+            "muscles": ["Chest"]
+          },
+          {
+            "id": "squat",
+            "name": "Squat",
+            "muscles": ["Quads"]
+          },
+          {
+            "id": "seal-row",
+            "name": "Seal Row"
+          },
+          {
+            "id": "leg-press",
+            "name": "Leg Press",
+            "muscles": ["Quads", "Glutes"],
+            "video": "https://v/legpress",
+            "note": "Feet high"
+          },
+          {
+            "id": "pec-deck",
+            "name": "Pec Deck",
+            "video": "https://v/pecdeck"
+          },
+          {
+            "id": "machine-press",
+            "name": "Machine Press",
+            "muscles": ["Chest"],
+            "note": "Seat 4",
+            "subs": ["pec-deck"]
+          },
+          {
+            "id": "custom",
+            "name": "Custom"
+          },
+          {
+            "id": "face-pull",
+            "name": "Face Pull"
+          },
+          {
+            "id": "curl",
+            "name": "Curl"
+          },
+          {
+            "id": "dead-hang",
+            "name": "Dead Hang"
+          },
+          {
+            "id": "plank",
+            "name": "Plank"
+          }
+        ],
+        "cycle": 1,
+        "changes": [
+          {
+            "slot": "d1.row",
+            "cycle": 1,
+            "week": 1,
+            "day": "d1",
+            "patch": {
+              "exercise": "seal-row",
+              "note": null
+            }
+          },
+          {
+            "slot": "d2.row",
+            "cycle": 1,
+            "week": 1,
+            "day": "d2",
+            "patch": {
+              "exercise": "seal-row",
+              "note": null
+            }
+          },
+          {
+            "slot": "d2.squat",
+            "cycle": 1,
+            "week": 2,
+            "day": "d2",
+            "patch": {
+              "exercise": "leg-press",
+              "note": null
+            },
+            "changedAt": "2026-02-10T07:00:00.000Z"
+          },
+          {
+            "slot": "d1.bench-press",
+            "cycle": 2,
+            "week": 1,
+            "day": "d1",
+            "patch": {
+              "exercise": "machine-press",
+              "note": null,
+              "technique": null,
+              "input": null
+            }
+          },
+          {
+            "slot": "d1.bench-press",
+            "cycle": 2,
+            "week": 2,
+            "day": "d1",
+            "patch": {
+              "exercise": "custom",
+              "note": null,
+              "warmups": null,
+              "sets": [
+                {
+                  "x": 2,
+                  "reps": "AMRAP",
+                  "rir": 0,
+                  "rest": 60
+                }
+              ],
+              "extensions": [
+                {
+                  "type": "myoRep",
+                  "reps": "3-5",
+                  "rest": 10,
+                  "allowExtraSets": true
+                }
+              ],
+              "technique": "myo-reps",
+              "restNote": null,
+              "input": "text"
+            }
+          }
+        ],
+        "workouts": [
+          {
+            "id": "legacy-free-2025-11-02",
+            "startedAt": "2025-11-02T09:00:00.000Z",
+            "exercises": [
+              {
+                "exercise": "bench-press",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 45,
+                    "reps": 8,
+                    "at": "2025-11-02T09:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "upper-lower-c1-w1-d1",
+            "startedAt": "2026-02-02T09:00:00.500Z",
+            "completedAt": "2026-02-02T10:00:00.000Z",
+            "position": {
+              "program": "upper-lower",
+              "cycle": 1,
+              "week": 1,
+              "day": "d1"
+            },
+            "exercises": [
+              {
+                "exercise": "bench-press",
+                "slot": "d1.bench-press",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 52.5,
+                    "reps": 8,
+                    "rir": 1,
+                    "rest": 95,
+                    "at": "2026-02-02T09:00:00.500Z"
+                  },
+                  {
+                    "index": 1,
+                    "weight": 55,
+                    "reps": 8,
+                    "at": "2026-02-04T08:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "upper-lower-c1-w2-d1",
+            "startedAt": "2026-02-09T08:00:00.000Z",
+            "position": {
+              "program": "upper-lower",
+              "cycle": 1,
+              "week": 2,
+              "day": "d1"
+            },
+            "exercises": [
+              {
+                "exercise": "push-up",
+                "slot": "d1.bench-press",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weightText": "BW",
+                    "reps": 8,
+                    "at": "2026-02-09T08:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "upper-lower-c1-w2-d2",
+            "startedAt": "2026-02-10T08:00:00.000Z",
+            "completedAt": "2026-02-10T09:00:00.000Z",
+            "position": {
+              "program": "upper-lower",
+              "cycle": 1,
+              "week": 2,
+              "day": "d2"
+            },
+            "exercises": [
+              {
+                "exercise": "row",
+                "slot": "d2.row",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 60,
+                    "reps": 8,
+                    "at": "2026-02-10T08:00:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "weight": 60,
+                    "reps": 8,
+                    "at": "2026-02-10T08:03:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "legacy-free-2026-02-11",
+            "startedAt": "2026-02-11T23:30:00.000Z",
+            "exercises": [
+              {
+                "exercise": "face-pull",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 20,
+                    "reps": 8,
+                    "at": "2026-02-11T23:30:00.000Z"
+                  },
+                  {
+                    "index": 1,
+                    "weight": 20,
+                    "reps": 8,
+                    "at": "2026-02-11T23:35:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "session-9",
+            "startedAt": "2026-02-12T10:00:00.000Z",
+            "exercises": [
+              {
+                "exercise": "curl",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 12,
+                    "reps": 8,
+                    "at": "2026-02-12T10:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "another-c3-w1-d1",
+            "startedAt": "2026-02-13T10:00:00.000Z",
+            "position": {
+              "program": "another",
+              "cycle": 3,
+              "week": 1,
+              "day": "d1"
+            },
+            "exercises": [
+              {
+                "exercise": "dead-hang",
+                "sets": [
+                  {
+                    "index": 0,
+                    "weight": 0,
+                    "reps": 8,
+                    "at": "2026-02-13T10:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "notes": [
+          {
+            "exercise": "bench-press",
+            "text": "Pause at the bottom",
+            "createdAt": "2026-02-02T09:10:00.000Z",
+            "editedAt": "2026-02-03T09:00:00.000Z",
+            "position": {
+              "program": "upper-lower",
+              "cycle": 1,
+              "week": 1,
+              "day": "d1"
+            }
+          },
+          {
+            "exercise": "bench-press",
+            "text": "No day",
+            "createdAt": "2026-02-05T09:10:00.000Z"
+          },
+          {
+            "exercise": "plank",
+            "text": "New one",
+            "createdAt": "2026-02-06T09:10:00.000Z"
+          }
+        ],
+        "progressResets": {
+          "row": "2026-02-03T00:00:00.000Z"
+        },
+        "settings": {
+          "weightUnit": "lb",
+          "themeMode": "dark",
+          "timerBeep": "last10",
+          "plates": {
+            "bar": 20,
+            "dumbbell": 2.5,
+            "otherBar": 15,
+            "plates": [20, 10]
+          }
+        },
+        "warnings": [
+          "Technique \"Drop set\" of a custom exercise is not in the program",
+          "Swap of \"Pullover\" skipped: the program has no such exercise",
+          "3 workouts could not be placed in the program"
+        ]
+      }
+    },
+    {
+      "name": "a program with no log",
+      "export": {
+        "program": {
+          "program_name": "P",
+          "program_id": "p",
+          "weeks": {
+            "Week 2": {
+              "Day 2: B": [
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ],
+              "subtitle": "Block",
+              "Day 1: A": [
+                {
+                  "exercise name": "Press",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": [
+                    {
+                      "name": "Dip",
+                      "youtube url": "https://v/Dip"
+                    }
+                  ]
+                },
+                {
+                  "exercise name": "Curl",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ]
+            },
+            "Week 1": {
+              "Day 2: B": [
+                {
+                  "exercise name": "Row",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ],
+              "subtitle": "Block",
+              "Day 1: A": [
+                {
+                  "exercise name": "Press",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": [
+                    {
+                      "name": "Dip",
+                      "youtube url": "https://v/Dip"
+                    }
+                  ]
+                },
+                {
+                  "exercise name": "Curl",
+                  "muscle_group": "Chest",
+                  "warm-up-sets": [
+                    {
+                      "reps": "8-10",
+                      "intensity": "light",
+                      "rest-seconds": 15
+                    }
+                  ],
+                  "working-sets": [
+                    {
+                      "rep-range": "6-8",
+                      "rir": 1,
+                      "rest-seconds": 120
+                    }
+                  ],
+                  "last-intensity-technique": null,
+                  "last-intensity-sets": [],
+                  "notes": "",
+                  "alternatives": []
+                }
+              ]
+            }
+          }
+        }
+      },
+      "expected": {
+        "program": {
+          "schema": 3,
+          "id": "p",
+          "name": "P",
+          "days": [
+            {
+              "id": "d1",
+              "name": "Day 1: A",
+              "slots": [
+                {
+                  "id": "d1.press",
+                  "exercise": "press",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 15,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    }
+                  ]
+                },
+                {
+                  "id": "d1.curl",
+                  "exercise": "curl",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 15,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "d2",
+              "name": "Day 2: B",
+              "slots": [
+                {
+                  "id": "d2.row",
+                  "exercise": "row",
+                  "warmups": [
+                    {
+                      "reps": "8-10",
+                      "rest": 15,
+                      "intensity": "light"
+                    }
+                  ],
+                  "sets": [
+                    {
+                      "reps": "6-8",
+                      "rir": 1,
+                      "rest": 120
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "weeks": [
+            {
+              "label": "Block"
+            },
+            {
+              "label": "Block"
+            }
+          ]
+        },
+        "exercises": [
+          {
+            "id": "press",
+            "name": "Press",
+            "muscles": ["Chest"],
+            "subs": ["dip"]
+          },
+          {
+            "id": "dip",
+            "name": "Dip",
+            "video": "https://v/Dip"
+          },
+          {
+            "id": "curl",
+            "name": "Curl",
+            "muscles": ["Chest"]
+          },
+          {
+            "id": "row",
+            "name": "Row",
+            "muscles": ["Chest"]
+          }
+        ],
+        "cycle": 1,
+        "changes": [],
+        "workouts": [],
+        "notes": [],
+        "progressResets": {},
+        "settings": {},
+        "warnings": []
+      }
+    }
+  ]
+}

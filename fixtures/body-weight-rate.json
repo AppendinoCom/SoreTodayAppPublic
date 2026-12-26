@@ -1,0 +1,90 @@
+{
+  "about": "Shared cases of how fast the body weight moves and when it reaches a goal, and of the direction of its latest change. The app is the reference (app/lib/domain/body_weight/weight_rate.dart, body_weight.dart); the API (api/src/engine/stats/body-weight.ts) must give the same. Read by app/test/domain/body_weight/weight_rate_shared_test.dart and api/src/features/stats/progress.shared.test.ts.",
+  "cases": [
+    {
+      "name": "a steady loss toward the goal",
+      "today": "2026-04-26",
+      "goal": 78,
+      "weighIns": [
+        { "day": "2026-03-20", "kilograms": 90 },
+        { "day": "2026-03-30", "kilograms": 83 },
+        { "day": "2026-04-06", "kilograms": 82.4 },
+        { "day": "2026-04-13", "kilograms": 81.9 },
+        { "day": "2026-04-20", "kilograms": 81.2 },
+        { "day": "2026-04-26", "kilograms": 80.8 }
+      ],
+      "expected": {
+        "rate": { "kilogramsPerWeek": -0.5768798617113231, "weighIns": 5, "days": 27 },
+        "weeksToGoal": 4.85369690613528,
+        "direction": "toward"
+      }
+    },
+    {
+      "name": "moving away from the goal",
+      "today": "2026-04-26",
+      "goal": 78,
+      "weighIns": [
+        { "day": "2026-04-01", "kilograms": 80 },
+        { "day": "2026-04-10", "kilograms": 80.6 },
+        { "day": "2026-04-22", "kilograms": 81.1 }
+      ],
+      "expected": {
+        "rate": { "kilogramsPerWeek": 0.3626126126126108, "weighIns": 3, "days": 21 },
+        "weeksToGoal": null,
+        "direction": "away"
+      }
+    },
+    {
+      "name": "too slow to say when",
+      "today": "2026-04-26",
+      "goal": 78,
+      "weighIns": [
+        { "day": "2026-04-01", "kilograms": 80 },
+        { "day": "2026-04-10", "kilograms": 79.98 },
+        { "day": "2026-04-24", "kilograms": 79.96 }
+      ],
+      "expected": {
+        "rate": { "kilogramsPerWeek": -0.011985111662533202, "weighIns": 3, "days": 23 },
+        "weeksToGoal": null,
+        "direction": "neutral"
+      }
+    },
+    {
+      "name": "too few weigh-ins",
+      "today": "2026-04-26",
+      "goal": 78,
+      "weighIns": [
+        { "day": "2026-03-01", "kilograms": 82 },
+        { "day": "2026-04-10", "kilograms": 80 },
+        { "day": "2026-04-24", "kilograms": 79 }
+      ],
+      "expected": { "rate": null, "weeksToGoal": null, "direction": "toward" }
+    },
+    {
+      "name": "too few days between them",
+      "today": "2026-04-26",
+      "goal": 78,
+      "weighIns": [
+        { "day": "2026-04-18", "kilograms": 80 },
+        { "day": "2026-04-22", "kilograms": 79.5 },
+        { "day": "2026-04-26", "kilograms": 79 }
+      ],
+      "expected": { "rate": null, "weeksToGoal": null, "direction": "toward" }
+    },
+    {
+      "name": "exactly four weeks ago and ten days apart still count",
+      "today": "2026-04-26",
+      "goal": 82,
+      "weighIns": [
+        { "day": "2026-03-29", "kilograms": 79 },
+        { "day": "2026-04-02", "kilograms": 79.2 },
+        { "day": "2026-04-08", "kilograms": 79.6 }
+      ],
+      "expected": {
+        "rate": { "kilogramsPerWeek": 0.4236842105263113, "weighIns": 3, "days": 10 },
+        "weeksToGoal": 5.664596273291999,
+        "direction": "toward"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2955 @@
+{
+  "about": "Shared cases of the week planner: `plans` is the proposal for the rest of the week, `edits` a planned week after a change by hand with its rest days set right. Days are the lifter's; the week starts on Monday 2026-12-07. A `strength` of `smart` takes the sessions of the profile's split, else each entry is one session by what it trains. `fresh` and `forecast` say how fresh a region is, whole when left out. The app is the reference (app/lib/domain/week_planner); the API keeps a copy (api/src/engine/week-planner) and must agree. Read by app/test/domain/week_planner/week_planner_shared_test.dart and api/src/engine/week-planner/week-planner.shared.test.ts.",
+  "plans": [
+    {
+      "name": "a lifter who set nothing: three full-body days, a rest day kept",
+      "today": "2026-12-07",
+      "profile": null,
+      "rest_days": 1,
+      "cardio": null,
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Support",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Support",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        }
+      ]
+    },
+    {
+      "name": "upper and lower, losing fat: blocks after lifting, the rest on its own days",
+      "today": "2026-12-09",
+      "profile": { "goal": "loseFat", "daysPerWeek": 4, "sessionMinutes": 45 },
+      "rest_days": 1,
+      "cardio": null,
+      "gym": [
+        "barbell",
+        "treadmill",
+        "stationary-bike",
+        "rowing-machine",
+        "elliptical",
+        "stair-climber"
+      ],
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [
+        { "day": "2026-12-07", "focus": "upper", "cardio": 0, "hard": false },
+        { "day": "2026-12-08", "focus": null, "cardio": 1, "hard": false }
+      ],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false },
+        { "at": "2026-12-08T18:00:00", "modality": "run", "minutes": 25, "hard": false }
+      ],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-1",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-1",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-1",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "push, pull and legs five days a week with no rest day asked for",
+      "today": "2026-12-07",
+      "profile": { "goal": "generalFitness", "daysPerWeek": 5 },
+      "rest_days": 0,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": true, "minutes": 15 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": [
+        "barbell",
+        "treadmill",
+        "stationary-bike",
+        "rowing-machine",
+        "elliptical",
+        "stair-climber"
+      ],
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "push" }
+          }
+        },
+        {
+          "id": "plan-2026-12-07-1",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "pull" }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-1",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "legs", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-1",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "push" }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-1",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "hardSession",
+            "cardio": { "type": "tempo", "modality": "elliptical", "zone": 3 }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "pull" }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-1",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "hard cardio stays away from the scheduled leg day",
+      "today": "2026-12-07",
+      "profile": { "goal": "loseFat" },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "tenK",
+        "weeklyMinutes": 150,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": null,
+      "week_kind": "normal",
+      "strength": [
+        {
+          "focus": "legs",
+          "minutes": 60,
+          "title": "legs day",
+          "reason": "programSchedule",
+          "weekday": 4
+        },
+        {
+          "focus": "upper",
+          "minutes": 60,
+          "title": "upper day",
+          "reason": "programSchedule",
+          "weekday": 1
+        }
+      ],
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "upper day",
+            "minutes": 60,
+            "reason": "programSchedule",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "hardSession",
+            "cardio": { "type": "tempo", "modality": "run", "zone": 3 }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "legs day",
+            "minutes": 60,
+            "reason": "programSchedule",
+            "strength": { "source": "program", "focus": "legs", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "hardSession",
+            "cardio": { "type": "tempo", "modality": "run", "zone": 3 }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        }
+      ]
+    },
+    {
+      "name": "a key run and a rest day of their own: heavy legs keep 48 hours away",
+      "today": "2026-12-08",
+      "profile": { "goal": "generalFitness", "daysPerWeek": 4 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 90,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [
+        {
+          "id": "run",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "run", "distanceKm": 15, "effort": "hard", "importance": "key" }
+          }
+        },
+        {
+          "id": "rest",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "yourPlan", "fixed": true, "activity": { "type": "rest" } }
+        },
+        {
+          "id": "ride",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "ride", "skipped": true }
+          }
+        }
+      ],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        },
+        { "id": "ride", "day": "2026-12-10", "kind": "cardio", "sort_order": 0 },
+        { "id": "rest", "day": "2026-12-11", "kind": "rest", "sort_order": 0 },
+        { "id": "run", "day": "2026-12-12", "kind": "cardio", "sort_order": 0 },
+        {
+          "id": "plan-2026-12-12-1",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 1,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a swim race keeps the back and the shoulders free",
+      "today": "2026-12-07",
+      "profile": { "goal": "buildMuscle", "daysPerWeek": 5 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 60,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 20 }
+      },
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [],
+      "own": [
+        {
+          "id": "race",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "swim", "distanceKm": 3, "effort": "hard", "importance": "race" }
+          }
+        }
+      ],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "push" }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "pull" }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "legs", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "push" }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "pull" }
+          }
+        },
+        { "id": "race", "day": "2026-12-13", "kind": "cardio", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "a deload week: a quarter less cardio, all of it easy",
+      "today": "2026-12-07",
+      "profile": { "goal": "loseFat" },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 120,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": null,
+      "week_kind": "deload",
+      "strength": [
+        {
+          "focus": "upper",
+          "minutes": 60,
+          "title": "upper day",
+          "reason": "programNext",
+          "weekday": null,
+          "easy": "deload"
+        },
+        {
+          "focus": "lower",
+          "minutes": 60,
+          "title": "lower day",
+          "reason": "programNext",
+          "weekday": null,
+          "easy": "deload"
+        }
+      ],
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "upper day",
+            "minutes": 60,
+            "reason": "easyWeek",
+            "strength": { "source": "program", "focus": "upper", "easyWeek": "deload" }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "easyWeek",
+            "cardio": { "type": "easy", "modality": "air-bike", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "lower day",
+            "minutes": 60,
+            "reason": "easyWeek",
+            "strength": {
+              "source": "program",
+              "focus": "lower",
+              "easyWeek": "deload",
+              "legHeavy": true
+            }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "easyWeek",
+            "cardio": { "type": "easy", "modality": "air-bike", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "easyWeek",
+            "cardio": { "type": "easy", "modality": "air-bike", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        }
+      ]
+    },
+    {
+      "name": "Sunday after lifting: nothing more today",
+      "today": "2026-12-13",
+      "profile": { "daysPerWeek": 3 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 200,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [{ "day": "2026-12-13", "focus": "fullBody", "cardio": 0, "hard": false }],
+      "history": [],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": []
+    },
+    {
+      "name": "Sunday with sessions left behind: one day takes one of them",
+      "today": "2026-12-13",
+      "profile": { "daysPerWeek": 3 },
+      "rest_days": 1,
+      "cardio": null,
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tired legs today and a tired upper body on Thursday",
+      "today": "2026-12-07",
+      "profile": { "daysPerWeek": 4 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "fiveK",
+        "weeklyMinutes": 90,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [],
+      "fresh": { "legs": 0.4, "chest": 0.5 },
+      "forecast": { "2026-12-10": { "back": 0.3 }, "2026-12-08": { "legs": 0.5 } },
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Support",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Support",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Support",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "more lifting than days: two rest days come first",
+      "today": "2026-12-10",
+      "profile": { "daysPerWeek": 6 },
+      "rest_days": 2,
+      "cardio": null,
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [
+        { "day": "2026-12-07", "focus": "push", "cardio": 0, "hard": false },
+        { "day": "2026-12-08", "focus": "pull", "cardio": 0, "hard": false },
+        { "day": "2026-12-09", "focus": "legs", "cardio": 1, "hard": true }
+      ],
+      "history": [],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Support",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "push" }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Support",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "pull" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "settings from before the weekly target, no running",
+      "today": "2026-12-07",
+      "profile": { "goal": "generalFitness" },
+      "rest_days": 1,
+      "cardio": { "days": 3, "minutes": 40, "favourite": "bike", "skip": ["run", "treadmill"] },
+      "gym": [
+        "barbell",
+        "treadmill",
+        "stationary-bike",
+        "rowing-machine",
+        "elliptical",
+        "stair-climber"
+      ],
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-07-1",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 10,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "bike", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "bike", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-1",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 10,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "bike", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-1",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 10,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "bike", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "hardSession",
+            "cardio": { "type": "hiit", "modality": "bike", "zone": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "name": "only blocks after lifting: what does not fit goes onto them up to their cap",
+      "today": "2026-12-07",
+      "profile": { "goal": "generalFitness", "daysPerWeek": 4 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 150,
+        "afterLifting": { "on": true, "minutes": 20 },
+        "standalone": { "on": false, "minutes": 30 }
+      },
+      "gym": [
+        "barbell",
+        "treadmill",
+        "stationary-bike",
+        "rowing-machine",
+        "elliptical",
+        "stair-climber"
+      ],
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-07-1",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 30,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-1",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-1",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 30,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-1",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "the lifter's own cardio counts first, by its distance when it says no time",
+      "today": "2026-12-07",
+      "profile": { "goal": "loseFat", "daysPerWeek": 3 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 150,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 40 }
+      },
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [
+        {
+          "id": "ride@2026-12-09",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "ride", "distanceKm": 20, "effort": "easy" }
+          }
+        },
+        {
+          "id": "hike",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 2,
+          "document": {
+            "minutes": 90,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "hike", "effort": "easy" }
+          }
+        },
+        {
+          "id": "gym",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 90,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "strength", "effort": "hard" }
+          }
+        }
+      ],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-07-1",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "ski-erg", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        { "id": "ride@2026-12-09", "day": "2026-12-09", "kind": "cardio", "sort_order": 0 },
+        {
+          "id": "plan-2026-12-09-1",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 1,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        { "id": "gym", "day": "2026-12-11", "kind": "strength", "sort_order": 0 },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        { "id": "hike", "day": "2026-12-13", "kind": "cardio", "sort_order": 2 },
+        {
+          "id": "plan-2026-12-13-3",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 3,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a big target: longer sessions, what is left over stays out",
+      "today": "2026-12-08",
+      "profile": { "goal": "generalFitness", "daysPerWeek": 3 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 500,
+        "afterLifting": { "on": true, "minutes": 15 },
+        "standalone": { "on": true, "minutes": 45 }
+      },
+      "gym": ["barbell"],
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-1",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 68,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-1",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 68,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-1",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 68,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a beginner runner: every session easy, each a little longer",
+      "today": "2026-12-07",
+      "profile": { "goal": "loseFat", "daysPerWeek": 2 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "beginner",
+        "weeklyMinutes": 180,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": [
+        "barbell",
+        "treadmill",
+        "stationary-bike",
+        "rowing-machine",
+        "elliptical",
+        "stair-climber"
+      ],
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      ]
+    },
+    {
+      "name": "no cardio planned at all",
+      "today": "2026-12-07",
+      "profile": { "goal": "getStronger", "daysPerWeek": 4 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 0,
+        "afterLifting": { "on": false, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": null,
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [],
+      "own": [],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-09-0",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-11-0",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "upper" }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "lower", "legHeavy": true }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a day with a hard day of anything and a sport",
+      "today": "2026-12-07",
+      "profile": { "goal": "generalFitness", "daysPerWeek": 3 },
+      "rest_days": 1,
+      "cardio": {
+        "focus": "keepFit",
+        "weeklyMinutes": 100,
+        "afterLifting": { "on": true, "minutes": 10 },
+        "standalone": { "on": true, "minutes": 30 }
+      },
+      "gym": [
+        "barbell",
+        "treadmill",
+        "stationary-bike",
+        "rowing-machine",
+        "elliptical",
+        "stair-climber"
+      ],
+      "week_kind": "normal",
+      "strength": "smart",
+      "done": [],
+      "history": [
+        { "at": "2026-11-24T18:00:00", "modality": "run", "minutes": 30, "hard": false },
+        { "at": "2026-11-28T10:00:00", "modality": "treadmill", "minutes": 30, "hard": true },
+        { "at": "2026-12-01T18:00:00", "modality": "bike", "minutes": 30, "hard": false },
+        { "at": "2026-12-04T18:00:00", "modality": "rowing", "minutes": 30, "hard": false }
+      ],
+      "own": [
+        {
+          "id": "move",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "hardDay", "effort": "hard" }
+          }
+        },
+        {
+          "id": "row",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "sport", "modality": "rowing", "effort": "moderate" }
+          }
+        }
+      ],
+      "fresh": {},
+      "forecast": {},
+      "expected": [
+        {
+          "id": "plan-2026-12-07-0",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-07-1",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 10,
+            "reason": "afterLifting",
+            "cardio": { "type": "easy", "modality": "elliptical", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-08-0",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        { "id": "move", "day": "2026-12-09", "kind": "cardio", "sort_order": 0 },
+        {
+          "id": "plan-2026-12-09-1",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 1,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-10-0",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        { "id": "row", "day": "2026-12-11", "kind": "cardio", "sort_order": 0 },
+        {
+          "id": "plan-2026-12-11-1",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 1,
+          "document": {
+            "minutes": 60,
+            "reason": "splitRotation",
+            "strength": { "source": "smart", "focus": "fullBody", "legHeavy": true }
+          }
+        },
+        {
+          "id": "plan-2026-12-12-0",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restAfterHard" }
+        },
+        {
+          "id": "plan-2026-12-13-0",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "hardSession",
+            "cardio": { "type": "tempo", "modality": "elliptical", "zone": 3 }
+          }
+        }
+      ]
+    }
+  ],
+  "weeks": {
+    "week": [
+      {
+        "id": "a",
+        "day": "2026-12-07",
+        "kind": "strength",
+        "sort_order": 0,
+        "document": {
+          "title": "Upper",
+          "minutes": 60,
+          "reason": "programNext",
+          "strength": { "source": "program", "focus": "upper" }
+        }
+      },
+      {
+        "id": "b",
+        "day": "2026-12-08",
+        "kind": "rest",
+        "sort_order": 0,
+        "document": { "reason": "restDay" }
+      },
+      {
+        "id": "c",
+        "day": "2026-12-09",
+        "kind": "strength",
+        "sort_order": 0,
+        "document": {
+          "title": "Upper",
+          "minutes": 60,
+          "reason": "programNext",
+          "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+        }
+      },
+      {
+        "id": "d",
+        "day": "2026-12-09",
+        "kind": "cardio",
+        "sort_order": 1,
+        "document": {
+          "minutes": 12,
+          "reason": "zone2Base",
+          "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+        }
+      },
+      {
+        "id": "e",
+        "day": "2026-12-10",
+        "kind": "cardio",
+        "sort_order": 0,
+        "document": {
+          "minutes": 30,
+          "reason": "zone2Base",
+          "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+        }
+      },
+      {
+        "id": "f",
+        "day": "2026-12-11",
+        "kind": "rest",
+        "sort_order": 0,
+        "document": { "reason": "restDay" }
+      },
+      {
+        "id": "g",
+        "day": "2026-12-12",
+        "kind": "strength",
+        "sort_order": 0,
+        "document": {
+          "title": "Upper",
+          "minutes": 60,
+          "reason": "programNext",
+          "strength": { "source": "program", "focus": "upper" }
+        }
+      },
+      {
+        "id": "h",
+        "day": "2026-12-13",
+        "kind": "rest",
+        "sort_order": 0,
+        "document": { "reason": "yourPlan", "fixed": true, "activity": { "type": "rest" } }
+      }
+    ],
+    "short": [
+      {
+        "id": "a",
+        "day": "2026-12-07",
+        "kind": "strength",
+        "sort_order": 0,
+        "document": {
+          "title": "Upper",
+          "minutes": 60,
+          "reason": "programNext",
+          "strength": { "source": "program", "focus": "upper" }
+        }
+      },
+      {
+        "id": "b",
+        "day": "2026-12-08",
+        "kind": "rest",
+        "sort_order": 0,
+        "document": { "reason": "restDay" }
+      },
+      {
+        "id": "c",
+        "day": "2026-12-09",
+        "kind": "strength",
+        "sort_order": 0,
+        "document": {
+          "title": "Upper",
+          "minutes": 60,
+          "reason": "programNext",
+          "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+        }
+      },
+      {
+        "id": "e",
+        "day": "2026-12-10",
+        "kind": "cardio",
+        "sort_order": 0,
+        "document": {
+          "minutes": 30,
+          "reason": "zone2Base",
+          "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+        }
+      },
+      {
+        "id": "f",
+        "day": "2026-12-11",
+        "kind": "rest",
+        "sort_order": 0,
+        "document": { "reason": "restDay" }
+      },
+      {
+        "id": "g",
+        "day": "2026-12-12",
+        "kind": "strength",
+        "sort_order": 0,
+        "document": {
+          "title": "Upper",
+          "minutes": 60,
+          "reason": "programNext",
+          "strength": { "source": "program", "focus": "upper" }
+        }
+      },
+      {
+        "id": "h",
+        "day": "2026-12-13",
+        "kind": "rest",
+        "sort_order": 0,
+        "document": { "reason": "yourPlan", "fixed": true, "activity": { "type": "rest" } }
+      }
+    ]
+  },
+  "edits": [
+    {
+      "name": "moving a session onto a rest day takes its place; the day it left rests",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "move": "e", "to": "2026-12-11" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "rest-2026-12-10",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "a moved session goes after what the day has",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "move": "g", "to": "2026-12-10" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-10",
+          "kind": "strength",
+          "sort_order": 1,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "rest-2026-12-12",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "a block after lifting may go to another day",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "move": "d", "to": "2026-12-13" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "nothing goes into the past",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "move": "e", "to": "2026-12-08" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "a rest day does not move",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "move": "f", "to": "2026-12-10" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "nothing goes to another week",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "move": "e", "to": "2026-12-14" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "two days trade all they hold",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "swap": ["2026-12-09", "2026-12-11"] },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-09",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "a day gone trades nothing",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "swap": ["2026-12-08", "2026-12-11"] },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "a removed session leaves a rest day",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": { "remove": "e" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "rest-2026-12-10",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "today already trained gets no rest day",
+      "today": "2026-12-09",
+      "week": "short",
+      "busy": ["2026-12-07", "2026-12-09"],
+      "change": { "move": "c", "to": "2026-12-12" },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 1,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    },
+    {
+      "name": "an added session goes last on its day",
+      "today": "2026-12-09",
+      "week": "week",
+      "busy": ["2026-12-07"],
+      "change": {
+        "add": {
+          "id": "new",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      },
+      "expected": [
+        {
+          "id": "a",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "b",
+          "day": "2026-12-08",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "c",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper", "legHeavy": true }
+          }
+        },
+        {
+          "id": "d",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 12,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "e",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "f",
+          "day": "2026-12-11",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "g",
+          "day": "2026-12-12",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "new",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        { "id": "h", "day": "2026-12-13", "kind": "rest", "sort_order": 0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "about": "A workout's time, pauses left out, shared by the app (domain/stats/training_sets.dart workoutDuration) and the API (engine/stats/workout-totals.ts durationSeconds). durationSeconds is null when the time says nothing: no end, or a span over 6 hours. Made-up values only.",
+  "cases": [
+    {
+      "name": "a finished workout without pauses runs from start to finish",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": "2026-12-01T09:00:00.000Z",
+      "pausedSeconds": 0,
+      "pausedAt": null,
+      "setsLoggedAt": ["2026-12-01T08:10:00.000Z"],
+      "durationSeconds": 3600
+    },
+    {
+      "name": "ended pauses are left out of a finished workout",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": "2026-12-01T09:00:00.000Z",
+      "pausedSeconds": 900,
+      "pausedAt": null,
+      "setsLoggedAt": ["2026-12-01T08:10:00.000Z"],
+      "durationSeconds": 2700
+    },
+    {
+      "name": "an unfinished workout runs to its last set, the pause going on counted only up to it",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": null,
+      "pausedSeconds": 300,
+      "pausedAt": "2026-12-01T08:40:00.000Z",
+      "setsLoggedAt": ["2026-12-01T08:20:00.000Z", "2026-12-01T08:30:00.000Z"],
+      "durationSeconds": 1500
+    },
+    {
+      "name": "a pause going on before the last set counts up to that set",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": null,
+      "pausedSeconds": 0,
+      "pausedAt": "2026-12-01T08:20:00.000Z",
+      "setsLoggedAt": ["2026-12-01T08:30:00.000Z"],
+      "durationSeconds": 1200
+    },
+    {
+      "name": "a long pause does not make the workout say nothing",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": "2026-12-01T16:00:00.000Z",
+      "pausedSeconds": 25200,
+      "pausedAt": null,
+      "setsLoggedAt": [],
+      "durationSeconds": 3600
+    },
+    {
+      "name": "over six hours trained says nothing",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": "2026-12-01T15:00:00.000Z",
+      "pausedSeconds": 0,
+      "pausedAt": null,
+      "setsLoggedAt": [],
+      "durationSeconds": null
+    },
+    {
+      "name": "a workout paused for all of it says nothing",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": "2026-12-01T08:30:00.000Z",
+      "pausedSeconds": 1800,
+      "pausedAt": null,
+      "setsLoggedAt": [],
+      "durationSeconds": null
+    },
+    {
+      "name": "an unfinished workout without sets has no end",
+      "startedAt": "2026-12-01T08:00:00.000Z",
+      "completedAt": null,
+      "pausedSeconds": 0,
+      "pausedAt": "2026-12-01T08:05:00.000Z",
+      "setsLoggedAt": [],
+      "durationSeconds": null
+    }
+  ]
+}

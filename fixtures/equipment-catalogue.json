@@ -1,0 +1,889 @@
+{
+  "about": "The equipment a gym can have, as the app keeps it (app/lib/domain/gym): what each item is called, its category and which weights it carries; and what a search over it finds. The app and the API answer from their own copy, both are held to this file.",
+  "categories": [
+    {
+      "id": "freeWeights",
+      "name": "Free weights"
+    },
+    {
+      "id": "benchesRacks",
+      "name": "Benches and racks"
+    },
+    {
+      "id": "cable",
+      "name": "Cables"
+    },
+    {
+      "id": "machines",
+      "name": "Machines"
+    },
+    {
+      "id": "bandsSuspension",
+      "name": "Bands and suspension"
+    },
+    {
+      "id": "cardio",
+      "name": "Cardio"
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories"
+    }
+  ],
+  "items": [
+    {
+      "id": "dumbbell",
+      "name": "Dumbbells",
+      "category": "freeWeights",
+      "weights": "dumbbells"
+    },
+    {
+      "id": "adjustable-dumbbells",
+      "name": "Adjustable dumbbells",
+      "category": "freeWeights",
+      "weights": "dumbbells"
+    },
+    {
+      "id": "dumbbell-handles",
+      "name": "Loadable dumbbell handles",
+      "category": "freeWeights",
+      "weights": "plates"
+    },
+    {
+      "id": "barbell",
+      "name": "Barbell",
+      "category": "freeWeights",
+      "weights": "plates"
+    },
+    {
+      "id": "ez-bar",
+      "name": "EZ curl bar",
+      "category": "freeWeights",
+      "weights": "plates"
+    },
+    {
+      "id": "trap-bar",
+      "name": "Trap bar",
+      "category": "freeWeights",
+      "weights": "plates"
+    },
+    {
+      "id": "safety-squat-bar",
+      "name": "Safety squat bar",
+      "category": "freeWeights",
+      "weights": "plates"
+    },
+    {
+      "id": "fixed-barbells",
+      "name": "Fixed-weight barbells",
+      "category": "freeWeights",
+      "weights": null
+    },
+    {
+      "id": "weight-plates",
+      "name": "Weight plates",
+      "category": "freeWeights",
+      "weights": "plates"
+    },
+    {
+      "id": "kettlebell",
+      "name": "Kettlebells",
+      "category": "freeWeights",
+      "weights": "kettlebells"
+    },
+    {
+      "id": "medicine-ball",
+      "name": "Medicine ball",
+      "category": "freeWeights",
+      "weights": null
+    },
+    {
+      "id": "slam-ball",
+      "name": "Slam ball",
+      "category": "freeWeights",
+      "weights": null
+    },
+    {
+      "id": "sandbag",
+      "name": "Sandbag",
+      "category": "freeWeights",
+      "weights": null
+    },
+    {
+      "id": "weight-vest",
+      "name": "Weight vest",
+      "category": "freeWeights",
+      "weights": null
+    },
+    {
+      "id": "dip-belt",
+      "name": "Dip belt",
+      "category": "freeWeights",
+      "weights": null
+    },
+    {
+      "id": "ankle-weights",
+      "name": "Ankle weights",
+      "category": "freeWeights",
+      "weights": null
+    },
+    {
+      "id": "flat-bench",
+      "name": "Flat bench",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "adjustable-bench",
+      "name": "Adjustable bench",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "incline-bench",
+      "name": "Incline bench",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "decline-bench",
+      "name": "Decline bench",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "bench-press-station",
+      "name": "Bench press station",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "preacher-bench",
+      "name": "Preacher bench",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "squat-rack",
+      "name": "Squat rack",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "power-rack",
+      "name": "Power rack",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "smith-machine",
+      "name": "Smith machine",
+      "category": "benchesRacks",
+      "weights": "plates"
+    },
+    {
+      "id": "pull-up-bar",
+      "name": "Pull-up bar",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "dip-station",
+      "name": "Dip station",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "captains-chair",
+      "name": "Captain's chair",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "roman-chair",
+      "name": "Hyperextension bench",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "glute-ham-developer",
+      "name": "Glute-ham developer",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "landmine",
+      "name": "Landmine",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "plyo-box",
+      "name": "Plyo box",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "step-platform",
+      "name": "Step platform",
+      "category": "benchesRacks",
+      "weights": null
+    },
+    {
+      "id": "dual-cable",
+      "name": "Dual adjustable pulley",
+      "category": "cable",
+      "weights": "stack"
+    },
+    {
+      "id": "cable-crossover",
+      "name": "Cable crossover",
+      "category": "cable",
+      "weights": "stack"
+    },
+    {
+      "id": "single-cable",
+      "name": "Single cable column",
+      "category": "cable",
+      "weights": "stack"
+    },
+    {
+      "id": "lat-pulldown",
+      "name": "Lat pulldown",
+      "category": "cable",
+      "weights": "stack"
+    },
+    {
+      "id": "seated-cable-row",
+      "name": "Seated cable row",
+      "category": "cable",
+      "weights": "stack"
+    },
+    {
+      "id": "rope-attachment",
+      "name": "Rope attachment",
+      "category": "cable",
+      "weights": null
+    },
+    {
+      "id": "straight-bar-attachment",
+      "name": "Straight bar attachment",
+      "category": "cable",
+      "weights": null
+    },
+    {
+      "id": "v-bar-attachment",
+      "name": "V-bar attachment",
+      "category": "cable",
+      "weights": null
+    },
+    {
+      "id": "lat-bar-attachment",
+      "name": "Lat bar attachment",
+      "category": "cable",
+      "weights": null
+    },
+    {
+      "id": "d-handles",
+      "name": "D-handles",
+      "category": "cable",
+      "weights": null
+    },
+    {
+      "id": "ankle-strap",
+      "name": "Ankle strap",
+      "category": "cable",
+      "weights": null
+    },
+    {
+      "id": "leg-press",
+      "name": "Leg press",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "hack-squat",
+      "name": "Hack squat",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "pendulum-squat",
+      "name": "Pendulum squat",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "belt-squat",
+      "name": "Belt squat",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "leg-extension",
+      "name": "Leg extension",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "seated-leg-curl",
+      "name": "Seated leg curl",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "lying-leg-curl",
+      "name": "Lying leg curl",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "standing-leg-curl",
+      "name": "Standing leg curl",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "hip-abductor",
+      "name": "Hip abductor",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "hip-adductor",
+      "name": "Hip adductor",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "hip-thrust-machine",
+      "name": "Hip thrust machine",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "glute-kickback-machine",
+      "name": "Glute kickback machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "standing-calf-raise",
+      "name": "Standing calf raise",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "seated-calf-raise",
+      "name": "Seated calf raise",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "chest-press",
+      "name": "Chest press",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "incline-chest-press",
+      "name": "Incline chest press",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "pec-deck",
+      "name": "Pec deck / rear delt fly",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "shoulder-press",
+      "name": "Shoulder press",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "lateral-raise-machine",
+      "name": "Lateral raise machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "row-machine",
+      "name": "Chest-supported row machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "t-bar-row",
+      "name": "T-bar row",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "pulldown-machine",
+      "name": "Plate-loaded pulldown",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "pullover-machine",
+      "name": "Pullover machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "assisted-pull-up",
+      "name": "Assisted pull-up / dip",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "bicep-curl-machine",
+      "name": "Bicep curl machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "triceps-machine",
+      "name": "Triceps / dip machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "back-extension-machine",
+      "name": "Back extension machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "reverse-hyper",
+      "name": "Reverse hyper",
+      "category": "machines",
+      "weights": "plates"
+    },
+    {
+      "id": "ab-crunch-machine",
+      "name": "Ab crunch machine",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "rotary-torso",
+      "name": "Rotary torso",
+      "category": "machines",
+      "weights": "stack"
+    },
+    {
+      "id": "resistance-bands",
+      "name": "Resistance bands",
+      "category": "bandsSuspension",
+      "weights": "bands"
+    },
+    {
+      "id": "loop-bands",
+      "name": "Loop bands",
+      "category": "bandsSuspension",
+      "weights": "bands"
+    },
+    {
+      "id": "pull-up-bands",
+      "name": "Pull-up assist bands",
+      "category": "bandsSuspension",
+      "weights": "bands"
+    },
+    {
+      "id": "suspension-trainer",
+      "name": "Suspension trainer",
+      "category": "bandsSuspension",
+      "weights": null
+    },
+    {
+      "id": "gymnastic-rings",
+      "name": "Gymnastic rings",
+      "category": "bandsSuspension",
+      "weights": null
+    },
+    {
+      "id": "treadmill",
+      "name": "Treadmill",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "rowing-machine",
+      "name": "Rowing machine",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "stationary-bike",
+      "name": "Stationary bike",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "recumbent-bike",
+      "name": "Recumbent bike",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "spin-bike",
+      "name": "Spin bike",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "air-bike",
+      "name": "Air bike",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "elliptical",
+      "name": "Elliptical",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "stair-climber",
+      "name": "Stair climber",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "ski-erg",
+      "name": "Ski erg",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "arm-ergometer",
+      "name": "Arm ergometer",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "jump-rope",
+      "name": "Jump rope",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "pool",
+      "name": "Swimming pool",
+      "category": "cardio",
+      "weights": null
+    },
+    {
+      "id": "ab-wheel",
+      "name": "Ab wheel",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "stability-ball",
+      "name": "Stability ball",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "bosu",
+      "name": "BOSU ball",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "foam-roller",
+      "name": "Foam roller",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "exercise-mat",
+      "name": "Exercise mat",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "sled",
+      "name": "Push sled",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "battle-ropes",
+      "name": "Battle ropes",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "climbing-rope",
+      "name": "Climbing rope",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "stretching-strap",
+      "name": "Stretching strap",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "parallettes",
+      "name": "Parallettes",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "hand-gripper",
+      "name": "Hand gripper",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "wrist-roller",
+      "name": "Wrist roller",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "tire",
+      "name": "Tire",
+      "category": "accessories",
+      "weights": null
+    },
+    {
+      "id": "sledgehammer",
+      "name": "Sledgehammer",
+      "category": "accessories",
+      "weights": null
+    }
+  ],
+  "searches": [
+    {
+      "query": "",
+      "count": 105
+    },
+    {
+      "query": "bench",
+      "ids": [
+        "flat-bench",
+        "adjustable-bench",
+        "incline-bench",
+        "decline-bench",
+        "bench-press-station",
+        "preacher-bench",
+        "squat-rack",
+        "power-rack",
+        "smith-machine",
+        "pull-up-bar",
+        "dip-station",
+        "captains-chair",
+        "roman-chair",
+        "glute-ham-developer",
+        "landmine",
+        "plyo-box",
+        "step-platform"
+      ]
+    },
+    {
+      "query": "seated row",
+      "ids": ["seated-cable-row", "row-machine"]
+    },
+    {
+      "query": "ROWER",
+      "ids": ["rowing-machine"]
+    },
+    {
+      "query": "  bar  pull ",
+      "ids": ["pull-up-bar"]
+    },
+    {
+      "query": "exercise bike",
+      "ids": ["stationary-bike"]
+    },
+    {
+      "query": "hand bike",
+      "ids": ["arm-ergometer"]
+    },
+    {
+      "query": "cable",
+      "ids": [
+        "dual-cable",
+        "cable-crossover",
+        "single-cable",
+        "lat-pulldown",
+        "seated-cable-row",
+        "rope-attachment",
+        "straight-bar-attachment",
+        "v-bar-attachment",
+        "lat-bar-attachment",
+        "d-handles",
+        "ankle-strap"
+      ]
+    },
+    {
+      "query": "t-bar",
+      "ids": ["t-bar-row"]
+    },
+    {
+      "query": "warp drive",
+      "ids": []
+    }
+  ],
+  "presets": {
+    "commercial": [
+      "dumbbell",
+      "adjustable-dumbbells",
+      "dumbbell-handles",
+      "barbell",
+      "ez-bar",
+      "trap-bar",
+      "safety-squat-bar",
+      "fixed-barbells",
+      "weight-plates",
+      "kettlebell",
+      "medicine-ball",
+      "slam-ball",
+      "sandbag",
+      "weight-vest",
+      "dip-belt",
+      "ankle-weights",
+      "flat-bench",
+      "adjustable-bench",
+      "incline-bench",
+      "decline-bench",
+      "bench-press-station",
+      "preacher-bench",
+      "squat-rack",
+      "power-rack",
+      "smith-machine",
+      "pull-up-bar",
+      "dip-station",
+      "captains-chair",
+      "roman-chair",
+      "glute-ham-developer",
+      "landmine",
+      "plyo-box",
+      "step-platform",
+      "dual-cable",
+      "cable-crossover",
+      "single-cable",
+      "lat-pulldown",
+      "seated-cable-row",
+      "rope-attachment",
+      "straight-bar-attachment",
+      "v-bar-attachment",
+      "lat-bar-attachment",
+      "d-handles",
+      "ankle-strap",
+      "leg-press",
+      "hack-squat",
+      "pendulum-squat",
+      "belt-squat",
+      "leg-extension",
+      "seated-leg-curl",
+      "lying-leg-curl",
+      "standing-leg-curl",
+      "hip-abductor",
+      "hip-adductor",
+      "hip-thrust-machine",
+      "glute-kickback-machine",
+      "standing-calf-raise",
+      "seated-calf-raise",
+      "chest-press",
+      "incline-chest-press",
+      "pec-deck",
+      "shoulder-press",
+      "lateral-raise-machine",
+      "row-machine",
+      "t-bar-row",
+      "pulldown-machine",
+      "pullover-machine",
+      "assisted-pull-up",
+      "bicep-curl-machine",
+      "triceps-machine",
+      "back-extension-machine",
+      "reverse-hyper",
+      "ab-crunch-machine",
+      "rotary-torso",
+      "resistance-bands",
+      "loop-bands",
+      "pull-up-bands",
+      "suspension-trainer",
+      "gymnastic-rings",
+      "treadmill",
+      "rowing-machine",
+      "stationary-bike",
+      "recumbent-bike",
+      "spin-bike",
+      "air-bike",
+      "elliptical",
+      "stair-climber",
+      "ski-erg",
+      "arm-ergometer",
+      "jump-rope",
+      "pool",
+      "ab-wheel",
+      "stability-ball",
+      "bosu",
+      "foam-roller",
+      "exercise-mat",
+      "sled",
+      "battle-ropes",
+      "climbing-rope",
+      "stretching-strap",
+      "parallettes",
+      "hand-gripper",
+      "wrist-roller",
+      "tire",
+      "sledgehammer"
+    ],
+    "home": [
+      "adjustable-dumbbells",
+      "adjustable-bench",
+      "pull-up-bar",
+      "resistance-bands",
+      "loop-bands",
+      "jump-rope",
+      "foam-roller",
+      "exercise-mat"
+    ],
+    "hotel": [
+      "dumbbell",
+      "adjustable-bench",
+      "treadmill",
+      "stationary-bike",
+      "elliptical",
+      "stability-ball",
+      "exercise-mat"
+    ],
+    "bodyweight": ["exercise-mat"],
+    "outdoors": ["flat-bench", "pull-up-bar", "dip-station", "step-platform", "parallettes"]
+  },
+  "reads": [
+    {
+      "name": "items come in the order of the catalogue",
+      "stored": ["treadmill", "dumbbell", "flat-bench"],
+      "items": ["dumbbell", "flat-bench", "treadmill"]
+    },
+    {
+      "name": "a coarse word stands for its items",
+      "stored": ["bench", "barbell", "rope"],
+      "items": ["barbell", "flat-bench", "adjustable-bench", "jump-rope"]
+    },
+    {
+      "name": "an id twice counts once",
+      "stored": ["dumbbell", "dumbbell", "added-weight"],
+      "items": ["dumbbell", "weight-plates", "dip-belt"]
+    },
+    {
+      "name": "an id nobody knows is not an item",
+      "stored": ["outdoor-running", "hoverboard", "ring"],
+      "items": []
+    }
+  ]
+}

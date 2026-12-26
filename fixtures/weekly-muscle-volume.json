@@ -1,0 +1,226 @@
+{
+  "about": "Shared cases of the weekly muscle volume. The app (app/lib/domain/stats/muscle_volume.dart) is the reference; the API (api/src/engine/stats/weekly-volume.ts) must give the same numbers. Read by app/test/domain/stats/muscle_volume_shared_test.dart and api/src/features/stats/weekly-volume.shared.test.ts. Workouts start at noon UTC, so no time zone moves them to another day. `sets` per muscle is the credited figure the app shows; `workSets` is every work set of the week once.",
+  "exercises": {
+    "bench": { "primaryMuscles": ["Chest"], "secondaryMuscles": ["Triceps", "Front Delts"] },
+    "row": { "primaryMuscles": ["Back"], "secondaryMuscles": ["Biceps"] },
+    "pulldown": { "primaryMuscles": ["Back", "Lats"], "secondaryMuscles": ["Traps"] },
+    "burpee": { "primaryMuscles": ["Full Body"], "secondaryMuscles": [] },
+    "raise": { "primaryMuscles": ["side-delts"], "secondaryMuscles": [" rear delts "] },
+    "squat": { "primaryMuscles": ["Legs"], "secondaryMuscles": ["Lower Back"] },
+    "run": { "primaryMuscles": ["Cardio"], "secondaryMuscles": [] },
+    "plank": { "primaryMuscles": ["Abs"], "secondaryMuscles": ["Obliques"] },
+    "odd": { "primaryMuscles": ["Upper Back"], "secondaryMuscles": [] }
+  },
+  "cases": [
+    {
+      "name": "working sets count whole, warm-ups nothing, a drop half; secondary muscles half",
+      "workouts": [
+        {
+          "startedAt": "2026-03-04T12:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "warmup", "weight": 40, "reps": 10 },
+                { "type": "working", "weight": 80, "reps": 8 },
+                { "type": "working", "weight": 80, "reps": 8 },
+                { "type": "working", "weight": 80, "reps": 7 },
+                { "type": "drop", "weight": 60, "reps": 6 }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "weekStart": "2026-03-02",
+          "workSets": 4,
+          "muscles": { "Chest": 3.5, "Triceps": 1.75, "Front Delts": 1.75 }
+        }
+      ]
+    },
+    {
+      "name": "a region spreads over its muscles and the larger share wins",
+      "workouts": [
+        {
+          "startedAt": "2026-03-03T12:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "row",
+              "sets": [
+                { "type": "working", "weight": 60, "reps": 10 },
+                { "type": "working", "weight": 60, "reps": 10 }
+              ]
+            },
+            {
+              "exerciseId": "pulldown",
+              "sets": [{ "type": "working", "weight": 50, "reps": 12 }]
+            }
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "weekStart": "2026-03-02",
+          "workSets": 3,
+          "muscles": {
+            "Lats": 3,
+            "Mid Back": 3,
+            "Traps": 1.5,
+            "Lower Back": 1.5,
+            "Biceps": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "full body, spelling variants, myo-reps, partials and extensions",
+      "workouts": [
+        {
+          "startedAt": "2026-03-05T12:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "burpee",
+              "sets": [{ "type": "working", "reps": 15 }]
+            },
+            {
+              "exerciseId": "raise",
+              "sets": [
+                { "type": "working", "weight": 10, "reps": 15 },
+                { "type": "myoRep", "weight": 10, "reps": 5 },
+                { "type": "partial", "weight": 10, "reps": 6 },
+                { "type": "extension", "weightText": "band", "reps": 8 }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "weekStart": "2026-03-02",
+          "workSets": 5,
+          "muscles": {
+            "Side Delts": 3,
+            "Rear Delts": 1.25,
+            "Quads": 0.5,
+            "Hamstrings": 0.5,
+            "Glutes": 0.5,
+            "Chest": 0.5,
+            "Lats": 0.5,
+            "Mid Back": 0.5,
+            "Front Delts": 0.5,
+            "Abs": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "distance sets, cardio, holds without reps, empty sets and unknown muscles or exercises count nothing",
+      "workouts": [
+        {
+          "startedAt": "2026-03-06T12:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            },
+            {
+              "exerciseId": "squat",
+              "sets": [
+                { "type": "working", "seconds": 600, "meters": 1000 },
+                { "type": "working" },
+                { "type": "working", "weight": 100, "reps": 5 }
+              ]
+            },
+            {
+              "exerciseId": "plank",
+              "sets": [
+                { "type": "working", "seconds": 60 },
+                { "type": "hold", "seconds": 20 }
+              ]
+            },
+            {
+              "exerciseId": "odd",
+              "sets": [{ "type": "working", "weight": 30, "reps": 10 }]
+            },
+            {
+              "exerciseId": "not-in-library",
+              "sets": [{ "type": "working", "weight": 30, "reps": 10 }]
+            }
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "weekStart": "2026-03-02",
+          "workSets": 6,
+          "muscles": {
+            "Quads": 1,
+            "Hamstrings": 1,
+            "Glutes": 1,
+            "Calves": 0.5,
+            "Adductors": 0.5,
+            "Lower Back": 0.5,
+            "Abs": 1,
+            "Obliques": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "each part of a run is a set of the workout, warm-up apart, and of no muscle",
+      "workouts": [
+        {
+          "startedAt": "2026-03-06T12:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [
+                { "type": "warmup", "seconds": 600, "meters": 1500 },
+                { "type": "working", "seconds": 240, "meters": 1000 },
+                { "type": "working", "seconds": 120, "meters": 200 },
+                { "type": "working", "seconds": 240, "meters": 1000 }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [{ "weekStart": "2026-03-02", "workSets": 3, "muscles": {} }]
+    },
+    {
+      "name": "weeks run Monday to Sunday",
+      "workouts": [
+        {
+          "startedAt": "2026-03-08T12:00:00Z",
+          "exercises": [
+            { "exerciseId": "bench", "sets": [{ "type": "working", "weight": 80, "reps": 8 }] }
+          ]
+        },
+        {
+          "startedAt": "2026-03-09T12:00:00Z",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "working", "weight": 80, "reps": 8 },
+                { "type": "working", "weight": 80, "reps": 8 }
+              ]
+            }
+          ]
+        }
+      ],
+      "weeks": [
+        {
+          "weekStart": "2026-03-02",
+          "workSets": 1,
+          "muscles": { "Chest": 1, "Triceps": 0.5, "Front Delts": 0.5 }
+        },
+        {
+          "weekStart": "2026-03-09",
+          "workSets": 2,
+          "muscles": { "Chest": 2, "Triceps": 1, "Front Delts": 1 }
+        }
+      ]
+    }
+  ]
+}

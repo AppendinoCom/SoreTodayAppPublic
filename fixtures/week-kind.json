@@ -1,0 +1,16 @@
+{
+  "about": "Shared cases of the kind of a program week: the chosen kind wins, else the label decides. The app is the reference (app/lib/domain/model/program.dart ProgramWeek.kind, week_kind.dart); the API (api/src/engine/plan/week-kind.ts) and the MCP server (mcp/src/tools/week-kind.ts) keep copies and must agree. Read by app/test/domain/model/week_kind_shared_test.dart, api/src/features/plan/week-kind.shared.test.ts and mcp/src/tools/week-kind.shared.test.ts.",
+  "cases": [
+    { "week": {}, "kind": "normal" },
+    { "week": { "label": "Intro Week" }, "kind": "intro" },
+    { "week": { "label": "Week 1 (INTRO)" }, "kind": "intro" },
+    { "week": { "label": "intro-week" }, "kind": "intro" },
+    { "week": { "label": "Introduction" }, "kind": "normal" },
+    { "week": { "label": "Block 2 - Deload Week" }, "kind": "deload" },
+    { "week": { "label": "Deloaded" }, "kind": "deload" },
+    { "week": { "label": "Deload", "kind": "normal" }, "kind": "normal" },
+    { "week": { "label": "Week 3", "kind": "deload" }, "kind": "deload" },
+    { "week": { "label": "Intro", "kind": "peak" }, "kind": "intro" },
+    { "week": { "kind": "intro" }, "kind": "intro" }
+  ]
+}

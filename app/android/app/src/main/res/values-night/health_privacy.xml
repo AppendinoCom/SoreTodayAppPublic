@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AppPalette.dark for HealthPrivacyActivity. -->
+<resources>
+    <color name="health_privacy_text">#F2F3F5</color>
+    <color name="health_privacy_body">#9CA3AF</color>
+    <color name="health_privacy_link">#5BB5B5</color>
+    <bool name="health_privacy_dark_icons">false</bool>
+</resources>

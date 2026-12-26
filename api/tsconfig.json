@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "noEmit": true,
+    // @soretoday/mcp from its source, so checking the types needs no build of it.
+    "customConditions": ["@soretoday/source"]
+  },
+  "include": ["src", "scripts", "vitest.config.ts"]
+}

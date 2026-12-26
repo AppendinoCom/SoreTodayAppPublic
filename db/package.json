@@ -1,0 +1,17 @@
+{
+  "name": "@soretoday/db",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Supabase local stack (Postgres + Auth) and SQL migrations; run scripts via `corepack pnpm --filter @soretoday/db <script>`.",
+  "scripts": {
+    "start": "supabase start -x postgrest",
+    "stop": "supabase stop",
+    "reset": "supabase db reset --local",
+    "status": "supabase status",
+    "gen-types": "corepack pnpm --filter @soretoday/api db:codegen",
+    "push": "supabase db push"
+  },
+  "devDependencies": {
+    "supabase": "^2.121.0"
+  }
+}

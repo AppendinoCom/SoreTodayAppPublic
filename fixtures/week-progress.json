@@ -1,0 +1,2077 @@
+{
+  "about": "Shared cases of a planned week against the log: where each item stands, its cardio planned again around what happened (`shown` holds the minutes that changed), the totals and how fresh the legs and the upper body will be (`weeks`); the sessions a program or a week of routines asks for (`candidates`, `routine_weeks`); what an activity that matters proposes about the program days near it (`proposals`, for the program on its schedule) and which sets an accepted one takes out of the day (`lighter`). Moments are the lifter's local time; a set with `times` stands for as many alike. The app is the reference (app/lib/domain/week_planner, app/lib/domain/week_plan); the API keeps a copy (api/src/engine/week-planner) and must agree. Read by app/test/domain/week_planner/week_progress_shared_test.dart and api/src/features/week-planner/week-progress.shared.test.ts.",
+  "exercises": {
+    "bench": { "primaryMuscles": ["Chest"], "secondaryMuscles": ["Triceps", "Front Delts"] },
+    "squat": { "primaryMuscles": ["Quads", "Glutes"], "secondaryMuscles": ["Lower Back"] },
+    "row": { "primaryMuscles": ["Back"], "secondaryMuscles": ["Biceps"] },
+    "curl": { "primaryMuscles": ["Biceps"], "secondaryMuscles": [] },
+    "raise": { "primaryMuscles": ["Side Delts"], "secondaryMuscles": [] },
+    "pullup": { "primaryMuscles": ["Lats"], "secondaryMuscles": ["Biceps"] },
+    "calf": { "primaryMuscles": ["Calves"], "secondaryMuscles": [] },
+    "run": {
+      "primaryMuscles": ["Cardio"],
+      "secondaryMuscles": [],
+      "name": "Run (Outdoor)",
+      "inputMode": "distance"
+    },
+    "bike": {
+      "primaryMuscles": ["Cardio"],
+      "secondaryMuscles": [],
+      "name": "Stationary Bike",
+      "inputMode": "distance"
+    }
+  },
+  "program": {
+    "id": "p",
+    "name": "Upper and lower",
+    "days": [
+      {
+        "id": "u1",
+        "name": "Upper A",
+        "slots": [
+          {
+            "id": "u1.a",
+            "exercise": "bench",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ],
+            "warmups": [{ "reps": "10", "rest": 60 }]
+          },
+          {
+            "id": "u1.b",
+            "exercise": "row",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          },
+          {
+            "id": "u1.c",
+            "exercise": "curl",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "l1",
+        "name": "Lower A",
+        "slots": [
+          {
+            "id": "l1.a",
+            "exercise": "squat",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          },
+          {
+            "id": "l1.b",
+            "exercise": "calf",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          }
+        ]
+      },
+      { "id": "off", "name": "Rest", "slots": [] },
+      {
+        "id": "p1",
+        "name": "Push",
+        "slots": [
+          {
+            "id": "p1.a",
+            "exercise": "bench",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          },
+          {
+            "id": "p1.b",
+            "exercise": "raise",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "x1",
+        "name": "Pull",
+        "slots": [
+          {
+            "id": "x1.a",
+            "exercise": "pullup",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          },
+          { "id": "x1.b", "exercise": "curl", "sets": [{ "reps": "8-10", "rest": 120 }] }
+        ]
+      },
+      {
+        "id": "c1",
+        "name": "Conditioning",
+        "slots": [
+          { "id": "c1.a", "exercise": "run", "sets": [{ "reps": "8-10", "rest": 120 }] },
+          {
+            "id": "c1.b",
+            "exercise": "unknown",
+            "sets": [
+              { "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 120 }
+            ]
+          }
+        ]
+      }
+    ],
+    "weeks": [{}, { "kind": "deload" }]
+  },
+  "schedule": [
+    { "weekday": 1, "day": "u1" },
+    { "weekday": 2, "day": "l1" },
+    { "weekday": 4, "day": "p1" },
+    { "weekday": 5, "day": "x1" },
+    { "weekday": 6 }
+  ],
+  "weeks": [
+    {
+      "name": "a week not begun",
+      "now": "2026-12-07T08:00:00",
+      "workouts": [],
+      "items": [
+        {
+          "id": "mon",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "block",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "tue",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "wed",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "wedblock",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "thu",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "fri",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "friblock",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "sat",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "sun",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      ],
+      "target": 150,
+      "session_minutes": 30,
+      "expected": {
+        "status": {
+          "mon": "today",
+          "block": "today",
+          "tue": "upcoming",
+          "wed": "upcoming",
+          "wedblock": "upcoming",
+          "thu": "upcoming",
+          "fri": "upcoming",
+          "friblock": "upcoming",
+          "sat": "upcoming",
+          "sun": "upcoming"
+        },
+        "shown": {},
+        "totals": {
+          "strength_planned": 3,
+          "strength_done": 0,
+          "cardio_planned": 3,
+          "cardio_done": 0,
+          "work_sets": 0,
+          "cardio_minutes_planned": 150,
+          "cardio_minutes_done": 0,
+          "cardio_minutes_target": 150,
+          "zone2_minutes_planned": 150,
+          "zone_minutes_done": null
+        },
+        "done": [],
+        "forecast": {
+          "2026-12-08": "fresh, tired",
+          "2026-12-09": "fresh, recovering",
+          "2026-12-10": "tired, fresh",
+          "2026-12-11": "tired, fresh",
+          "2026-12-12": "tired, tired",
+          "2026-12-13": "recovering, recovering"
+        }
+      }
+    },
+    {
+      "name": "Monday lifted without its block: its minutes go onto the sessions ahead",
+      "now": "2026-12-07T20:00:00",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-07T18:00:00",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "working", "times": 3, "reps": 8, "weight": 60 },
+                { "type": "warmup", "times": 1, "reps": 8, "weight": 60 }
+              ]
+            },
+            {
+              "exerciseId": "row",
+              "sets": [{ "type": "working", "times": 4, "reps": 8, "weight": 60 }]
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "mon",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "block",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "tue",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "wed",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "wedblock",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "thu",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "fri",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "friblock",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "sat",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "sun",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      ],
+      "target": 150,
+      "session_minutes": 30,
+      "expected": {
+        "status": {
+          "mon": "done",
+          "block": "today",
+          "tue": "upcoming",
+          "wed": "upcoming",
+          "wedblock": "upcoming",
+          "thu": "upcoming",
+          "fri": "upcoming",
+          "friblock": "upcoming",
+          "sat": "upcoming",
+          "sun": "upcoming"
+        },
+        "shown": { "tue": 45 },
+        "totals": {
+          "strength_planned": 3,
+          "strength_done": 1,
+          "cardio_planned": 3,
+          "cardio_done": 0,
+          "work_sets": 7,
+          "cardio_minutes_planned": 165,
+          "cardio_minutes_done": 0,
+          "cardio_minutes_target": 150,
+          "zone2_minutes_planned": 165,
+          "zone_minutes_done": null
+        },
+        "done": [
+          {
+            "day": "2026-12-07",
+            "strength": { "regions": ["chest", "back"], "leg_heavy": false },
+            "cardio": 0,
+            "hard": false
+          }
+        ],
+        "forecast": {
+          "2026-12-08": "fresh, tired",
+          "2026-12-09": "fresh, tired",
+          "2026-12-10": "tired, recovering",
+          "2026-12-11": "tired, fresh",
+          "2026-12-12": "tired, tired",
+          "2026-12-13": "recovering, recovering"
+        }
+      }
+    },
+    {
+      "name": "Tuesday missed, seen on Wednesday",
+      "now": "2026-12-09T09:00:00",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-07T18:00:00",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "working", "times": 3, "reps": 8, "weight": 60 },
+                { "type": "warmup", "times": 1, "reps": 8, "weight": 60 }
+              ]
+            },
+            { "exerciseId": "run", "sets": [{ "type": "working", "seconds": 720, "meters": 2000 }] }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "mon",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "block",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "tue",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "wed",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "wedblock",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "thu",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "fri",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "friblock",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "sat",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "sun",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      ],
+      "target": 150,
+      "session_minutes": 30,
+      "expected": {
+        "status": {
+          "mon": "done",
+          "block": "done",
+          "tue": "missed",
+          "wed": "today",
+          "wedblock": "today",
+          "thu": "upcoming",
+          "fri": "upcoming",
+          "friblock": "upcoming",
+          "sat": "upcoming",
+          "sun": "upcoming"
+        },
+        "shown": { "thu": 45, "friblock": 30 },
+        "totals": {
+          "strength_planned": 3,
+          "strength_done": 1,
+          "cardio_planned": 3,
+          "cardio_done": 0,
+          "work_sets": 3,
+          "cardio_minutes_planned": 180,
+          "cardio_minutes_done": 12,
+          "cardio_minutes_target": 150,
+          "zone2_minutes_planned": 180,
+          "zone_minutes_done": null
+        },
+        "done": [
+          {
+            "day": "2026-12-07",
+            "strength": { "regions": ["chest"], "leg_heavy": false },
+            "cardio": 0,
+            "hard": false
+          }
+        ],
+        "forecast": {
+          "2026-12-10": "tired, fresh",
+          "2026-12-11": "tired, fresh",
+          "2026-12-12": "tired, tired",
+          "2026-12-13": "recovering, recovering"
+        }
+      }
+    },
+    {
+      "name": "a block of twenty minutes is a session too, a warm-up is not a block",
+      "now": "2026-12-10T21:00:00",
+      "workouts": [
+        {
+          "id": "w1",
+          "startedAt": "2026-12-07T18:00:00",
+          "exercises": [
+            {
+              "exerciseId": "bench",
+              "sets": [
+                { "type": "working", "times": 3, "reps": 8, "weight": 60 },
+                { "type": "warmup", "times": 1, "reps": 8, "weight": 60 }
+              ]
+            },
+            { "exerciseId": "run", "sets": [{ "type": "working", "seconds": 300, "meters": 1000 }] }
+          ]
+        },
+        {
+          "id": "w2",
+          "startedAt": "2026-12-08T07:00:00",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [
+                {
+                  "type": "working",
+                  "seconds": 2400,
+                  "meters": 7000,
+                  "cardio": { "zones": [60, 600, 1200, 480, 60] }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "w3",
+          "startedAt": "2026-12-09T18:00:00",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "sets": [{ "type": "working", "times": 6, "reps": 8, "weight": 60 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "type": "working", "times": 3, "reps": 8, "weight": 60 }]
+            },
+            {
+              "exerciseId": "bike",
+              "sets": [{ "type": "working", "seconds": 1320, "meters": 9000 }]
+            }
+          ]
+        },
+        {
+          "id": "w4",
+          "startedAt": "2026-12-10T18:00:00",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [
+                { "type": "working", "seconds": 1500, "meters": 5000, "cardio": { "effort": 8 } }
+              ]
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "mon",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "block",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "tue",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "wed",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "wedblock",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "thu",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "fri",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "friblock",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "sat",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "sun",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      ],
+      "target": 150,
+      "session_minutes": 30,
+      "expected": {
+        "status": {
+          "mon": "done",
+          "block": "missed",
+          "tue": "done",
+          "wed": "done",
+          "wedblock": "done",
+          "thu": "done",
+          "fri": "upcoming",
+          "friblock": "upcoming",
+          "sat": "upcoming",
+          "sun": "upcoming"
+        },
+        "shown": {},
+        "totals": {
+          "strength_planned": 3,
+          "strength_done": 2,
+          "cardio_planned": 3,
+          "cardio_done": 3,
+          "work_sets": 12,
+          "cardio_minutes_planned": 150,
+          "cardio_minutes_done": 92,
+          "cardio_minutes_target": 150,
+          "zone2_minutes_planned": 150,
+          "zone_minutes_done": [1, 10, 20, 8, 1]
+        },
+        "done": [
+          {
+            "day": "2026-12-07",
+            "strength": { "regions": ["chest"], "leg_heavy": false },
+            "cardio": 0,
+            "hard": false
+          },
+          { "day": "2026-12-08", "strength": null, "cardio": 1, "hard": false },
+          {
+            "day": "2026-12-09",
+            "strength": { "regions": ["legs"], "leg_heavy": true },
+            "cardio": 1,
+            "hard": false
+          },
+          { "day": "2026-12-10", "strength": null, "cardio": 1, "hard": true }
+        ],
+        "forecast": {
+          "2026-12-11": "tired, fresh",
+          "2026-12-12": "tired, tired",
+          "2026-12-13": "tired, recovering"
+        }
+      }
+    },
+    {
+      "name": "an item started as a workout is done whatever the workout holds; one skipped is not planned again",
+      "now": "2026-12-10T12:00:00",
+      "workouts": [
+        {
+          "id": "w9",
+          "startedAt": "2026-12-09T18:00:00",
+          "exercises": [
+            {
+              "exerciseId": "run",
+              "sets": [{ "type": "working", "seconds": 1800, "meters": 5000 }]
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "mon",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "block",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "tue",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "wed",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "wedblock",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "thu",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 },
+            "workoutId": "w9"
+          }
+        },
+        {
+          "id": "race",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": {
+              "type": "run",
+              "distanceKm": 10,
+              "effort": "hard",
+              "importance": "race",
+              "skipped": true
+            }
+          }
+        },
+        {
+          "id": "swim",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 40,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "swim", "effort": "easy" }
+          }
+        },
+        {
+          "id": "hike",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "hike", "effort": "easy", "done": true }
+          }
+        },
+        {
+          "id": "sat",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 20,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "gym",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "minutes": 50,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "strength", "effort": "moderate" }
+          }
+        },
+        {
+          "id": "day",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "hardDay", "effort": "moderate" }
+          }
+        },
+        {
+          "id": "off",
+          "day": "2026-12-10",
+          "kind": "rest",
+          "sort_order": 1,
+          "document": { "reason": "yourPlan", "fixed": true, "activity": { "type": "rest" } }
+        }
+      ],
+      "target": 150,
+      "session_minutes": 30,
+      "expected": {
+        "status": {
+          "mon": "missed",
+          "block": "missed",
+          "tue": "missed",
+          "wed": "missed",
+          "wedblock": "done",
+          "thu": "done",
+          "race": "skipped",
+          "swim": "missed",
+          "hike": "done",
+          "sat": "upcoming",
+          "gym": "upcoming",
+          "day": "upcoming",
+          "off": "today"
+        },
+        "shown": { "sat": 45 },
+        "totals": {
+          "strength_planned": 3,
+          "strength_done": 0,
+          "cardio_planned": 7,
+          "cardio_done": 1,
+          "work_sets": 0,
+          "cardio_minutes_planned": 235,
+          "cardio_minutes_done": 30,
+          "cardio_minutes_target": 150,
+          "zone2_minutes_planned": 135,
+          "zone_minutes_done": null
+        },
+        "done": [{ "day": "2026-12-09", "strength": null, "cardio": 1, "hard": false }],
+        "forecast": {
+          "2026-12-11": "fresh, fresh",
+          "2026-12-12": "tired, tired",
+          "2026-12-13": "tired, recovering"
+        }
+      }
+    },
+    {
+      "name": "nothing asked for: no target, nothing planned again",
+      "now": "2026-12-10T12:00:00",
+      "workouts": [],
+      "items": [
+        {
+          "id": "mon",
+          "day": "2026-12-07",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "block",
+          "day": "2026-12-07",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "tue",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "wed",
+          "day": "2026-12-09",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "lower", "legHeavy": true }
+          }
+        },
+        {
+          "id": "wedblock",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "thu",
+          "day": "2026-12-10",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 30,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        },
+        {
+          "id": "fri",
+          "day": "2026-12-11",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": { "source": "program", "focus": "upper" }
+          }
+        },
+        {
+          "id": "friblock",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 1,
+          "document": {
+            "minutes": 15,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2, "afterLifting": true }
+          }
+        },
+        {
+          "id": "sat",
+          "day": "2026-12-12",
+          "kind": "rest",
+          "sort_order": 0,
+          "document": { "reason": "restDay" }
+        },
+        {
+          "id": "sun",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 45,
+            "reason": "zone2Base",
+            "cardio": { "type": "easy", "modality": "run", "zone": 2 }
+          }
+        }
+      ],
+      "target": null,
+      "session_minutes": 30,
+      "expected": {
+        "status": {
+          "mon": "missed",
+          "block": "missed",
+          "tue": "missed",
+          "wed": "missed",
+          "wedblock": "missed",
+          "thu": "today",
+          "fri": "upcoming",
+          "friblock": "upcoming",
+          "sat": "upcoming",
+          "sun": "upcoming"
+        },
+        "shown": {},
+        "totals": {
+          "strength_planned": 3,
+          "strength_done": 0,
+          "cardio_planned": 3,
+          "cardio_done": 0,
+          "work_sets": 0,
+          "cardio_minutes_planned": 150,
+          "cardio_minutes_done": 0,
+          "cardio_minutes_target": null,
+          "zone2_minutes_planned": 150,
+          "zone_minutes_done": null
+        },
+        "done": [],
+        "forecast": {
+          "2026-12-11": "fresh, fresh",
+          "2026-12-12": "fresh, tired",
+          "2026-12-13": "fresh, recovering"
+        }
+      }
+    },
+    {
+      "name": "legs trained hard on Sunday before the week",
+      "now": "2026-12-07T09:00:00",
+      "workouts": [
+        {
+          "id": "w0",
+          "startedAt": "2026-12-06T18:00:00",
+          "exercises": [
+            {
+              "exerciseId": "squat",
+              "sets": [{ "type": "working", "times": 8, "reps": 8, "weight": 60 }]
+            },
+            {
+              "exerciseId": "calf",
+              "sets": [{ "type": "working", "times": 4, "reps": 8, "weight": 60, "rir": 4 }]
+            }
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "thu",
+          "day": "2026-12-10",
+          "kind": "strength",
+          "sort_order": 0,
+          "document": {
+            "title": "Upper",
+            "minutes": 60,
+            "reason": "programNext",
+            "strength": {
+              "source": "program",
+              "focus": "lower",
+              "legHeavy": true,
+              "easyWeek": "deload"
+            }
+          }
+        },
+        {
+          "id": "trail",
+          "day": "2026-12-08",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "run", "distanceKm": 21, "effort": "moderate" }
+          }
+        }
+      ],
+      "target": 150,
+      "session_minutes": 30,
+      "expected": {
+        "status": { "thu": "upcoming", "trail": "upcoming" },
+        "shown": {},
+        "totals": {
+          "strength_planned": 1,
+          "strength_done": 0,
+          "cardio_planned": 1,
+          "cardio_done": 0,
+          "work_sets": 0,
+          "cardio_minutes_planned": 0,
+          "cardio_minutes_done": 0,
+          "cardio_minutes_target": 150,
+          "zone2_minutes_planned": 0,
+          "zone_minutes_done": null
+        },
+        "done": [],
+        "forecast": {
+          "2026-12-08": "tired, fresh",
+          "2026-12-09": "tired, fresh",
+          "2026-12-10": "tired, fresh",
+          "2026-12-11": "tired, fresh",
+          "2026-12-12": "tired, fresh",
+          "2026-12-13": "recovering, fresh"
+        }
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "name": "a program without a schedule: its days in order",
+      "today": "2026-12-07",
+      "finished": [],
+      "moves": [],
+      "expected": [
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "u1",
+            "focus": "upper"
+          },
+          "load": { "regions": ["chest", "back", "arms"], "leg_heavy": false },
+          "minutes": 35,
+          "reason": "programNext",
+          "title": "Upper A",
+          "weekday": null
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "l1",
+            "focus": "lower",
+            "legHeavy": true
+          },
+          "load": { "regions": ["legs"], "leg_heavy": true },
+          "minutes": 24,
+          "reason": "programNext",
+          "title": "Lower A",
+          "weekday": null
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "p1",
+            "focus": "push"
+          },
+          "load": { "regions": ["chest", "shoulders"], "leg_heavy": false },
+          "minutes": 24,
+          "reason": "programNext",
+          "title": "Push",
+          "weekday": null
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "x1",
+            "focus": "pull"
+          },
+          "load": { "regions": ["back"], "leg_heavy": false },
+          "minutes": 19,
+          "reason": "programNext",
+          "title": "Pull",
+          "weekday": null
+        },
+        {
+          "plan": { "source": "program", "programId": "p", "weekNumber": 1, "dayId": "c1" },
+          "load": { "regions": [], "leg_heavy": false },
+          "minutes": 10,
+          "reason": "programNext",
+          "title": "Conditioning",
+          "weekday": null
+        }
+      ]
+    },
+    {
+      "name": "the finished days are left out",
+      "today": "2026-12-09",
+      "finished": ["1/u1", "1/l1"],
+      "moves": [],
+      "expected": [
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "p1",
+            "focus": "push"
+          },
+          "load": { "regions": ["chest", "shoulders"], "leg_heavy": false },
+          "minutes": 24,
+          "reason": "programNext",
+          "title": "Push",
+          "weekday": null
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "x1",
+            "focus": "pull"
+          },
+          "load": { "regions": ["back"], "leg_heavy": false },
+          "minutes": 19,
+          "reason": "programNext",
+          "title": "Pull",
+          "weekday": null
+        },
+        {
+          "plan": { "source": "program", "programId": "p", "weekNumber": 1, "dayId": "c1" },
+          "load": { "regions": [], "leg_heavy": false },
+          "minutes": 10,
+          "reason": "programNext",
+          "title": "Conditioning",
+          "weekday": null
+        }
+      ]
+    },
+    {
+      "name": "a deload week says so",
+      "today": "2026-12-09",
+      "finished": ["1/u1", "1/l1", "1/p1", "1/x1", "1/c1", "2/u1"],
+      "moves": [],
+      "expected": [
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 2,
+            "dayId": "l1",
+            "focus": "lower",
+            "easyWeek": "deload",
+            "legHeavy": true
+          },
+          "load": { "regions": ["legs"], "leg_heavy": true },
+          "minutes": 24,
+          "reason": "programNext",
+          "title": "Lower A",
+          "weekday": null
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 2,
+            "dayId": "p1",
+            "focus": "push",
+            "easyWeek": "deload"
+          },
+          "load": { "regions": ["chest", "shoulders"], "leg_heavy": false },
+          "minutes": 24,
+          "reason": "programNext",
+          "title": "Push",
+          "weekday": null
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 2,
+            "dayId": "x1",
+            "focus": "pull",
+            "easyWeek": "deload"
+          },
+          "load": { "regions": ["back"], "leg_heavy": false },
+          "minutes": 19,
+          "reason": "programNext",
+          "title": "Pull",
+          "weekday": null
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 2,
+            "dayId": "c1",
+            "easyWeek": "deload"
+          },
+          "load": { "regions": [], "leg_heavy": false },
+          "minutes": 10,
+          "reason": "programNext",
+          "title": "Conditioning",
+          "weekday": null
+        }
+      ]
+    },
+    {
+      "name": "on its schedule, one day moved and two traded",
+      "today": "2026-12-08",
+      "schedule": [
+        { "weekday": 1, "day": "u1" },
+        { "weekday": 2, "day": "l1" },
+        { "weekday": 4, "day": "p1" },
+        { "weekday": 5, "day": "x1" },
+        { "weekday": 6 }
+      ],
+      "finished": ["1/u1"],
+      "moves": [
+        { "from": "2026-12-08", "to": "2026-12-09", "movedAt": "2026-12-08T08:00:00.000Z" },
+        { "from": "2026-12-10", "to": "2026-12-11", "movedAt": "2026-12-09T08:00:00.000Z" },
+        { "from": "2026-12-01", "to": "2026-12-02", "movedAt": "2026-12-01T08:00:00.000Z" }
+      ],
+      "expected": [
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "l1",
+            "focus": "lower",
+            "legHeavy": true
+          },
+          "load": { "regions": ["legs"], "leg_heavy": true },
+          "minutes": 24,
+          "reason": "programSchedule",
+          "title": "Lower A",
+          "weekday": 3
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "p1",
+            "focus": "push"
+          },
+          "load": { "regions": ["chest", "shoulders"], "leg_heavy": false },
+          "minutes": 24,
+          "reason": "programSchedule",
+          "title": "Push",
+          "weekday": 5
+        },
+        {
+          "plan": {
+            "source": "program",
+            "programId": "p",
+            "weekNumber": 1,
+            "dayId": "x1",
+            "focus": "pull"
+          },
+          "load": { "regions": ["back"], "leg_heavy": false },
+          "minutes": 19,
+          "reason": "programSchedule",
+          "title": "Pull",
+          "weekday": 4
+        },
+        {
+          "plan": { "source": "program", "programId": "p", "weekNumber": 1, "dayId": "c1" },
+          "load": { "regions": [], "leg_heavy": false },
+          "minutes": 10,
+          "reason": "programNext",
+          "title": "Conditioning",
+          "weekday": null
+        }
+      ]
+    }
+  ],
+  "routine_weeks": [
+    {
+      "name": "as the standing week has it",
+      "today": "2026-12-09",
+      "by_weekday": { "1": "u1", "3": "l1", "5": "gone", "6": "p1" },
+      "moves": [],
+      "expected": {
+        "days": [
+          { "day": "2026-12-07", "routine_id": "u1", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-08", "routine_id": null, "moved_from": null, "moved_to": null },
+          { "day": "2026-12-09", "routine_id": "l1", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-10", "routine_id": null, "moved_from": null, "moved_to": null },
+          { "day": "2026-12-11", "routine_id": "gone", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-12", "routine_id": "p1", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-13", "routine_id": null, "moved_from": null, "moved_to": null }
+        ],
+        "may_move_to": ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"],
+        "candidates": [
+          {
+            "plan": { "source": "routine", "routineId": "l1", "focus": "lower", "legHeavy": true },
+            "load": { "regions": ["legs"], "leg_heavy": true },
+            "minutes": 24,
+            "reason": "routinePlan",
+            "title": "Lower A",
+            "weekday": 3
+          },
+          {
+            "plan": { "source": "routine", "routineId": "p1", "focus": "push" },
+            "load": { "regions": ["chest", "shoulders"], "leg_heavy": false },
+            "minutes": 24,
+            "reason": "routinePlan",
+            "title": "Push",
+            "weekday": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "moved onto a rest day and traded with a day that has its own",
+      "today": "2026-12-09",
+      "by_weekday": { "1": "u1", "3": "l1", "5": "gone", "6": "p1" },
+      "moves": [
+        { "from": "2026-12-07", "to": "2026-12-10", "movedAt": "2026-12-08T08:00:00.000Z" },
+        { "from": "2026-12-12", "to": "2026-12-09", "movedAt": "2026-12-09T08:00:00.000Z" }
+      ],
+      "expected": {
+        "days": [
+          { "day": "2026-12-07", "routine_id": null, "moved_from": null, "moved_to": "2026-12-10" },
+          { "day": "2026-12-08", "routine_id": null, "moved_from": null, "moved_to": null },
+          {
+            "day": "2026-12-09",
+            "routine_id": "p1",
+            "moved_from": "2026-12-12",
+            "moved_to": "2026-12-12"
+          },
+          { "day": "2026-12-10", "routine_id": "u1", "moved_from": "2026-12-07", "moved_to": null },
+          { "day": "2026-12-11", "routine_id": "gone", "moved_from": null, "moved_to": null },
+          {
+            "day": "2026-12-12",
+            "routine_id": "l1",
+            "moved_from": "2026-12-09",
+            "moved_to": "2026-12-09"
+          },
+          { "day": "2026-12-13", "routine_id": null, "moved_from": null, "moved_to": null }
+        ],
+        "may_move_to": ["2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"],
+        "candidates": [
+          {
+            "plan": { "source": "routine", "routineId": "p1", "focus": "push" },
+            "load": { "regions": ["chest", "shoulders"], "leg_heavy": false },
+            "minutes": 24,
+            "reason": "routinePlan",
+            "title": "Push",
+            "weekday": 3
+          },
+          {
+            "plan": { "source": "routine", "routineId": "u1", "focus": "upper" },
+            "load": { "regions": ["chest", "back", "arms"], "leg_heavy": false },
+            "minutes": 35,
+            "reason": "routinePlan",
+            "title": "Upper A",
+            "weekday": 4
+          },
+          {
+            "plan": { "source": "routine", "routineId": "l1", "focus": "lower", "legHeavy": true },
+            "load": { "regions": ["legs"], "leg_heavy": true },
+            "minutes": 24,
+            "reason": "routinePlan",
+            "title": "Lower A",
+            "weekday": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "moved and moved back again",
+      "today": "2026-12-08",
+      "by_weekday": { "1": "u1", "3": "l1", "5": "gone", "6": "p1" },
+      "moves": [
+        { "from": "2026-12-09", "to": "2026-12-10", "movedAt": "2026-12-08T08:00:00.000Z" },
+        { "from": "2026-12-10", "to": "2026-12-09", "movedAt": "2026-12-09T08:00:00.000Z" }
+      ],
+      "expected": {
+        "days": [
+          { "day": "2026-12-07", "routine_id": "u1", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-08", "routine_id": null, "moved_from": null, "moved_to": null },
+          { "day": "2026-12-09", "routine_id": "l1", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-10", "routine_id": null, "moved_from": null, "moved_to": null },
+          { "day": "2026-12-11", "routine_id": "gone", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-12", "routine_id": "p1", "moved_from": null, "moved_to": null },
+          { "day": "2026-12-13", "routine_id": null, "moved_from": null, "moved_to": null }
+        ],
+        "may_move_to": [
+          "2026-12-08",
+          "2026-12-09",
+          "2026-12-10",
+          "2026-12-11",
+          "2026-12-12",
+          "2026-12-13"
+        ],
+        "candidates": [
+          {
+            "plan": { "source": "routine", "routineId": "l1", "focus": "lower", "legHeavy": true },
+            "load": { "regions": ["legs"], "leg_heavy": true },
+            "minutes": 24,
+            "reason": "routinePlan",
+            "title": "Lower A",
+            "weekday": 3
+          },
+          {
+            "plan": { "source": "routine", "routineId": "p1", "focus": "push" },
+            "load": { "regions": ["chest", "shoulders"], "leg_heavy": false },
+            "minutes": 24,
+            "reason": "routinePlan",
+            "title": "Push",
+            "weekday": 6
+          }
+        ]
+      }
+    }
+  ],
+  "proposals": [
+    {
+      "name": "nothing that matters: nothing to offer",
+      "today": "2026-12-07",
+      "trained": [],
+      "activities": [
+        {
+          "id": "r",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "run", "importance": "routine", "effort": "hard" }
+          }
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "heavy legs the day before a key run trade with another day",
+      "today": "2026-12-07",
+      "trained": [],
+      "activities": [
+        {
+          "id": "r",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "run", "importance": "key", "effort": "hard" }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "kind": "swap",
+          "activity": "r",
+          "day": "2026-12-08",
+          "title": "Lower A",
+          "part": "legs",
+          "swap_with": "2026-12-10",
+          "other": "Push",
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "name": "no day to trade with: the day is made milder",
+      "today": "2026-12-08",
+      "trained": [],
+      "activities": [
+        {
+          "id": "r",
+          "day": "2026-12-09",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 60,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "run", "importance": "key", "effort": "hard" }
+          }
+        },
+        {
+          "id": "h",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 240,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "hike", "importance": "key", "effort": "hard" }
+          }
+        },
+        {
+          "id": "h2",
+          "day": "2026-12-11",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "minutes": 90,
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "ride", "importance": "key" }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "kind": "milder",
+          "activity": "r",
+          "day": "2026-12-08",
+          "title": "Lower A",
+          "part": "legs",
+          "swap_with": null,
+          "other": null,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "name": "a key swim keeps the back and the shoulders free",
+      "today": "2026-12-07",
+      "trained": [],
+      "activities": [
+        {
+          "id": "s",
+          "day": "2026-12-12",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "swim", "importance": "key", "distanceKm": 2 }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "kind": "milder",
+          "activity": "s",
+          "day": "2026-12-10",
+          "title": "Push",
+          "part": "upper",
+          "swap_with": null,
+          "other": null,
+          "share": 1.0
+        },
+        {
+          "kind": "milder",
+          "activity": "s",
+          "day": "2026-12-11",
+          "title": "Pull",
+          "part": "upper",
+          "swap_with": null,
+          "other": null,
+          "share": 1.0
+        }
+      ]
+    },
+    {
+      "name": "a race makes the days before it lighter",
+      "today": "2026-12-07",
+      "trained": [],
+      "activities": [
+        {
+          "id": "race",
+          "day": "2026-12-19",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": { "type": "run", "importance": "race", "distanceKm": 21, "effort": "hard" }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "kind": "taper",
+          "activity": "race",
+          "day": "2026-12-07",
+          "title": "Upper A",
+          "part": "legs",
+          "swap_with": null,
+          "other": null,
+          "share": 0.6
+        },
+        {
+          "kind": "taper",
+          "activity": "race",
+          "day": "2026-12-08",
+          "title": "Lower A",
+          "part": "legs",
+          "swap_with": null,
+          "other": null,
+          "share": 0.6
+        },
+        {
+          "kind": "taper",
+          "activity": "race",
+          "day": "2026-12-10",
+          "title": "Push",
+          "part": "legs",
+          "swap_with": null,
+          "other": null,
+          "share": 0.6
+        },
+        {
+          "kind": "taper",
+          "activity": "race",
+          "day": "2026-12-11",
+          "title": "Pull",
+          "part": "legs",
+          "swap_with": null,
+          "other": null,
+          "share": 0.6
+        }
+      ]
+    },
+    {
+      "name": "an answered day is not asked about again, nor a trained one",
+      "today": "2026-12-07",
+      "trained": ["u1"],
+      "activities": [
+        {
+          "id": "race",
+          "day": "2026-12-13",
+          "kind": "cardio",
+          "sort_order": 0,
+          "document": {
+            "reason": "yourPlan",
+            "fixed": true,
+            "activity": {
+              "type": "run",
+              "importance": "race",
+              "distanceKm": 10,
+              "proposals": { "day:2026-12-11": "declined" }
+            }
+          }
+        }
+      ],
+      "expected": [
+        {
+          "kind": "taper",
+          "activity": "race",
+          "day": "2026-12-08",
+          "title": "Lower A",
+          "part": "legs",
+          "swap_with": null,
+          "other": null,
+          "share": 0.4
+        },
+        {
+          "kind": "taper",
+          "activity": "race",
+          "day": "2026-12-10",
+          "title": "Push",
+          "part": "legs",
+          "swap_with": null,
+          "other": null,
+          "share": 0.4
+        }
+      ]
+    }
+  ],
+  "lighter": [
+    {
+      "name": "a key run tomorrow takes one set off each leg lift",
+      "activity": {
+        "id": "run",
+        "day": "2026-12-09",
+        "kind": "cardio",
+        "sort_order": 0,
+        "document": {
+          "reason": "yourPlan",
+          "fixed": true,
+          "activity": { "type": "run", "importance": "key" }
+        }
+      },
+      "day": "2026-12-08",
+      "program_day": "l1",
+      "expected": [
+        { "slot": "l1.a", "exercise": "squat", "removed": [4] },
+        { "slot": "l1.b", "exercise": "calf", "removed": [2] }
+      ]
+    },
+    {
+      "name": "a key swim takes one off the back and the shoulders alone",
+      "activity": {
+        "id": "swim",
+        "day": "2026-12-08",
+        "kind": "cardio",
+        "sort_order": 0,
+        "document": {
+          "reason": "yourPlan",
+          "fixed": true,
+          "activity": { "type": "swim", "importance": "key" }
+        }
+      },
+      "day": "2026-12-07",
+      "program_day": "u1",
+      "expected": [{ "slot": "u1.b", "exercise": "row", "removed": [3] }]
+    },
+    {
+      "name": "a race ten days away keeps six sets of ten",
+      "activity": {
+        "id": "race",
+        "day": "2026-12-17",
+        "kind": "cardio",
+        "sort_order": 0,
+        "document": {
+          "reason": "yourPlan",
+          "fixed": true,
+          "activity": { "type": "run", "importance": "race", "distanceKm": 21 }
+        }
+      },
+      "day": "2026-12-07",
+      "program_day": "u1",
+      "expected": [
+        { "slot": "u1.a", "exercise": "bench", "removed": [2, 3] },
+        { "slot": "u1.b", "exercise": "row", "removed": [2, 3] },
+        { "slot": "u1.c", "exercise": "curl", "removed": [2] }
+      ]
+    },
+    {
+      "name": "a race in its last week keeps four of ten, one set always stays",
+      "activity": {
+        "id": "race",
+        "day": "2026-12-13",
+        "kind": "cardio",
+        "sort_order": 0,
+        "document": {
+          "reason": "yourPlan",
+          "fixed": true,
+          "activity": { "type": "run", "importance": "race", "distanceKm": 21 }
+        }
+      },
+      "day": "2026-12-10",
+      "program_day": "x1",
+      "expected": [{ "slot": "x1.a", "exercise": "pullup", "removed": [2, 3, 4] }]
+    },
+    {
+      "name": "a key run a week away changes nothing any more",
+      "activity": {
+        "id": "run",
+        "day": "2026-12-15",
+        "kind": "cardio",
+        "sort_order": 0,
+        "document": {
+          "reason": "yourPlan",
+          "fixed": true,
+          "activity": { "type": "run", "importance": "key" }
+        }
+      },
+      "day": "2026-12-08",
+      "program_day": "l1",
+      "expected": null
+    }
+  ]
+}

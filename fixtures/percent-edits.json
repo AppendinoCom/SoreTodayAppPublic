@@ -1,0 +1,344 @@
+{
+  "about": "What a lasting change of a slot leaves of its planned percentages, week by week: `patch` is the lifter's change from week 1 on, `weeks` what each week then plans, sets as [kind, reps, percent] and `maxOf` the exercise whose maximum they count from. The app is the reference (app/lib/domain/plan/set_edits.dart, program_resolver.dart); the API keeps a copy (api/src/engine/plan). Read by app/test/domain/plan/percent_edits_shared_test.dart and api/src/engine/plan/percent-edits.shared.test.ts.",
+  "program": {
+    "id": "p",
+    "name": "Percent waves",
+    "days": [
+      {
+        "id": "d",
+        "name": "Heavy",
+        "slots": [
+          {
+            "id": "s",
+            "exercise": "pause-squat",
+            "percentOf": "squat",
+            "warmups": [
+              {
+                "reps": "5",
+                "percent": "50"
+              }
+            ],
+            "sets": [
+              {
+                "x": 2,
+                "reps": "5",
+                "percent": "75"
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "exercise": "bench",
+            "sets": [
+              {
+                "reps": "5",
+                "percent": "80",
+                "rir": 2
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "weeks": [
+      {},
+      {
+        "patches": {
+          "s": {
+            "sets": [
+              {
+                "x": 2,
+                "reps": "4",
+                "percent": "80-85"
+              }
+            ]
+          },
+          "b": {
+            "sets": [
+              {
+                "reps": "4",
+                "percent": "85",
+                "rir": 1
+              }
+            ]
+          }
+        }
+      },
+      {
+        "patches": {
+          "s": {
+            "sets": [
+              {
+                "reps": "1",
+                "percent": "100"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "the plan itself",
+      "patch": null,
+      "slot": "s",
+      "weeks": [
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "5", "75"],
+            ["working", "5", "75"]
+          ]
+        },
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "4", "80-85"],
+            ["working", "4", "80-85"]
+          ]
+        },
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "1", "100"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "another exercise counts from its own maximum",
+      "slot": "s",
+      "patch": {
+        "exercise": "front-squat",
+        "note": null,
+        "percentOf": null
+      },
+      "weeks": [
+        {
+          "maxOf": "front-squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "5", "75"],
+            ["working", "5", "75"]
+          ]
+        },
+        {
+          "maxOf": "front-squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "4", "80-85"],
+            ["working", "4", "80-85"]
+          ]
+        },
+        {
+          "maxOf": "front-squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "1", "100"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a set more is like the last one of its week",
+      "slot": "s",
+      "patch": {
+        "setEdits": [
+          {
+            "op": "add",
+            "kind": "working",
+            "set": {
+              "reps": "5",
+              "percent": "75"
+            },
+            "copiesLast": true
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "5", "75"],
+            ["working", "5", "75"],
+            ["working", "5", "75"]
+          ]
+        },
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "4", "80-85"],
+            ["working", "4", "80-85"],
+            ["working", "4", "80-85"]
+          ]
+        },
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "1", "100"],
+            ["working", "1", "100"]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "other reps leave the percentages alone",
+      "slot": "b",
+      "patch": {
+        "setEdits": [
+          {
+            "op": "set",
+            "kind": "working",
+            "index": 0,
+            "field": "reps",
+            "from": "5",
+            "to": "6"
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "maxOf": "bench",
+          "sets": [["working", "6", "80"]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "4", "85"]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "6", "80"]]
+        }
+      ]
+    },
+    {
+      "name": "another RIR leaves the percentages alone",
+      "slot": "b",
+      "patch": {
+        "setEdits": [
+          {
+            "op": "set",
+            "kind": "working",
+            "index": 0,
+            "field": "rir",
+            "from": 2,
+            "to": 1
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "maxOf": "bench",
+          "sets": [["working", "5", "80"]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "4", "85"]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "5", "80"]]
+        }
+      ]
+    },
+    {
+      "name": "another percentage only where the week planned the same",
+      "slot": "b",
+      "patch": {
+        "setEdits": [
+          {
+            "op": "set",
+            "kind": "working",
+            "index": 0,
+            "field": "percent",
+            "from": "80",
+            "to": "77.5"
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "maxOf": "bench",
+          "sets": [["working", "5", "77.5"]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "4", "85"]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "5", "77.5"]]
+        }
+      ]
+    },
+    {
+      "name": "a percentage taken away",
+      "slot": "b",
+      "patch": {
+        "setEdits": [
+          {
+            "op": "set",
+            "kind": "working",
+            "index": 0,
+            "field": "percent",
+            "from": "80",
+            "to": null
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "maxOf": "bench",
+          "sets": [["working", "5", null]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "4", "85"]]
+        },
+        {
+          "maxOf": "bench",
+          "sets": [["working", "5", null]]
+        }
+      ]
+    },
+    {
+      "name": "a set less",
+      "slot": "s",
+      "patch": {
+        "setEdits": [
+          {
+            "op": "remove",
+            "kind": "working"
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "5", "75"]
+          ]
+        },
+        {
+          "maxOf": "squat",
+          "sets": [
+            ["warmup", "5", "50"],
+            ["working", "4", "80-85"]
+          ]
+        },
+        {
+          "maxOf": "squat",
+          "sets": [["warmup", "5", "50"]]
+        }
+      ]
+    }
+  ]
+}

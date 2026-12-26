@@ -1,0 +1,550 @@
+{
+  "about": "How many days one week of a plan takes where that is not seven (cycleDaysOf): the app, the API and the web call such a week a cycle.",
+  "cases": [
+    {
+      "name": "eight workouts in ten days are a cycle of ten days",
+      "program": {
+        "id": "p",
+        "name": "P",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "d1.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [
+              {
+                "id": "d2.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "name": "Day 3",
+            "slots": [
+              {
+                "id": "d3.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d4",
+            "name": "Day 4",
+            "slots": [
+              {
+                "id": "d4.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d5",
+            "name": "Day 5"
+          },
+          {
+            "id": "d6",
+            "name": "Day 6",
+            "slots": [
+              {
+                "id": "d6.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d7",
+            "name": "Day 7",
+            "slots": [
+              {
+                "id": "d7.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d8",
+            "name": "Day 8",
+            "slots": [
+              {
+                "id": "d8.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d9",
+            "name": "Day 9",
+            "slots": [
+              {
+                "id": "d9.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d10",
+            "name": "Day 10"
+          }
+        ],
+        "weeks": [{}, {}]
+      },
+      "cycle_days": 10
+    },
+    {
+      "name": "without weeks a cycle is one all the same",
+      "program": {
+        "id": "p",
+        "name": "P",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "d1.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [
+              {
+                "id": "d2.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "name": "Day 3",
+            "slots": [
+              {
+                "id": "d3.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d4",
+            "name": "Day 4",
+            "slots": [
+              {
+                "id": "d4.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d5",
+            "name": "Day 5",
+            "slots": [
+              {
+                "id": "d5.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d6",
+            "name": "Day 6",
+            "slots": [
+              {
+                "id": "d6.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d7",
+            "name": "Day 7",
+            "slots": [
+              {
+                "id": "d7.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d8",
+            "name": "Day 8",
+            "slots": [
+              {
+                "id": "d8.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d9",
+            "name": "Day 9"
+          }
+        ]
+      },
+      "cycle_days": 9
+    },
+    {
+      "name": "four days a week are a week",
+      "program": {
+        "id": "p",
+        "name": "P",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "d1.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [
+              {
+                "id": "d2.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "name": "Day 3",
+            "slots": [
+              {
+                "id": "d3.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d4",
+            "name": "Day 4",
+            "slots": [
+              {
+                "id": "d4.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          }
+        ],
+        "weeks": [{}, {}]
+      },
+      "cycle_days": null
+    },
+    {
+      "name": "a week with its days of rest in it is a week",
+      "program": {
+        "id": "p",
+        "name": "P",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "d1.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [
+              {
+                "id": "d2.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "name": "Day 3"
+          },
+          {
+            "id": "d4",
+            "name": "Day 4",
+            "slots": [
+              {
+                "id": "d4.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d5",
+            "name": "Day 5",
+            "slots": [
+              {
+                "id": "d5.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d6",
+            "name": "Day 6",
+            "slots": [
+              {
+                "id": "d6.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d7",
+            "name": "Day 7"
+          }
+        ],
+        "weeks": [{}, {}]
+      },
+      "cycle_days": null
+    },
+    {
+      "name": "eight days without a rest are no cycle",
+      "program": {
+        "id": "p",
+        "name": "P",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "d1.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [
+              {
+                "id": "d2.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "name": "Day 3",
+            "slots": [
+              {
+                "id": "d3.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d4",
+            "name": "Day 4",
+            "slots": [
+              {
+                "id": "d4.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d5",
+            "name": "Day 5",
+            "slots": [
+              {
+                "id": "d5.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d6",
+            "name": "Day 6",
+            "slots": [
+              {
+                "id": "d6.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d7",
+            "name": "Day 7",
+            "slots": [
+              {
+                "id": "d7.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d8",
+            "name": "Day 8",
+            "slots": [
+              {
+                "id": "d8.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          }
+        ],
+        "weeks": [{}, {}]
+      },
+      "cycle_days": null
+    },
+    {
+      "name": "a week that leaves out one of the days is not a cycle",
+      "program": {
+        "id": "p",
+        "name": "P",
+        "days": [
+          {
+            "id": "d1",
+            "name": "Day 1",
+            "slots": [
+              {
+                "id": "d1.1",
+                "exercise": "x",
+                "sets": [],
+                "weeks": [2]
+              }
+            ]
+          },
+          {
+            "id": "d2",
+            "name": "Day 2",
+            "slots": [
+              {
+                "id": "d2.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d3",
+            "name": "Day 3",
+            "slots": [
+              {
+                "id": "d3.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d4",
+            "name": "Day 4",
+            "slots": [
+              {
+                "id": "d4.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d5",
+            "name": "Day 5"
+          },
+          {
+            "id": "d6",
+            "name": "Day 6",
+            "slots": [
+              {
+                "id": "d6.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d7",
+            "name": "Day 7",
+            "slots": [
+              {
+                "id": "d7.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d8",
+            "name": "Day 8",
+            "slots": [
+              {
+                "id": "d8.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d9",
+            "name": "Day 9",
+            "slots": [
+              {
+                "id": "d9.1",
+                "exercise": "x",
+                "sets": []
+              }
+            ]
+          },
+          {
+            "id": "d10",
+            "name": "Day 10"
+          }
+        ],
+        "weeks": [{}, {}]
+      },
+      "cycle_days": null
+    }
+  ]
+}

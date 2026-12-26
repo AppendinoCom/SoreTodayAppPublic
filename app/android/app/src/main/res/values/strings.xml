@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HealthPrivacyActivity; the same address as SiteLinks.privacy in Dart. Its texts:
+         health_privacy_texts.xml, generated from the ARB files. -->
+    <string name="health_privacy_url" translatable="false">https://soretoday.app/privacy#health-data</string>
+</resources>

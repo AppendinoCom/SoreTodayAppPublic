@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shown by HealthPrivacyActivity when the privacy policy cannot be opened. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingTop="32dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
+
+        <TextView
+            style="@style/HealthPrivacyText"
+            android:accessibilityHeading="true"
+            android:text="@string/health_privacy_title"
+            android:textColor="@color/health_privacy_text"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/HealthPrivacyText"
+            android:text="@string/health_privacy_reads" />
+
+        <TextView
+            style="@style/HealthPrivacyText"
+            android:text="@string/health_privacy_writes" />
+
+        <TextView
+            style="@style/HealthPrivacyText"
+            android:text="@string/health_privacy_account" />
+
+        <TextView
+            style="@style/HealthPrivacyText"
+            android:text="@string/health_privacy_never" />
+
+        <TextView
+            android:id="@+id/health_privacy_open"
+            style="@style/HealthPrivacyLink"
+            android:text="@string/health_privacy_open" />
+
+        <TextView
+            android:id="@+id/health_privacy_close"
+            style="@style/HealthPrivacyLink"
+            android:text="@string/health_privacy_close" />
+    </LinearLayout>
+</ScrollView>

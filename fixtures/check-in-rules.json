@@ -1,0 +1,287 @@
+{
+  "about": "What the morning check-in may hold and when the night is asked about first: the app's checkInProblems and nightNeedsConfirming, read by the app, the API and the web.",
+  "cases": [
+    {
+      "name": "three answers are enough",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1
+      },
+      "expected": {
+        "problems": [],
+        "confirm": false
+      }
+    },
+    {
+      "name": "an answer over five",
+      "answers": {
+        "soreness": 6,
+        "rested": 4,
+        "stress": 1
+      },
+      "expected": {
+        "problems": ["answerOutOfRange"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "an answer under one",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 0
+      },
+      "expected": {
+        "problems": ["answerOutOfRange"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "a whole night with its quality",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "23:05",
+        "wakeTime": "06:50",
+        "sleepQuality": 4
+      },
+      "expected": {
+        "problems": [],
+        "confirm": false
+      }
+    },
+    {
+      "name": "a night without its quality",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "23:05",
+        "wakeTime": "06:50"
+      },
+      "expected": {
+        "problems": ["qualityWithoutNight"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "a quality without the night",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "sleepQuality": 4
+      },
+      "expected": {
+        "problems": ["qualityWithoutNight"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "a bedtime alone",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "23:05"
+      },
+      "expected": {
+        "problems": ["nightIncomplete"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "a wake time alone with a quality",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "wakeTime": "06:50",
+        "sleepQuality": 3
+      },
+      "expected": {
+        "problems": ["nightIncomplete", "qualityWithoutNight"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "the same time twice",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "07:00",
+        "wakeTime": "07:00",
+        "sleepQuality": 3
+      },
+      "expected": {
+        "problems": ["nightEmpty"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "fifty-nine minutes",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "06:01",
+        "wakeTime": "07:00",
+        "sleepQuality": 1
+      },
+      "expected": {
+        "problems": [],
+        "confirm": true
+      }
+    },
+    {
+      "name": "an hour",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "06:00",
+        "wakeTime": "07:00",
+        "sleepQuality": 1
+      },
+      "expected": {
+        "problems": [],
+        "confirm": false
+      }
+    },
+    {
+      "name": "fourteen hours",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "18:00",
+        "wakeTime": "08:00",
+        "sleepQuality": 5
+      },
+      "expected": {
+        "problems": [],
+        "confirm": false
+      }
+    },
+    {
+      "name": "fourteen hours and a minute",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "17:59",
+        "wakeTime": "08:00",
+        "sleepQuality": 5
+      },
+      "expected": {
+        "problems": [],
+        "confirm": true
+      }
+    },
+    {
+      "name": "after midnight",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "01:30",
+        "wakeTime": "09:00",
+        "sleepQuality": 3
+      },
+      "expected": {
+        "problems": [],
+        "confirm": false
+      }
+    },
+    {
+      "name": "the lowest resting heart rate",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "restingHr": 30
+      },
+      "expected": {
+        "problems": [],
+        "confirm": false
+      }
+    },
+    {
+      "name": "a resting heart rate too low",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "restingHr": 29
+      },
+      "expected": {
+        "problems": ["restingHrOutOfRange"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "a resting heart rate too high",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "restingHr": 131
+      },
+      "expected": {
+        "problems": ["restingHrOutOfRange"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "the highest HRV",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "hrv": 250
+      },
+      "expected": {
+        "problems": [],
+        "confirm": false
+      }
+    },
+    {
+      "name": "an HRV too low",
+      "answers": {
+        "soreness": 2,
+        "rested": 4,
+        "stress": 1,
+        "hrv": 4.9
+      },
+      "expected": {
+        "problems": ["hrvOutOfRange"],
+        "confirm": false
+      }
+    },
+    {
+      "name": "everything wrong at once",
+      "answers": {
+        "soreness": 9,
+        "rested": 4,
+        "stress": 1,
+        "bedtime": "23:00",
+        "sleepQuality": 2,
+        "restingHr": 10,
+        "hrv": 900
+      },
+      "expected": {
+        "problems": [
+          "answerOutOfRange",
+          "nightIncomplete",
+          "qualityWithoutNight",
+          "restingHrOutOfRange",
+          "hrvOutOfRange"
+        ],
+        "confirm": false
+      }
+    }
+  ]
+}

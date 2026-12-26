@@ -1,0 +1,1049 @@
+{
+  "about": "What an edit of a slot says for today and for later weeks of a program, and what each week makes of it: app/lib/domain/plan/edit/slot_patch.dart, app/lib/domain/plan/set_edits.dart, api/src/engine/plan/slot-patch.ts.",
+  "cases": [
+    {
+      "name": "nothing changed",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "earlier": null,
+      "today": {},
+      "lasting": {},
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a harder target",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 1, "rest": 180 }]
+      },
+      "earlier": null,
+      "today": { "sets": [{ "x": 3, "reps": "8-10", "rir": 1, "rest": 180 }] },
+      "lasting": {
+        "setEdits": [
+          { "op": "set", "kind": "working", "index": 0, "field": "rir", "from": 2, "to": 1 },
+          { "op": "set", "kind": "working", "index": 1, "field": "rir", "from": 2, "to": 1 },
+          { "op": "set", "kind": "working", "index": 2, "field": "rir", "from": 2, "to": 1 }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 1, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 2, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 0, "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [
+              { "x": 3, "reps": "8-10", "rir": 1, "rest": 180 },
+              { "reps": "8-10", "rest": 180 }
+            ],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no effort target any more",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rest": 180 }]
+      },
+      "earlier": null,
+      "today": { "sets": [{ "x": 3, "reps": "8-10", "rest": 180 }] },
+      "lasting": {
+        "setEdits": [
+          { "op": "set", "kind": "working", "index": 0, "field": "rir", "from": 2, "to": null },
+          { "op": "set", "kind": "working", "index": 1, "field": "rir", "from": 2, "to": null },
+          { "op": "set", "kind": "working", "index": 2, "field": "rir", "from": 2, "to": null }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "one more set like the last",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 4, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "earlier": null,
+      "today": { "sets": [{ "x": 4, "reps": "8-10", "rir": 2, "rest": 180 }] },
+      "lasting": {
+        "setEdits": [
+          {
+            "op": "add",
+            "kind": "working",
+            "set": { "reps": "8-10", "rir": 2, "rest": 180 },
+            "copiesLast": true
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 4, "reps": "8-10", "rir": 2, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 4, "reps": "6-8", "rir": 3, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 1, "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 5, "reps": "8-10", "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "another set of its own",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [
+          { "x": 3, "reps": "8-10", "rir": 2, "rest": 180 },
+          { "reps": "15", "rir": 0 }
+        ]
+      },
+      "earlier": null,
+      "today": {
+        "sets": [
+          { "x": 3, "reps": "8-10", "rir": 2, "rest": 180 },
+          { "reps": "15", "rir": 0 }
+        ]
+      },
+      "lasting": {
+        "setEdits": [
+          { "op": "add", "kind": "working", "set": { "reps": "15", "rir": 0 }, "copiesLast": false }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [
+              { "x": 3, "reps": "8-10", "rir": 2, "rest": 180 },
+              { "reps": "15", "rir": 0 }
+            ],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [
+              { "x": 3, "reps": "6-8", "rir": 3, "rest": 180 },
+              { "reps": "15", "rir": 0 }
+            ],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [
+              { "x": 2, "reps": "8-10", "rir": 1, "rest": 120 },
+              { "reps": "15", "rir": 0 }
+            ],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [
+              { "x": 4, "reps": "8-10", "rest": 180 },
+              { "reps": "15", "rir": 0 }
+            ],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a set fewer and a shorter rest",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 2, "reps": "8-10", "rir": 2, "rest": 120 }]
+      },
+      "earlier": null,
+      "today": { "sets": [{ "x": 2, "reps": "8-10", "rir": 2, "rest": 120 }] },
+      "lasting": {
+        "setEdits": [
+          { "op": "set", "kind": "working", "index": 0, "field": "rest", "from": 180, "to": 120 },
+          { "op": "set", "kind": "working", "index": 1, "field": "rest", "from": 180, "to": 120 },
+          { "op": "remove", "kind": "working" }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 2, "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "6-8", "rir": 3, "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "reps": "8-10", "rir": 1, "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [
+              { "x": 2, "reps": "8-10", "rest": 120 },
+              { "reps": "8-10", "rest": 180 }
+            ],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a drop set after the last",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }],
+        "extensions": [{ "type": "drop", "weightChange": "-25%" }]
+      },
+      "earlier": null,
+      "today": { "extensions": [{ "type": "drop", "weightChange": "-25%" }] },
+      "lasting": {
+        "setEdits": [
+          {
+            "op": "add",
+            "kind": "drop",
+            "set": { "type": "drop", "weightChange": "-25%" },
+            "copiesLast": false
+          }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }],
+            "extensions": [{ "type": "drop", "weightChange": "-25%" }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }],
+            "extensions": [{ "type": "drop", "weightChange": "-25%" }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }],
+            "extensions": [{ "type": "drop", "weightChange": "-25%" }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }],
+            "extensions": [{ "type": "drop", "weightChange": "-25%" }],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no warm-ups",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "earlier": null,
+      "today": { "warmups": null },
+      "lasting": {
+        "setEdits": [
+          { "op": "remove", "kind": "warmup" },
+          { "op": "remove", "kind": "warmup" }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a changed note and a technique",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Touch and go",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }],
+        "technique": "lengthened"
+      },
+      "earlier": null,
+      "today": { "note": "Touch and go", "technique": "lengthened" },
+      "lasting": { "note": "Touch and go", "technique": "lengthened" },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }],
+            "technique": "lengthened",
+            "note": "Touch and go"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }],
+            "technique": "lengthened",
+            "note": "Touch and go"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }],
+            "technique": "lengthened",
+            "note": "Touch and go"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }],
+            "technique": "lengthened",
+            "note": "Touch and go"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no note, over an earlier change",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 240 }]
+      },
+      "earlier": {
+        "exercise": "incline-press",
+        "note": null,
+        "setEdits": [{ "op": "remove", "kind": "warmup" }]
+      },
+      "today": { "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 240 }], "note": null },
+      "lasting": {
+        "exercise": "incline-press",
+        "note": null,
+        "setEdits": [
+          { "op": "remove", "kind": "warmup" },
+          { "op": "set", "kind": "working", "index": 0, "field": "rest", "from": 180, "to": 240 },
+          { "op": "set", "kind": "working", "index": 1, "field": "rest", "from": 180, "to": 240 },
+          { "op": "set", "kind": "working", "index": 2, "field": "rest", "from": 180, "to": 240 }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "incline-press",
+            "warmups": [{ "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 240 }]
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "incline-press",
+            "warmups": [{ "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 240 }]
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "incline-press",
+            "warmups": [{ "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "incline-press",
+            "sets": [
+              { "x": 3, "reps": "8-10", "rest": 240 },
+              { "reps": "8-10", "rest": 180 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "only the first set changed",
+      "before": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+      },
+      "after": {
+        "id": "bench",
+        "exercise": "bench-press",
+        "note": "Pause on the chest",
+        "warmups": [{ "x": 2, "reps": "5" }],
+        "sets": [
+          { "reps": "5", "rir": 2, "rest": 180 },
+          { "x": 2, "reps": "8-10", "rir": 2, "rest": 180 }
+        ]
+      },
+      "earlier": null,
+      "today": {
+        "sets": [
+          { "reps": "5", "rir": 2, "rest": 180 },
+          { "x": 2, "reps": "8-10", "rir": 2, "rest": 180 }
+        ]
+      },
+      "lasting": {
+        "setEdits": [
+          { "op": "set", "kind": "working", "index": 0, "field": "reps", "from": "8-10", "to": "5" }
+        ]
+      },
+      "weeks": [
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "8-10", "rir": 2, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [
+              { "reps": "5", "rir": 2, "rest": 180 },
+              { "x": 2, "reps": "8-10", "rir": 2, "rest": 180 }
+            ],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 3, "reps": "6-8", "rir": 3, "rest": 180 }],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [{ "x": 2, "reps": "8-10", "rir": 1, "rest": 120 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "warmups": [{ "x": 2, "reps": "5" }],
+            "sets": [
+              { "reps": "5", "rir": 1, "rest": 120 },
+              { "reps": "8-10", "rir": 1, "rest": 120 }
+            ],
+            "note": "Pause on the chest"
+          }
+        },
+        {
+          "planned": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "note": "Pause on the chest",
+            "warmups": [],
+            "sets": [{ "x": 4, "reps": "8-10", "rest": 180 }]
+          },
+          "then": {
+            "id": "bench",
+            "exercise": "bench-press",
+            "sets": [
+              { "reps": "5", "rest": 180 },
+              { "x": 3, "reps": "8-10", "rest": 180 }
+            ],
+            "note": "Pause on the chest"
+          }
+        }
+      ]
+    }
+  ]
+}

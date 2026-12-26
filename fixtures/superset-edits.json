@@ -1,0 +1,1447 @@
+{
+  "about": "What each change of a superset makes of the day below: app/lib/domain/plan/edit/superset_edit.dart, web/src/editor/supersets.ts. With `superset`, also the rounds and the rest of the superset that exercise is then in.",
+  "day": [
+    {
+      "id": "a",
+      "exercise": "a",
+      "sets": [
+        {
+          "x": 3,
+          "reps": "5",
+          "rest": 180
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "exercise": "b",
+      "superset": "A",
+      "sets": [
+        {
+          "x": 3,
+          "reps": "8-10",
+          "rir": 2,
+          "rest": 120
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "exercise": "c",
+      "superset": "A",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "12",
+          "rest": 60
+        }
+      ]
+    },
+    {
+      "id": "d",
+      "exercise": "d",
+      "superset": "A",
+      "sets": [
+        {
+          "reps": "15"
+        },
+        {
+          "reps": "12"
+        }
+      ]
+    },
+    {
+      "id": "e",
+      "exercise": "e",
+      "sets": [
+        {
+          "x": 3,
+          "reps": "10"
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "exercise": "f",
+      "superset": "B",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "20"
+        }
+      ]
+    },
+    {
+      "id": "g",
+      "exercise": "g",
+      "superset": "B",
+      "sets": [
+        {
+          "x": 2,
+          "reps": "20"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "a superset moves whole over an exercise",
+      "change": {
+        "do": "moveBlock",
+        "slot": "c",
+        "by": -1
+      },
+      "slots": [
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an exercise moves over a whole superset",
+      "change": {
+        "do": "moveBlock",
+        "slot": "e",
+        "by": -1
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "nothing moves past the end of the day",
+      "change": {
+        "do": "moveBlock",
+        "slot": "g",
+        "by": 1
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "an exercise moves within its superset",
+      "change": {
+        "do": "moveInSuperset",
+        "slot": "b",
+        "by": 2
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unlinked exercises stay in place, each on its own",
+      "change": {
+        "do": "unlink",
+        "slot": "c"
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "a superset is removed whole",
+      "change": {
+        "do": "remove",
+        "slot": "d"
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "one taken out stands below its superset",
+      "change": {
+        "do": "takeOut",
+        "slot": "b"
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "c",
+      "rounds": 2,
+      "rest": 60
+    },
+    {
+      "name": "a superset left with one exercise is none any more",
+      "change": {
+        "do": "takeOut",
+        "slot": "f"
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "more rounds repeat the last set of each exercise",
+      "change": {
+        "do": "rounds",
+        "slot": "b",
+        "count": 4
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 4,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 4,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "x": 3,
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "b",
+      "rounds": 4,
+      "rest": 120
+    },
+    {
+      "name": "fewer rounds, and never none",
+      "change": {
+        "do": "rounds",
+        "slot": "b",
+        "count": 0
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "b",
+      "rounds": 1,
+      "rest": 120
+    },
+    {
+      "name": "a round goes from every exercise that has it",
+      "change": {
+        "do": "removeRound",
+        "slot": "d",
+        "index": 0
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "d",
+      "rounds": 2,
+      "rest": 120
+    },
+    {
+      "name": "the last round only one exercise has goes from it alone",
+      "change": {
+        "do": "removeRound",
+        "slot": "c",
+        "index": 2
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "b",
+      "rounds": 2,
+      "rest": 120
+    },
+    {
+      "name": "one rest after each round is on the superset and on every set",
+      "change": {
+        "do": "rest",
+        "slot": "b",
+        "seconds": 90
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 90
+            }
+          ],
+          "supersetRest": 90
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 90
+            }
+          ],
+          "supersetRest": 90
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15",
+              "rest": 90
+            },
+            {
+              "reps": "12",
+              "rest": 90
+            }
+          ],
+          "supersetRest": 90
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "b",
+      "rounds": 3,
+      "rest": 90
+    },
+    {
+      "name": "no rest after the round takes it off the sets too",
+      "change": {
+        "do": "rest",
+        "slot": "b",
+        "seconds": null
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "b",
+      "rounds": 3,
+      "rest": null
+    },
+    {
+      "name": "an exercise added takes the rounds and the rest of the superset",
+      "change": {
+        "do": "add",
+        "slot": "b",
+        "added": {
+          "id": "h",
+          "exercise": "h",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "8-12",
+              "rest": 45
+            }
+          ]
+        }
+      },
+      "slots": [
+        {
+          "id": "a",
+          "exercise": "a",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "5",
+              "rest": 180
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "exercise": "b",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-10",
+              "rir": 2,
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "exercise": "c",
+          "superset": "A",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "12",
+              "rest": 60
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "exercise": "d",
+          "superset": "A",
+          "sets": [
+            {
+              "reps": "15"
+            },
+            {
+              "reps": "12"
+            }
+          ]
+        },
+        {
+          "id": "h",
+          "exercise": "h",
+          "superset": "A",
+          "supersetRest": 120,
+          "sets": [
+            {
+              "x": 3,
+              "reps": "8-12",
+              "rest": 120
+            }
+          ]
+        },
+        {
+          "id": "e",
+          "exercise": "e",
+          "sets": [
+            {
+              "x": 3,
+              "reps": "10"
+            }
+          ]
+        },
+        {
+          "id": "f",
+          "exercise": "f",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        },
+        {
+          "id": "g",
+          "exercise": "g",
+          "superset": "B",
+          "sets": [
+            {
+              "x": 2,
+              "reps": "20"
+            }
+          ]
+        }
+      ],
+      "superset": "h",
+      "rounds": 3,
+      "rest": 120
+    }
+  ]
+}

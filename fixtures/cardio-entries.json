@@ -1,0 +1,219 @@
+{
+  "about": "Shared cases of cardio logged after the fact: the workout an entry is stored as, how details of a whole session go onto its sets, and how they join those a set has. The app is the reference (app/lib/domain/cardio/cardio_entry.dart, cardio_metrics.dart); the API keeps a copy (api/src/engine/cardio/entry.ts, metrics.ts) and must agree. Read by app/test/domain/cardio/cardio_entries_shared_test.dart and api/src/features/cardio/cardio-entries.shared.test.ts.",
+  "entries": [
+    {
+      "entry": {
+        "modality": "run",
+        "start": "2026-12-20T07:00:00.000Z",
+        "seconds": 1800,
+        "meters": 5000
+      },
+      "workout": {
+        "completed_at": "2026-12-20T07:30:00.000Z",
+        "exercise": "lib.0685",
+        "slot": "w-cardio",
+        "plan": {
+          "id": "w",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w-cardio",
+              "exercise": "lib.0685",
+              "sets": [{ "seconds": 1800, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "set": { "seconds": 1800, "meters": 5000, "cardio": null }
+      }
+    },
+    {
+      "entry": {
+        "modality": "run",
+        "start": "2026-12-20T07:00:00.000Z",
+        "seconds": 1500,
+        "meters": 5000,
+        "metrics": { "effort": 9, "hr": 172 }
+      },
+      "workout": {
+        "completed_at": "2026-12-20T07:25:00.000Z",
+        "exercise": "lib.0685",
+        "slot": "w-cardio",
+        "plan": {
+          "id": "w",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w-cardio",
+              "exercise": "lib.0685",
+              "sets": [{ "seconds": 1500, "cardio": { "kind": "work", "effort": 9 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "set": { "seconds": 1500, "meters": 5000, "cardio": { "effort": 9, "hr": 172 } }
+      }
+    },
+    {
+      "entry": {
+        "modality": "swim",
+        "start": "2026-12-20T07:00:00.000Z",
+        "seconds": 1800,
+        "metrics": { "pool": 25, "laps": 40, "stroke": "freestyle" }
+      },
+      "workout": {
+        "completed_at": "2026-12-20T07:30:00.000Z",
+        "exercise": "lib.cardio-swim",
+        "slot": "w-cardio",
+        "plan": {
+          "id": "w",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w-cardio",
+              "exercise": "lib.cardio-swim",
+              "sets": [{ "seconds": 1800, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "set": {
+          "seconds": 1800,
+          "meters": 1000,
+          "cardio": { "pool": 25, "laps": 40, "stroke": "freestyle" }
+        }
+      }
+    },
+    {
+      "entry": {
+        "modality": "swim",
+        "start": "2026-12-20T07:00:00.000Z",
+        "seconds": 1800,
+        "meters": 1200,
+        "metrics": { "pool": 25, "laps": 40 }
+      },
+      "workout": {
+        "completed_at": "2026-12-20T07:30:00.000Z",
+        "exercise": "lib.cardio-swim",
+        "slot": "w-cardio",
+        "plan": {
+          "id": "w",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w-cardio",
+              "exercise": "lib.cardio-swim",
+              "sets": [{ "seconds": 1800, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "set": { "seconds": 1800, "meters": 1200, "cardio": { "pool": 25, "laps": 40 } }
+      }
+    },
+    {
+      "entry": {
+        "modality": "stairs",
+        "start": "2026-12-20T07:00:00.000Z",
+        "seconds": 900,
+        "meters": 300,
+        "metrics": { "level": 7 }
+      },
+      "workout": {
+        "completed_at": "2026-12-20T07:15:00.000Z",
+        "exercise": "lib.cardio-stairs",
+        "slot": "w-cardio",
+        "plan": {
+          "id": "w",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w-cardio",
+              "exercise": "lib.cardio-stairs",
+              "sets": [{ "seconds": 900, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "set": { "seconds": 900, "meters": 0, "cardio": { "level": 7 } }
+      }
+    },
+    {
+      "entry": {
+        "modality": "other",
+        "start": "2026-12-20T07:00:00.000Z",
+        "seconds": 3600,
+        "metrics": { "effort": 7 }
+      },
+      "workout": {
+        "completed_at": "2026-12-20T08:00:00.000Z",
+        "exercise": "lib.cardio-other",
+        "slot": "w-cardio",
+        "plan": {
+          "id": "w",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w-cardio",
+              "exercise": "lib.cardio-other",
+              "sets": [{ "seconds": 3600, "cardio": { "kind": "work", "effort": 7 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "set": { "seconds": 3600, "meters": 0, "cardio": { "effort": 7 } }
+      }
+    },
+    {
+      "entry": { "modality": "walk", "start": "2026-12-20T07:00:00.000Z", "seconds": 2400 },
+      "workout": {
+        "completed_at": "2026-12-20T07:40:00.000Z",
+        "exercise": "lib.cardio-walk",
+        "slot": "w-cardio",
+        "plan": {
+          "id": "w",
+          "name": "Session",
+          "slots": [
+            {
+              "id": "w-cardio",
+              "exercise": "lib.cardio-walk",
+              "sets": [{ "seconds": 2400, "cardio": { "kind": "steady", "effort": 4 } }],
+              "input": "distance"
+            }
+          ]
+        },
+        "set": { "seconds": 2400, "meters": 0, "cardio": null }
+      }
+    }
+  ],
+  "spread": [
+    {
+      "metrics": { "hr": 150, "kcal": 300, "elev": 40, "incline": 1.5 },
+      "sets": 3,
+      "result": [
+        { "hr": 150, "incline": 1.5 },
+        { "hr": 150, "incline": 1.5 },
+        { "hr": 150, "kcal": 300, "elev": 40, "incline": 1.5 }
+      ]
+    },
+    {
+      "metrics": { "level": 5, "laps": 20, "pool": 25 },
+      "sets": 1,
+      "result": [{ "level": 5, "laps": 20, "pool": 25 }]
+    }
+  ],
+  "merge": [
+    { "old": null, "given": { "hr": 150 }, "result": { "hr": 150 } },
+    {
+      "old": { "hr": 140, "level": 5 },
+      "given": { "hr": 150 },
+      "result": { "hr": 150, "level": 5 }
+    },
+    {
+      "old": { "zones": [1, 2, 3, 4, 5], "hr": 140 },
+      "given": { "kcal": 200 },
+      "result": { "zones": [1, 2, 3, 4, 5], "hr": 140, "kcal": 200 }
+    },
+    { "old": null, "given": {}, "result": null }
+  ]
+}

@@ -1,0 +1,1594 @@
+{
+  "about": "The next step of an exercise that follows a progression rule, read through the tips of its sets: app/lib/domain/progression and api/src/engine/progression. Sets are written `<kind><index> <weight>x<reps>@<rir> <seconds>s`, `-` for no weight; `ago`, `lastTrained` and `reset` are days before the tips are asked for. `expected.lines` has the tip of every set of the sheet, null where there is none; weights in kilograms, to four decimals.",
+  "cases": [
+    {
+      "name": "linear: every set hit, one step",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 2
+          }
+        ],
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x6"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 52.5,
+            "reps": [6, 10],
+            "factor": 0.5
+          },
+          "warmup1": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 72.5,
+            "reps": [4, 6],
+            "factor": 0.7
+          },
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "linear: a miss, the same weight",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x4"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 100,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 100,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 100,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "linear: three misses, a reset",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x4"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x4"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x4"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 90,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "reset",
+              "weight": 90,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 3,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 90,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "reset",
+              "weight": 90,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 3,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 90,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "reset",
+              "weight": 90,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 3,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "linear: a set left out is no miss and no step",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 100x5", "working1 100x4", "working2 100x4"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 100,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 100,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "hold",
+              "weight": 100,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "linear: an easy session is not counted",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 1,
+          "week": "deload",
+          "sets": ["working0 60x5"]
+        },
+        {
+          "ago": 2,
+          "ease": "lighter",
+          "sets": ["working0 95x5"]
+        },
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x5"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "the rule of the slot over the routine",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ],
+        "progression": "none"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x5"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "repsOff": 0
+          },
+          "working1": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "repsOff": 0
+          },
+          "working2": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "repsOff": 0
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "a rule nobody knows is none",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ],
+        "progression": "wave"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x5"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "repsOff": 0
+          },
+          "working1": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "repsOff": 0
+          },
+          "working2": {
+            "reason": "historyIncrease",
+            "trend": "up",
+            "weight": 102.5,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "repsOff": 0
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "double: one more rep than the weakest set",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "8-12"
+          }
+        ],
+        "progression": "double"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x10", "working1 60x9", "working2 60x8"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [9, 9],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 60,
+              "baseWeight": 60,
+              "reps": 9,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [9, 9],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 60,
+              "baseWeight": 60,
+              "reps": 9,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [9, 9],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 60,
+              "baseWeight": 60,
+              "reps": 9,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "double: the top on every set, a step and back down",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "8-12"
+          }
+        ],
+        "progression": "double"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x12", "working1 60x12", "working2 60x12"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 62.5,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 62.5,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 62.5,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 62.5,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 62.5,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 62.5,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "double: three sessions without a rep more, a reset",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 2,
+            "reps": "8-12"
+          }
+        ],
+        "progression": "double"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 60x10", "working1 60x9"]
+        },
+        {
+          "ago": 12,
+          "sets": ["working0 60x10", "working1 60x9"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 55,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "reset",
+              "weight": 55,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 3,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 55,
+            "reps": [8, 8],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "reset",
+              "weight": 55,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 3,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "greyskull: ten reps on the last set, two steps",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ],
+        "progression": "greyskull"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x5", "working1 60x5", "working2 60x11"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 65,
+            "reps": [5, 5],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "doubleUp",
+              "weight": 65,
+              "baseWeight": 60,
+              "reached": 11,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 65,
+            "reps": [5, 5],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "doubleUp",
+              "weight": 65,
+              "baseWeight": 60,
+              "reached": 11,
+              "misses": 0,
+              "missLimit": 1
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "up",
+            "weight": 65,
+            "reps": [5, 5],
+            "baseWeight": 60,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "doubleUp",
+              "weight": 65,
+              "baseWeight": 60,
+              "reached": 11,
+              "misses": 0,
+              "missLimit": 1
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "greyskull: one miss, a reset",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ],
+        "progression": "greyskull"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x5", "working1 60x5", "working2 60x4"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 55,
+            "reps": [5, 5],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "reset",
+              "weight": 55,
+              "baseWeight": 60,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 1
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 55,
+            "reps": [5, 5],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "reset",
+              "weight": 55,
+              "baseWeight": 60,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 1
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "down",
+            "weight": 55,
+            "reps": [5, 5],
+            "baseWeight": 60,
+            "orMore": true,
+            "rule": {
+              "rule": "greyskull",
+              "outcome": "reset",
+              "weight": 55,
+              "baseWeight": 60,
+              "reached": 5,
+              "misses": 1,
+              "missLimit": 1
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "a rule without a weight adds reps",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "8"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 -x9", "working1 -x8", "working2 -x8"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [9, 9],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [9, 9],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [9, 9],
+            "rule": {
+              "rule": "linear",
+              "outcome": "repsUp",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "a rule without a weight repeats them",
+      "exercise": {
+        "name": "Pull-Up",
+        "equipment": ["bodyweight", "pull-up-bar"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "8"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 -x9", "working1 -x8", "working2 -x7"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 -x8", "working1 -x8", "working2 -x8"]
+        }
+      ],
+      "routineRule": "double",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [9, 9],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsHold",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [9, 9],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsHold",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          },
+          "working2": {
+            "reason": "rule",
+            "trend": "steady",
+            "reps": [9, 9],
+            "rule": {
+              "rule": "double",
+              "outcome": "repsHold",
+              "reps": 9,
+              "reached": 8,
+              "misses": 0
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "a timed exercise under a rule: five seconds more",
+      "exercise": {
+        "name": "Plank",
+        "equipment": ["bodyweight"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 2,
+            "reps": "30"
+          }
+        ],
+        "input": "time"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 30", "working1 - 31s"]
+        }
+      ],
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "warmup0": null,
+          "working0": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [30, 30],
+            "seconds": 35,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeUp",
+              "seconds": 35,
+              "baseSeconds": 30,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "up",
+            "reps": [30, 30],
+            "seconds": 35,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeUp",
+              "seconds": 35,
+              "baseSeconds": 30,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "a timed exercise: three short sessions, a reset",
+      "exercise": {
+        "name": "Plank",
+        "equipment": ["bodyweight"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 2,
+            "reps": "60"
+          }
+        ],
+        "input": "time",
+        "progression": "time"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60", "working1 50"]
+        },
+        {
+          "ago": 6,
+          "sets": ["working0 60", "working1 50"]
+        },
+        {
+          "ago": 9,
+          "sets": ["working0 60", "working1 50"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "rule",
+            "trend": "down",
+            "reps": [60, 60],
+            "seconds": 55,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeReset",
+              "seconds": 55,
+              "baseSeconds": 60,
+              "misses": 3,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "rule",
+            "trend": "down",
+            "reps": [60, 60],
+            "seconds": 55,
+            "rule": {
+              "rule": "time",
+              "outcome": "timeReset",
+              "seconds": 55,
+              "baseSeconds": 60,
+              "misses": 3,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "a timed exercise without a rule has none",
+      "exercise": {
+        "name": "Plank",
+        "equipment": ["bodyweight"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 2,
+            "reps": "30"
+          }
+        ],
+        "input": "time"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 30", "working1 30"]
+        }
+      ],
+      "expected": {
+        "lines": {
+          "working0": null,
+          "working1": null
+        },
+        "next": "working0"
+      }
+    },
+    {
+      "name": "a rule held after a break",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5"
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 12,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x5"]
+        }
+      ],
+      "lastTrained": 12,
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [6, 10],
+            "factor": 0.6
+          },
+          "working0": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "afterBreak",
+            "trend": "steady",
+            "weight": 100,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "rule": {
+              "rule": "linear",
+              "outcome": "up",
+              "weight": 102.5,
+              "baseWeight": 100,
+              "reached": 5,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "warmup0",
+        "breakDays": 12
+      }
+    },
+    {
+      "name": "a rule kept for Readiness",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3,
+            "reps": "8-12"
+          }
+        ],
+        "progression": "double"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 60x12", "working1 60x12", "working2 60x12"]
+        }
+      ],
+      "ease": "hold",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 35,
+            "reps": [6, 10],
+            "factor": 0.6
+          },
+          "working0": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [8, 12],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 62.5,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [8, 12],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 62.5,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "readinessHold",
+            "trend": "steady",
+            "weight": 60,
+            "reps": [8, 12],
+            "baseWeight": 60,
+            "rule": {
+              "rule": "double",
+              "outcome": "up",
+              "weight": 62.5,
+              "baseWeight": 60,
+              "reps": 8,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "a rule made lighter for Readiness",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "warmups": [
+          {
+            "x": 1
+          }
+        ],
+        "sets": [
+          {
+            "x": 3,
+            "reps": "8-12"
+          }
+        ],
+        "progression": "double"
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x10", "working1 100x9", "working2 100x9"]
+        }
+      ],
+      "ease": "lighter",
+      "expected": {
+        "lines": {
+          "warmup0": {
+            "reason": "warmup",
+            "trend": "steady",
+            "weight": 57.5,
+            "reps": [6, 10],
+            "factor": 0.6
+          },
+          "working0": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 95,
+            "reps": [8, 12],
+            "baseWeight": 100,
+            "factor": 0.95,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 100,
+              "baseWeight": 100,
+              "reps": 10,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working1": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 95,
+            "reps": [8, 12],
+            "baseWeight": 100,
+            "factor": 0.95,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 100,
+              "baseWeight": 100,
+              "reps": 10,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          },
+          "working2": {
+            "reason": "readinessLighter",
+            "trend": "down",
+            "weight": 95,
+            "reps": [8, 12],
+            "baseWeight": 100,
+            "factor": 0.95,
+            "rule": {
+              "rule": "double",
+              "outcome": "climb",
+              "weight": 100,
+              "baseWeight": 100,
+              "reps": 10,
+              "reached": 12,
+              "misses": 0,
+              "missLimit": 3
+            }
+          }
+        },
+        "next": "warmup0"
+      }
+    },
+    {
+      "name": "a deload wins over a rule",
+      "exercise": {
+        "name": "Lateral Raise",
+        "equipment": ["cable"]
+      },
+      "slot": {
+        "sets": [
+          {
+            "x": 3,
+            "reps": "5",
+            "rir": 2
+          }
+        ]
+      },
+      "settings": {
+        "showPlatesCalculator": false
+      },
+      "sessions": [
+        {
+          "ago": 3,
+          "sets": ["working0 100x5", "working1 100x5", "working2 100x5"]
+        }
+      ],
+      "week": {
+        "kind": "deload",
+        "isKindSet": true
+      },
+      "routineRule": "linear",
+      "expected": {
+        "lines": {
+          "working0": {
+            "reason": "deload",
+            "trend": "down",
+            "weight": 80,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "factor": 0.8
+          },
+          "working1": {
+            "reason": "deload",
+            "trend": "down",
+            "weight": 80,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "factor": 0.8
+          },
+          "working2": {
+            "reason": "deload",
+            "trend": "down",
+            "weight": 80,
+            "reps": [5, 5],
+            "baseWeight": 100,
+            "baseReps": 5,
+            "factor": 0.8
+          }
+        },
+        "next": "working0",
+        "easyWeek": "deload",
+        "deloadRir": 2
+      }
+    }
+  ]
+}

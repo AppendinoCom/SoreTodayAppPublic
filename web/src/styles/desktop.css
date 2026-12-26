@@ -1,0 +1,242 @@
+/* Desktop neutrals: a flat page, a side panel a step darker, white only for what is raised. */
+:root {
+  --page: #fbfbfa;
+  --side: #f5f5f3;
+  --raised: #ffffff;
+  --hover: #f0f0ed;
+  --line: #e6e6e2;
+  --line-strong: #d6d6d1;
+}
+
+[data-theme='dark'] {
+  --page: #121315;
+  --side: #17181a;
+  --raised: #1c1d20;
+  --hover: #1f2023;
+  --line: #26282c;
+  --line-strong: #383b40;
+}
+
+/*
+ * The desktop look of the shared parts (DESIGN_STANDARDS.md §3). Outside the layers on purpose: a
+ * section of a page has no frame, fill or shadow of its own whatever utilities it carries for the
+ * phone. Content lies on the page; headings, space and hairlines divide it.
+ */
+@media (min-width: 53.75rem) {
+  body {
+    background: var(--page);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .card {
+    padding: 8px 0;
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .card-rows {
+    padding: 0;
+  }
+  .card-rows > * {
+    padding-inline: 0;
+    border-color: var(--line);
+  }
+  .card-rows > :last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .card-rows > .card-rows > :last-child {
+    border-bottom: 0;
+  }
+  .tile,
+  .well {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+  }
+  .section-head {
+    margin-bottom: 0;
+    padding: 0 0 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .chip > svg {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--mu);
+  }
+}
+
+/* The controls, denser than on the phone. A layer, so a page's utilities still win over them. */
+@layer components {
+  @media (min-width: 53.75rem) {
+    .btn {
+      gap: 0.4rem;
+      border-radius: var(--radius-control);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .btn-secondary {
+      background: var(--raised);
+      border-color: var(--line-strong);
+    }
+    .btn-secondary:hover:not(:disabled),
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--hover);
+    }
+    .btn-danger {
+      background: none;
+      border-color: var(--line-strong);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--hover);
+    }
+    .btn-sm {
+      padding: 4px 9px;
+      border-radius: var(--radius-control);
+      font-size: 12.5px;
+    }
+    .btn-icon {
+      padding: 6px;
+      border-radius: var(--radius-control);
+    }
+    .field {
+      background-color: var(--raised);
+      border-color: var(--line-strong);
+      border-radius: var(--radius-control);
+      padding-block: 6px;
+      font-size: 13.5px;
+    }
+    .label {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .badge {
+      padding: 0;
+      border-radius: 0;
+      background: none;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    /* A filter is a word; the chosen one is underlined. */
+    .chip {
+      padding: 4px 0;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: none;
+      font-size: 13px;
+      margin-right: 10px;
+    }
+    .chip:hover {
+      color: var(--tx);
+    }
+    .chip-active {
+      border-bottom-color: var(--tx);
+      color: var(--tx);
+      font-weight: 500;
+    }
+  }
+}
+
+/*
+ * The editor of programs and routines (src/editor/desk): it fills the window under the top bar and
+ * its panes scroll on their own, so the page's own width, padding and scrolling step aside.
+ */
+@media (min-width: 53.75rem) {
+  div:has(> main [data-workbench]) {
+    height: 100dvh;
+  }
+  main:has([data-workbench]) {
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  main:has([data-workbench]) > :not([data-workbench]) {
+    margin: 12px 20px;
+  }
+}
+
+@layer components {
+  /* A value edited in place: plain text until the pointer or the focus is on it. */
+  .cell-field {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    line-height: 1.4;
+    outline: none;
+    text-overflow: ellipsis;
+  }
+  .cell-field::placeholder {
+    color: var(--li);
+  }
+  .cell-field:hover {
+    border-color: var(--line-strong);
+  }
+  .cell-field:focus {
+    border-color: var(--ac);
+    background: var(--raised);
+  }
+  .cell-field[aria-invalid='true'] {
+    border-color: var(--rd);
+  }
+  .cell-field-boxed {
+    border-color: var(--line-strong);
+    background: var(--raised);
+    font-size: 13px;
+  }
+  textarea.cell-field {
+    resize: vertical;
+  }
+  .cell-select {
+    field-sizing: content;
+    padding-right: 22px;
+    appearance: none;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 6px center;
+    cursor: pointer;
+  }
+  .cell-select.cell-field-boxed {
+    field-sizing: fixed;
+    background-color: var(--raised);
+  }
+  .desk-th {
+    padding: 6px 6px;
+    font-size: 12px;
+    font-weight: 400;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--mu);
+  }
+  .desk-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0 4px;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--mu);
+  }
+}

@@ -1,0 +1,4604 @@
+{
+  "about": "Shared cases of a cardio session: the blocks a template fills in, what a planned type starts as, how a slot's sets read as blocks and are written back, and what adding and moving a block does. `sets` is what the slot stores. The app is the reference (app/lib/domain/cardio: cardio_template.dart, cardio_block.dart, cardio_plan.dart, session_builder.dart, after_lifting.dart); the API keeps a copy (api/src/engine/cardio) and must agree. Read by app/test/domain/cardio/cardio_sessions_shared_test.dart and api/src/features/cardio/cardio-sessions.shared.test.ts.",
+  "templates": [
+    {
+      "template": "easy",
+      "minutes": 5,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 300
+    },
+    {
+      "template": "easy",
+      "minutes": 11,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 180,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 360,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 660
+    },
+    {
+      "template": "easy",
+      "minutes": 20,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 180,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 900,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 1200
+    },
+    {
+      "template": "easy",
+      "minutes": 30,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 1320,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "easy",
+      "minutes": 45,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 480,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 1980,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 2700
+    },
+    {
+      "template": "easy",
+      "minutes": 60,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 480,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 2880,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 3600
+    },
+    {
+      "template": "easy",
+      "minutes": 90,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 4500,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 5400
+    },
+    {
+      "template": "easy",
+      "minutes": 120,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 6300,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 3, "guide": "endurance" }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "endurance" }
+          }
+        ]
+      },
+      "seconds": 7200
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 5,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 300
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 11,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 180,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 360,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 660
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 20,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 180,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 900,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 1200
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 30,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 1320,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 45,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 480,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 1980,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 2700
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 60,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 480,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 2880,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 3600
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 90,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 4500,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 5400
+    },
+    {
+      "template": "fatBurn",
+      "minutes": 120,
+      "type": "easy",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 6300,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 7200
+    },
+    {
+      "template": "tempo",
+      "minutes": 5,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo" }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 300
+    },
+    {
+      "template": "tempo",
+      "minutes": 11,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 180,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 360,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 660
+    },
+    {
+      "template": "tempo",
+      "minutes": 20,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 180,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 900,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 1200
+    },
+    {
+      "template": "tempo",
+      "minutes": 30,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "tempo",
+      "minutes": 45,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 480,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 660,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "tempo" }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 2700
+    },
+    {
+      "template": "tempo",
+      "minutes": 60,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 3600
+    },
+    {
+      "template": "tempo",
+      "minutes": 90,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 1740,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "tempo" }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 5400
+    },
+    {
+      "template": "tempo",
+      "minutes": 120,
+      "type": "tempo",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 3540,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "tempo" }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 600,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo", "block": 1 }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 7200
+    },
+    {
+      "template": "intervals",
+      "minutes": 5,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 240,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 660
+    },
+    {
+      "template": "intervals",
+      "minutes": 11,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 240,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 660
+    },
+    {
+      "template": "intervals",
+      "minutes": 20,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 180,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 60,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 1200
+    },
+    {
+      "template": "intervals",
+      "minutes": 30,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "intervals",
+      "minutes": 45,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 540,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 2700
+    },
+    {
+      "template": "intervals",
+      "minutes": 60,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 480,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 540,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "intervals" }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 3600
+    },
+    {
+      "template": "intervals",
+      "minutes": 90,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 2160,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "intervals" }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 5400
+    },
+    {
+      "template": "intervals",
+      "minutes": 120,
+      "type": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 600,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 3960,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "intervals" }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 240,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 7200
+    },
+    {
+      "template": "hiit",
+      "minutes": 5,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "hiit",
+      "minutes": 11,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "hiit",
+      "minutes": 20,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "hiit",
+      "minutes": 30,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "hiit",
+      "minutes": 45,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "hiit",
+      "minutes": 60,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "hiit",
+      "minutes": 90,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "hiit",
+      "minutes": 120,
+      "type": "hiit",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9, "zoneTo": 5, "block": 1 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1040
+    },
+    {
+      "template": "runWalk",
+      "minutes": 5,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "runWalk",
+      "minutes": 11,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "runWalk",
+      "minutes": 20,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "runWalk",
+      "minutes": 30,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "runWalk",
+      "minutes": 45,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "runWalk",
+      "minutes": 60,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "runWalk",
+      "minutes": 90,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "runWalk",
+      "minutes": 120,
+      "type": "runWalk",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 1 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 1, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 4, "zoneTo": 3, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 1 } }
+        ]
+      },
+      "seconds": 1710
+    },
+    {
+      "template": "custom",
+      "minutes": 5,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 11,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 20,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 45,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 60,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 90,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 120,
+      "type": "easy",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    }
+  ],
+  "planned": [
+    {
+      "type": "easy",
+      "modality": "run",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "easy",
+      "modality": "run",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "easy",
+      "modality": "run",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 2400, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "easy",
+      "modality": "run",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 4200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "easy",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "easy",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "easy",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 2400, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "easy",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 4200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "easy",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "easy",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "easy",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 2400, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "easy",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 4200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "long",
+      "modality": "run",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "long",
+      "modality": "run",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "long",
+      "modality": "run",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 2400, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "long",
+      "modality": "run",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 4200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "long",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "long",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "long",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 2400, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "long",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 4200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "long",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "long",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "long",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 2400, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "long",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [{ "seconds": 4200, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "tempo",
+      "modality": "run",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 120, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 600
+    },
+    {
+      "type": "tempo",
+      "modality": "run",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 1020, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "tempo",
+      "modality": "run",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 840, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 840, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "tempo",
+      "modality": "run",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 1740, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 1740, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "tempo",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 120, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 600
+    },
+    {
+      "type": "tempo",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 1020, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "tempo",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 840, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 840, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "tempo",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 1740, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 1740, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "tempo",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 120, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 600
+    },
+    {
+      "type": "tempo",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 1020, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1500
+    },
+    {
+      "type": "tempo",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 840, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 840, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2700
+    },
+    {
+      "type": "tempo",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 1740, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 1740, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 4500
+    },
+    {
+      "type": "intervals",
+      "modality": "run",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 900
+    },
+    {
+      "type": "intervals",
+      "modality": "run",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1380
+    },
+    {
+      "type": "intervals",
+      "modality": "run",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2040
+    },
+    {
+      "type": "intervals",
+      "modality": "run",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2040
+    },
+    {
+      "type": "intervals",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 900
+    },
+    {
+      "type": "intervals",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1380
+    },
+    {
+      "type": "intervals",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2040
+    },
+    {
+      "type": "intervals",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2040
+    },
+    {
+      "type": "intervals",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 900
+    },
+    {
+      "type": "intervals",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1380
+    },
+    {
+      "type": "intervals",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2040
+    },
+    {
+      "type": "intervals",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2040
+    },
+    {
+      "type": "hills",
+      "modality": "run",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 990
+    },
+    {
+      "type": "hills",
+      "modality": "run",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1290
+    },
+    {
+      "type": "hills",
+      "modality": "run",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2010
+    },
+    {
+      "type": "hills",
+      "modality": "run",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2010
+    },
+    {
+      "type": "hills",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1080
+    },
+    {
+      "type": "hills",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1260
+    },
+    {
+      "type": "hills",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2220
+    },
+    {
+      "type": "hills",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3, "incline": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8, "incline": 6 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2220
+    },
+    {
+      "type": "hills",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 990
+    },
+    {
+      "type": "hills",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1290
+    },
+    {
+      "type": "hills",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2010
+    },
+    {
+      "type": "hills",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 8 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 2010
+    },
+    {
+      "type": "hiit",
+      "modality": "run",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 800
+    },
+    {
+      "type": "hiit",
+      "modality": "run",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1160
+    },
+    {
+      "type": "hiit",
+      "modality": "run",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1580
+    },
+    {
+      "type": "hiit",
+      "modality": "run",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1580
+    },
+    {
+      "type": "hiit",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 800
+    },
+    {
+      "type": "hiit",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1160
+    },
+    {
+      "type": "hiit",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1580
+    },
+    {
+      "type": "hiit",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1580
+    },
+    {
+      "type": "hiit",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 800
+    },
+    {
+      "type": "hiit",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1160
+    },
+    {
+      "type": "hiit",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1580
+    },
+    {
+      "type": "hiit",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 40, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 20, "cardio": { "kind": "work", "effort": 9 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1580
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "run",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "run",
+      "minutes": 25,
+      "sets": { "sets": [{ "seconds": 1500, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 1500
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "run",
+      "minutes": 45,
+      "sets": { "sets": [{ "seconds": 2700, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 2700
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "run",
+      "minutes": 75,
+      "sets": { "sets": [{ "seconds": 4500, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 4500
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": { "sets": [{ "seconds": 1500, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 1500
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": { "sets": [{ "seconds": 2700, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 2700
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": { "sets": [{ "seconds": 4500, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 4500
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": { "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 600
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": { "sets": [{ "seconds": 1500, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 1500
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": { "sets": [{ "seconds": 2700, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 2700
+    },
+    {
+      "type": "recoveryWalk",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": { "sets": [{ "seconds": 4500, "cardio": { "kind": "steady", "effort": 2 } }] },
+      "seconds": 4500
+    },
+    {
+      "type": "runWalk",
+      "modality": "run",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "run",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "run",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "run",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "treadmill",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "treadmill",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "treadmill",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "treadmill",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "bike",
+      "minutes": 10,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "bike",
+      "minutes": 25,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "bike",
+      "minutes": 45,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    },
+    {
+      "type": "runWalk",
+      "modality": "bike",
+      "minutes": 75,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 3 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 3 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 5 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1920
+    }
+  ],
+  "after_lifting": [
+    {
+      "minutes": 5,
+      "sets": {
+        "sets": [
+          {
+            "seconds": 240,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 300
+    },
+    {
+      "minutes": 10,
+      "sets": {
+        "sets": [
+          {
+            "seconds": 540,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 60,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 600
+    },
+    {
+      "minutes": 15,
+      "sets": {
+        "sets": [
+          {
+            "seconds": 780,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 900
+    },
+    {
+      "minutes": 20,
+      "sets": {
+        "sets": [
+          {
+            "seconds": 1080,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 1200
+    },
+    {
+      "minutes": 30,
+      "sets": {
+        "sets": [
+          {
+            "seconds": 1620,
+            "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2, "guide": "fatBurn" }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "fatBurn" }
+          }
+        ]
+      },
+      "seconds": 1800
+    }
+  ],
+  "stored": [
+    {
+      "name": "two interval sets in a row",
+      "slot": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 120, "cardio": { "kind": "work", "effort": 7, "block": 2 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 2, "block": 2 } },
+          { "seconds": 120, "cardio": { "kind": "work", "effort": 7, "block": 2 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "blocks": [
+        { "step": "warmup" },
+        { "intervals": 3, "rest_after_last": true },
+        { "intervals": 2, "rest_after_last": false },
+        { "step": "cooldown" }
+      ],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 120, "cardio": { "kind": "work", "effort": 7, "block": 2 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 2, "block": 2 } },
+          { "seconds": 120, "cardio": { "kind": "work", "effort": 7, "block": 2 } },
+          { "seconds": 180, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 960
+    },
+    {
+      "name": "repeats from before blocks",
+      "slot": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 2 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "blocks": [
+        { "step": "warmup" },
+        { "intervals": 3, "rest_after_last": false },
+        { "step": "cooldown" }
+      ],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "warmups": [{ "seconds": 600, "cardio": { "kind": "warmup", "effort": 2 } }],
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1200
+    },
+    {
+      "name": "repeats that end on a rest",
+      "slot": {
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2 } }
+        ]
+      },
+      "blocks": [{ "intervals": 2, "rest_after_last": true }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "sets": [
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } },
+          { "seconds": 60, "cardio": { "kind": "work", "effort": 7, "block": 1 } },
+          { "seconds": 90, "cardio": { "kind": "recovery", "effort": 2, "block": 1 } }
+        ]
+      },
+      "seconds": 300
+    },
+    {
+      "name": "a hard part without a repeat",
+      "slot": {
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 2 } }
+        ]
+      },
+      "blocks": [{ "step": "work" }, { "step": "recovery" }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "work", "effort": 7 } },
+          { "seconds": 120, "cardio": { "kind": "recovery", "effort": 2 } }
+        ]
+      },
+      "seconds": 1320
+    },
+    {
+      "name": "plain sets of time",
+      "slot": { "warmups": [{ "seconds": 300 }], "sets": [{ "seconds": 1200 }] },
+      "blocks": [{ "step": "warmup" }, { "step": "steady" }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 4, "zoneTo": 2 } }],
+        "sets": [{ "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } }]
+      },
+      "seconds": 1500
+    },
+    {
+      "name": "one plain distance",
+      "slot": { "sets": [{ "meters": 5000 }] },
+      "blocks": [{ "step": "steady" }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "sets": [{ "meters": 5000, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } }]
+      },
+      "seconds": 1800
+    },
+    {
+      "name": "a run of plain sets written once",
+      "slot": { "sets": [{ "x": 3, "seconds": 300 }] },
+      "blocks": [{ "step": "steady" }, { "step": "steady" }, { "step": "steady" }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "sets": [
+          { "x": 3, "seconds": 300, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 900
+    },
+    {
+      "name": "a set with neither",
+      "slot": { "sets": [{ "reps": "10" }] },
+      "blocks": [{ "step": "steady" }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } }]
+      },
+      "seconds": 600
+    },
+    {
+      "name": "a part by distance with a pace",
+      "slot": {
+        "sets": [
+          { "meters": 3000, "cardio": { "kind": "steady", "effort": 4, "pace": [300, 330] } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "blocks": [{ "step": "steady" }, { "step": "cooldown" }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "sets": [
+          { "meters": 3000, "cardio": { "kind": "steady", "effort": 4, "pace": [300, 330] } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2 } }
+        ]
+      },
+      "seconds": 1245
+    },
+    {
+      "name": "a warm-up between the parts",
+      "slot": {
+        "sets": [
+          { "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } },
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 2 } }
+        ]
+      },
+      "blocks": [{ "step": "steady" }, { "step": "warmup" }],
+      "template": "custom",
+      "can_run": true,
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2 } }],
+        "sets": [{ "seconds": 600, "cardio": { "kind": "steady", "effort": 4 } }]
+      },
+      "seconds": 900
+    },
+    {
+      "name": "a guided session",
+      "slot": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 1320,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo" }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "blocks": [{ "step": "warmup" }, { "step": "work" }, { "step": "cooldown" }],
+      "template": "tempo",
+      "can_run": true,
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 1320,
+            "cardio": { "kind": "work", "effort": 6, "zoneTo": 4, "guide": "tempo" }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "tempo" }
+          }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "name": "no sets",
+      "slot": {},
+      "blocks": [],
+      "template": "custom",
+      "can_run": false,
+      "sets": {},
+      "seconds": 0
+    }
+  ],
+  "changes": [
+    {
+      "template": "intervals",
+      "minutes": 30,
+      "add": "warmup",
+      "sets": {
+        "warmups": [
+          { "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } },
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 2100
+    },
+    {
+      "template": "intervals",
+      "minutes": 30,
+      "add": "steady",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          { "seconds": 600, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 2400
+    },
+    {
+      "template": "intervals",
+      "minutes": 30,
+      "add": "intervals",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 2 } },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ]
+      },
+      "seconds": 2250
+    },
+    {
+      "template": "intervals",
+      "minutes": 30,
+      "add": "cooldown",
+      "sets": {
+        "warmups": [
+          {
+            "seconds": 300,
+            "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          }
+        ],
+        "sets": [
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 120,
+            "cardio": {
+              "kind": "recovery",
+              "effort": 2,
+              "zoneTo": 2,
+              "guide": "intervals",
+              "block": 1
+            }
+          },
+          {
+            "seconds": 120,
+            "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "guide": "intervals", "block": 1 }
+          },
+          {
+            "seconds": 180,
+            "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2, "guide": "intervals" }
+          },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 2100
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "add": "warmup",
+      "sets": {
+        "warmups": [
+          { "x": 2, "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }
+        ],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 2100
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "add": "steady",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 600, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 2400
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "add": "intervals",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "recovery", "effort": 2, "zoneTo": 2, "block": 1 } },
+          { "seconds": 30, "cardio": { "kind": "work", "effort": 7, "zoneTo": 5, "block": 1 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 2250
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "add": "cooldown",
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "x": 2, "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 2100
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "move": { "from": 0, "to": 2 },
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "move": { "from": 2, "to": 0 },
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "move": { "from": 1, "to": 0 },
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "move": { "from": 1, "to": 2 },
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    },
+    {
+      "template": "custom",
+      "minutes": 30,
+      "move": { "from": 1, "to": 9 },
+      "sets": {
+        "warmups": [{ "seconds": 300, "cardio": { "kind": "warmup", "effort": 2, "zoneTo": 2 } }],
+        "sets": [
+          { "seconds": 1200, "cardio": { "kind": "steady", "effort": 4, "zoneTo": 2 } },
+          { "seconds": 300, "cardio": { "kind": "cooldown", "effort": 2, "zoneTo": 2 } }
+        ]
+      },
+      "seconds": 1800
+    }
+  ]
+}

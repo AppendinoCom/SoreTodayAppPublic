@@ -1,0 +1,8 @@
+packages:
+  - api
+  - db
+  - mcp
+  - web
+onlyBuiltDependencies:
+  - esbuild
+  - supabase
