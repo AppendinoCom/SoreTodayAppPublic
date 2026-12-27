@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,6 +39,17 @@ Future<void> _pump(
   );
 }
 
+/// Compares the card with its picture, pixel by pixel. The pictures were drawn on
+/// a Mac; Linux and Windows smooth the letters differently, so there the texts
+/// are checked and the pixels are not.
+Future<void> _expectPicture(String name) async {
+  if (!Platform.isMacOS) return;
+  await expectLater(
+    find.byType(WorkoutShareCard),
+    matchesGoldenFile('goldens/$name.png'),
+  );
+}
+
 void main() {
   setUpAll(loadAppFonts);
 
@@ -53,10 +66,7 @@ void main() {
     // The run set a record, so it is kept though trained late.
     expect(find.text('Treadmill run'), findsOneWidget);
     expect(find.text('5 km · 25:30 · 5:06 /km'), findsOneWidget);
-    await expectLater(
-      find.byType(WorkoutShareCard),
-      matchesGoldenFile('goldens/share_card_square_light.png'),
-    );
+    await _expectPicture('share_card_square_light');
   });
 
   testWidgets('a story card has room for more and names the records', (
@@ -73,10 +83,7 @@ void main() {
     expect(find.text('Red × 15'), findsOneWidget);
     expect(find.text('Heaviest, Est. 1RM'), findsOneWidget);
     expect(find.textContaining('more exercise'), findsNothing);
-    await expectLater(
-      find.byType(WorkoutShareCard),
-      matchesGoldenFile('goldens/share_card_story_dark.png'),
-    );
+    await _expectPicture('share_card_story_dark');
   });
 
   testWidgets('hidden weights leave no weight anywhere', (tester) async {
