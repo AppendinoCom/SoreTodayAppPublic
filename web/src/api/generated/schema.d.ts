@@ -3532,10 +3532,10 @@ export interface components {
     };
     Capability: {
       /**
-       * @description sync: data on the server and the web portal; api: API keys, the public API and MCP; coach: managing clients; publish: public links
+       * @description sync: data on the server and the web portal; api: API keys, the public API and MCP; coach: managing clients; coach_api: the same with an API key or through MCP; publish: public links
        * @enum {string}
        */
-      name: 'sync' | 'api' | 'coach' | 'publish';
+      name: 'sync' | 'api' | 'coach' | 'coach_api' | 'publish';
       granted: boolean;
       /** @description Why the account has it; null when it does not */
       source: ('instance' | 'subscription' | 'coach' | 'grant' | 'trial') | null;
@@ -5815,7 +5815,7 @@ export interface components {
        * @description With capability_required: what the account may not use on this server
        * @enum {string}
        */
-      capability?: 'sync' | 'api' | 'coach' | 'publish';
+      capability?: 'sync' | 'api' | 'coach' | 'coach_api' | 'publish';
       /** @description With capability_required: where the lifter sees and changes what they may use */
       help_url?: string;
     };

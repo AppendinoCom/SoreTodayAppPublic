@@ -9,7 +9,8 @@ Affero General Public License, version 3, as published by the Free Software Foun
 without any warranty. The full text is in [LICENSE](LICENSE).
 
 The name Sore Today and its logo (`app/assets/brand/`, `app/tool/brand/`, `web/public/brand-mark.png`
-and the app icons made from them) are not part of that licence.
+and the app icons made from them) are not part of that licence, and neither are the pictures of the app
+and the web portal in `docs/pictures/`.
 
 The work of others in this repository:
 

@@ -27,7 +27,8 @@ declare module 'fastify' {
   interface FastifyInstance {
     /**
      * `onRequest` hook after `app.auth(...)`: the account must hold every named capability. An API
-     * key or a connected app needs `api` as well, and acting for a client (`X-SoreToday-Client`) needs `coach`.
+     * key or a connected app needs `api` as well, acting for a client (`X-SoreToday-Client`) needs `coach`,
+     * and the two together need `coach_api`.
      * Without names the route is one that never locks (sign-in state, export, account deletion).
      */
     requires: (...capabilities: CapabilityName[]) => RequiresHook;
@@ -67,10 +68,14 @@ const byKey = ({ credential }: FastifyRequest): boolean =>
 
 function needed(request: FastifyRequest, names: readonly CapabilityName[]): Set<CapabilityName> {
   const set = new Set(names);
-  if (byKey(request)) set.add('api');
   if (request.clientId !== null) set.add('coach');
-  return set;
+  if (!byKey(request)) return set;
+  if (set.has('coach')) set.add('coach_api');
+  return set.add('api');
 }
+
+/** What any call with a key or by a connected app uses, a reading one too. */
+const USED_BY_KEY: readonly CapabilityName[] = ['api', 'coach_api'];
 
 /**
  * Which of the needed capabilities the request uses. Any call with a key or by a connected app
@@ -82,7 +87,7 @@ function usedOf(
   purpose: CapabilityPurpose,
 ): ReadonlySet<CapabilityName> {
   if (purpose === 'use') return set;
-  return new Set(byKey(request) ? (['api'] as const) : []);
+  return new Set(byKey(request) ? USED_BY_KEY.filter((name) => set.has(name)) : []);
 }
 
 function refuse(provider: CapabilityProvider, missing: CapabilityName): never {

@@ -49,7 +49,7 @@ async function makeKey(api: TestApi, user: string, scopes: string[] = ['read']):
 }
 
 describe('capabilities in the open mode', () => {
-  it('grants every account all four, from the instance', async () => {
+  it('grants every account all of them, from the instance', async () => {
     expect(createOpenCapabilities().mode).toBe('open');
     const user = await open.newUser();
     const response = await open.call(user, 'GET', '/v1/account/capabilities');
@@ -120,5 +120,21 @@ describe('a withheld capability', () => {
     expect((await locked.call(client, 'GET', '/v1/coach/relationships')).statusCode).toBe(200);
     const ended = await locked.call(coach, 'DELETE', `/v1/coach/relationships/${relationship.id}`);
     expect(ended.statusCode, ended.body).toBe(204);
+  });
+
+  it('coach_api: no key works with clients, while the coach goes on in the app and the web', async () => {
+    const { coach, client } = await coaching.linkedPair();
+    const key = await makeKey(locked, coach, ['read', 'write']);
+    const withKey = (url: string, headers = {}) =>
+      locked.app.inject({ url, headers: { authorization: `Bearer ${key}`, ...headers } });
+    const forClient = { 'x-soretoday-client': client };
+    expect((await withKey('/v1/workouts', forClient)).statusCode).toBe(200);
+    withheld.add('coach_api');
+    expectRequired(await withKey('/v1/workouts', forClient), 'coach_api');
+    expectRequired(await withKey('/v1/coach/invites'), 'coach_api');
+    expect((await withKey('/v1/workouts')).statusCode).toBe(200);
+    const read = await coaching.as(coach, 'GET', '/v1/workouts', undefined, client);
+    expect(read.statusCode, read.body).toBe(200);
+    expect((await locked.call(coach, 'POST', '/v1/coach/invites', {})).statusCode).toBe(201);
   });
 });

@@ -15,7 +15,7 @@ const capabilityResource = z
     name: z
       .enum(CAPABILITY_NAMES)
       .describe(
-        'sync: data on the server and the web portal; api: API keys, the public API and MCP; coach: managing clients; publish: public links',
+        'sync: data on the server and the web portal; api: API keys, the public API and MCP; coach: managing clients; coach_api: the same with an API key or through MCP; publish: public links',
       ),
     granted: z.boolean(),
     source: z

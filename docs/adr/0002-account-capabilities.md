@@ -7,8 +7,9 @@ the server can decide. A server of one's own should have everything open without
 
 ## Decision
 
-1. **Four capabilities**, named for what they open: `sync` (the data on the server), `api` (keys, and with them the
-   API and MCP), `coach` (acting for clients), `publish` (public links). Clients ignore a name they do not know.
+1. **Five capabilities**, named for what they open: `sync` (the data on the server), `api` (keys, and with them the
+   API and MCP), `coach` (acting for clients), `coach_api` (the same with a key or through MCP), `publish` (public
+   links). Clients ignore a name they do not know.
 2. **One place.** `CapabilityProvider.of(userId, needed)` in `api/src/features/capabilities`. Nothing else in the
    code asks why an account may do something.
 3. **`ENTITLEMENTS_MODE=open`**, the default: every account has every capability. `managed` needs a part of the

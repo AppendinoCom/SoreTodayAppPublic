@@ -3,7 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { contextFor, createSoreTodayServer } from './server.js';
 import { startApiUnderTest, type ApiUnderTest } from './testing/api-bridge.js';
 
-const NAMES = ['sync', 'api', 'coach', 'publish'] as const;
+const NAMES = ['sync', 'api', 'coach', 'coach_api', 'publish'] as const;
 /** The open mode of the API, but without what a test puts here. */
 const withheld = new Set<string>();
 /** What the server says to a refused account, when it says more. */

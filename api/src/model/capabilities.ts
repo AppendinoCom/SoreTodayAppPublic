@@ -1,7 +1,7 @@
 /** The words of ADR 0002 that the contract and the instance document share. */
 
 /** Named after what they open, never after a price list. Clients ignore names they do not know. */
-export const CAPABILITY_NAMES = ['sync', 'api', 'coach', 'publish'] as const;
+export const CAPABILITY_NAMES = ['sync', 'api', 'coach', 'coach_api', 'publish'] as const;
 export type CapabilityName = (typeof CAPABILITY_NAMES)[number];
 
 /**

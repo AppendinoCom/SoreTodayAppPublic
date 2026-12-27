@@ -1,6 +1,7 @@
 import Fastify, { type FastifyInstance } from 'fastify';
 import { describe, expect, it, vi } from 'vitest';
 import {
+  CAPABILITY_NAMES,
   createCapabilityProvider,
   createOpenCapabilities,
   type Capability,
@@ -74,9 +75,7 @@ const trial = (name: CapabilityName): Capability => ({
 
 async function withTrials(more: Partial<CapabilityProvider> = {}) {
   const begin = vi.fn<NonNullable<CapabilityProvider['begin']>>().mockResolvedValue();
-  const of = vi.fn<CapabilityProvider['of']>(async () =>
-    (['sync', 'api', 'coach', 'publish'] as const).map(trial),
-  );
+  const of = vi.fn<CapabilityProvider['of']>(async () => CAPABILITY_NAMES.map(trial));
   const app = await appWith(
     (app) => {
       const read = { onRequest: [app.auth('read'), app.requires('coach')] };
@@ -118,8 +117,8 @@ describe('a trial that has not begun', () => {
     await call('GET', '/v1/page', KEY);
     await call('POST', '/v1/work', KEY);
     expect(begin.mock.calls).toEqual([
-      [USER, ['api']],
-      [USER, ['api', 'coach']],
+      [USER, ['api', 'coach_api']],
+      [USER, ['api', 'coach', 'coach_api']],
     ]);
     await app.close();
   });
@@ -147,7 +146,7 @@ describe('asking the provider', () => {
     await call('GET', '/v1/page');
     expect(of).toHaveBeenLastCalledWith(USER, new Set(['coach']));
     await call('GET', '/v1/page', KEY);
-    expect(of).toHaveBeenLastCalledWith(USER, new Set(['coach', 'api']));
+    expect(of).toHaveBeenLastCalledWith(USER, new Set(['coach', 'coach_api', 'api']));
     await app.close();
   });
 
