@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, rýchlosť zakaždým",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "{added, plural, one{Nové: {added}.} few{Nové: {added}.} other{Nové: {added}.}} {known, plural, one{{known} je tu už zo skoršieho importu a aktualizuje sa, nepridá sa druhýkrát.} few{{known} sú tu už zo skoršieho importu a aktualizujú sa, nepridajú sa druhýkrát.} other{{known} je tu už zo skoršieho importu a aktualizujú sa, nepridajú sa druhýkrát.}}",
   "{app} export file": "Súbor s exportom z {app}",
-  "{app} is an app checked by Sore Today.": "Appku {app} overilo Sore Today.",
+  "<a>{app}</a> is an app checked by Sore Today.": "Appku <a>{app}</a> overilo Sore Today.",
   "{app} is connected": "Pripojené: {app}",
   "{beats} bpm": "{beats} úderov/min",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "Od {bedtime} do {wakeTime} je {duration} spánku. Viac ako 14 hodín je vzácnosť: skontroluj čas zaspatia.",

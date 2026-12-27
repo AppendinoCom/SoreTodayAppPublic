@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { Capability } from '../api/types';
+import type { AnyIcon } from '../ui/drawnIcon';
 
 /**
  * The seam between this web and what only the hosted one has. The web knows this type and the one
@@ -23,6 +24,8 @@ export interface HostedWeb {
 
 export interface VerifiedAppWords {
   name: string;
+  /** Its website, where its name leads. */
+  url: string;
   /** All that it sees, one thing a line. */
   sees: readonly string[];
   /** The same in a few words, for the list of connected apps. */
@@ -31,8 +34,19 @@ export interface VerifiedAppWords {
 
 export interface HostedPage {
   /** From the root, such as `/page`. */
-  path: string;
+  path: `/${string}`;
   element: ReactNode;
+  /** Its item under Connect, and its row in a phone's profile; without it nothing leads there. */
+  menu?: PageMenu;
+}
+
+export interface PageMenu {
+  label: string;
+  /** What is on it, for the row. */
+  hint: string;
+  icon: AnyIcon;
+  /** Other words the command palette finds it by. */
+  keywords: string;
 }
 
 export interface AccountPage {

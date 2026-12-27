@@ -1,16 +1,12 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Unplug } from 'lucide-react';
 import { useState } from 'react';
 import type { ConnectedApp } from '../../api/types';
-import { useAuth } from '../../auth/AuthProvider';
+import { useConnectedApps, useDisconnectApp } from '../../connections/useConnectedApps';
 import { hostedWeb } from '../../hosted';
 import { formatUpdated } from '../../lib/format';
 import { ConfirmDialog } from '../../ui/ConfirmDialog';
-import { useNotice } from '../../ui/Notice';
 import { ErrorState, SectionCard, Spinner } from '../../ui/States';
 import { t } from '../../text/text';
-
-const KEY = ['connected-apps'];
 
 /** Where the app is: an address on the web, or a program that answered on this machine. */
 const placeOf = ({ redirect_host: host }: ConnectedApp): string =>
@@ -18,10 +14,12 @@ const placeOf = ({ redirect_host: host }: ConnectedApp): string =>
 
 const isWriter = ({ scopes }: ConnectedApp) => scopes.includes('write');
 
+const checkedWords = ({ verified }: ConnectedApp) =>
+  verified === null ? null : hostedWeb.verifiedApp(verified);
+
 /** What the app may do; a checked app has words of its own. */
 function accessOf(app: ConnectedApp): string {
-  if (app.verified !== null)
-    return hostedWeb.verifiedApp(app.verified)?.seesShort ?? t('Checked app');
+  if (app.verified !== null) return checkedWords(app)?.seesShort ?? t('Checked app');
   return isWriter(app) ? t('Read and change') : t('Read only');
 }
 
@@ -33,12 +31,23 @@ const lossOf = (app: ConnectedApp | null): string =>
       )
     : t('It loses access to your account within a minute. You can connect it again.');
 
+/** The app's name; that of a checked one leads to its website. */
+function AppName({ app }: { app: ConnectedApp }) {
+  const url = checkedWords(app)?.url;
+  if (url === undefined) return app.client_name;
+  return (
+    <a href={url} target="_blank" rel="noopener" className="link">
+      {app.client_name}
+    </a>
+  );
+}
+
 function AppRow({ app, onDisconnect }: { app: ConnectedApp; onDisconnect: () => void }) {
   return (
     <li className="flex items-start gap-3 py-3 first:pt-0 lg:first:pt-1">
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium" title={app.client_name}>
-          {app.client_name}
+          <AppName app={app} />
         </p>
         <p className="mt-0.5 text-[13px] text-mu [overflow-wrap:anywhere]">
           {accessOf(app)} · {placeOf(app)}
@@ -64,24 +73,9 @@ function AppRow({ app, onDisconnect }: { app: ConnectedApp; onDisconnect: () => 
 
 /** The apps the person let in by signing in, with a way to put each out again. */
 export function ConnectedApps() {
-  const { api } = useAuth();
-  const queryClient = useQueryClient();
-  const notice = useNotice();
   const [leaving, setLeaving] = useState<ConnectedApp | null>(null);
-  const apps = useQuery({
-    queryKey: KEY,
-    // Someone who has just signed an assistant in comes back to this page.
-    refetchOnWindowFocus: true,
-    queryFn: () => api.own().get<{ connections: ConnectedApp[] }>('/v1/oauth/connections'),
-  });
-  const disconnect = useMutation({
-    mutationFn: (id: string) => api.own().delete(`/v1/oauth/connections/${id}`),
-    onSuccess: async () => {
-      setLeaving(null);
-      await queryClient.invalidateQueries({ queryKey: KEY });
-    },
-    onError: (error) => notice.error(error),
-  });
+  const apps = useConnectedApps();
+  const disconnect = useDisconnectApp(() => setLeaving(null));
   return (
     <SectionCard title={t('Connected apps')}>
       {apps.isPending ? (

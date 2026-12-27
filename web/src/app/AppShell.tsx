@@ -3,6 +3,7 @@ import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { ActiveClientBanner } from '../coaching/CoachBanner';
 import { useCoachNotifications, useCoachProfile } from '../coaching/useCoaching';
+import { hostedWeb } from '../hosted';
 import type { AppTab } from '../prefs/appPrefs';
 import { LiveProvider } from '../live/LiveProvider';
 import { isTrainingPath } from '../live/kept/livePath';
@@ -143,7 +144,7 @@ export function AppShell() {
     <LiveProvider>
       <ShellFrame
         tabs={tabs}
-        groups={navGroups({ tabs, clientMode, coachMode, unread })}
+        groups={navGroups({ tabs, clientMode, coachMode, unread, hosted: hostedWeb.pages })}
         showSettings={!clientMode}
         unread={unread}
         banner={activeClient ? <ActiveClientBanner client={activeClient} /> : null}

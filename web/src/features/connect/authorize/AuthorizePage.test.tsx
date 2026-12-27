@@ -12,6 +12,7 @@ vi.mock('../../../auth/AuthProvider', () => ({
 }));
 const WORDS = {
   name: 'Kettle',
+  url: 'https://kettle.test',
   sees: ['The day of the week', 'The colour of the kettle'],
   seesShort: 'Sees the kettle',
 };
@@ -70,7 +71,9 @@ describe('the consent page', () => {
   it('names a checked app and all that it will see, with nothing to choose', () => {
     const html = page(kettle);
     expect(html).toContain('Connect Kettle to Sore Today?');
-    expect(html).toContain('Kettle is an app checked by Sore Today.');
+    expect(html).toMatch(
+      /<a href="https:\/\/kettle\.test"[^>]*>Kettle<\/a> is an app checked by Sore Today\./,
+    );
     for (const thing of WORDS.sees) expect(html).toContain(thing);
     expect(html).toContain('lifter@example.com');
     expect(html).toContain('api.kettle.test');

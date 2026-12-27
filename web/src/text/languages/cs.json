@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, rychlost jednotlivých lekcí",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "Nové: {added}. {known, plural, one{{known} už tu je z dřívějšího importu a aktualizuje se, nepřidá se podruhé.} few{{known} už tu jsou z dřívějšího importu a aktualizují se, nepřidají se podruhé.} other{{known} už tu je z dřívějšího importu a aktualizuje se, nepřidá se podruhé.}}",
   "{app} export file": "Exportovaný soubor z {app}",
-  "{app} is an app checked by Sore Today.": "{app} je aplikace ověřená Sore Today.",
+  "<a>{app}</a> is an app checked by Sore Today.": "<a>{app}</a> je aplikace ověřená Sore Today.",
   "{app} is connected": "Připojeno: {app}",
   "{beats} bpm": "{beats} tepů/min",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "Od {bedtime} do {wakeTime} je {duration} spánku. Více než 14 hodin je vzácnost: zkontroluj čas usnutí.",

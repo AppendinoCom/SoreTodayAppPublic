@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, 세션별 속도",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "새 운동 {added}개. {known}개는 이전에 가져온 운동이라 두 번 추가하지 않고 업데이트해요.",
   "{app} export file": "{app} 내보내기 파일",
-  "{app} is an app checked by Sore Today.": "{app}은(는) Sore Today가 확인한 앱이에요.",
+  "<a>{app}</a> is an app checked by Sore Today.": "<a>{app}</a>은(는) Sore Today가 확인한 앱이에요.",
   "{app} is connected": "{app} 연결됨",
   "{beats} bpm": "{beats} bpm",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "{bedtime}부터 {wakeTime}까지면 {duration} 잔 거예요. 14시간 이상은 드물어요. 취침 시각을 확인하세요.",

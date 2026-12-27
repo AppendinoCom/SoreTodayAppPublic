@@ -1,6 +1,7 @@
-import { ChevronRight, type LucideIcon } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn } from './cn';
+import type { AnyIcon } from './drawnIcon';
 import { Segmented, type SegmentOption } from './Segmented';
 
 export type Tone = 'ac' | 'bl' | 'pu' | 'am' | 'gr' | 'rd' | 'ex' | 'mu';
@@ -17,7 +18,7 @@ const TONES: Record<Tone, string> = {
 };
 
 /** The app's coloured icon of a row; the desktop's rows are words. */
-export function IconBadge({ icon: Icon, tone = 'mu' }: { icon: LucideIcon; tone?: Tone }) {
+export function IconBadge({ icon: Icon, tone = 'mu' }: { icon: AnyIcon; tone?: Tone }) {
   return (
     <span
       className={cn(
@@ -114,7 +115,7 @@ export function Toggle({
 }
 
 interface RowProps {
-  icon: LucideIcon;
+  icon: AnyIcon;
   tone?: Tone;
   title: string;
   subtitle?: string | undefined;
@@ -219,7 +220,7 @@ export function ChoiceRow<T extends string>({
   onChange,
   long = false,
 }: {
-  icon: LucideIcon;
+  icon: AnyIcon;
   tone?: Tone;
   title: string;
   hint?: string | undefined;

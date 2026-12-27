@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}，每次的速度",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "{added, plural, other{新增 {added} 个。}}{known, plural, other{{known} 个之前已导入过，会更新，不会重复添加。}}",
   "{app} export file": "{app} 导出文件",
-  "{app} is an app checked by Sore Today.": "{app} 是经过 Sore Today 审核的应用。",
+  "<a>{app}</a> is an app checked by Sore Today.": "<a>{app}</a> 是经过 Sore Today 审核的应用。",
   "{app} is connected": "{app} 已连接",
   "{beats} bpm": "{beats} 次/分",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "{bedtime} 到 {wakeTime} 是 {duration}睡眠。超过 14 小时很少见，请检查就寝时间。",

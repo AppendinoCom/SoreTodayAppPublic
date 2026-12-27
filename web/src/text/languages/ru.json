@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, скорость по занятиям",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "{added, plural, one{Новых: {added}.} few{Новых: {added}.} many{Новых: {added}.} other{Новых: {added}.}} {known, plural, one{{known} уже есть из прошлого импорта и обновится, а не добавится повторно.} few{{known} уже есть из прошлого импорта и обновятся, а не добавятся повторно.} many{{known} уже есть из прошлого импорта и обновятся, а не добавятся повторно.} other{{known} уже есть из прошлого импорта и обновятся, а не добавятся повторно.}}",
   "{app} export file": "Файл экспорта {app}",
-  "{app} is an app checked by Sore Today.": "Sore Today проверил приложение {app}.",
+  "<a>{app}</a> is an app checked by Sore Today.": "Sore Today проверил приложение <a>{app}</a>.",
   "{app} is connected": "{app}: подключено",
   "{beats} bpm": "{beats} уд/мин",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "С {bedtime} до {wakeTime} – это {duration} сна. Больше 14 часов бывает редко: проверьте время отбоя.",

@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
+import type { HostedPage } from '../../hosting/hosted-web';
 import { activeNavId, navGroups, type NavContext } from './nav';
+import { HomeIcon } from './navIcons';
 
 const base: NavContext = {
   tabs: ['today', 'workouts', 'progress', 'wellness', 'profile'],
   clientMode: false,
   coachMode: false,
   unread: 0,
+  hosted: [],
 };
 const labels = (context: Partial<NavContext>) =>
   navGroups({ ...base, ...context }).map((g) => [g.label, g.items.map((i) => i.label)]);
@@ -48,6 +51,25 @@ describe('sidebar groups', () => {
     expect(coach.label).toBe('Clients');
     expect(coach.count).toBe(3);
     expect(coachOf(base).count).toBeUndefined();
+  });
+});
+
+describe('pages of the hosted web', () => {
+  const menu = { label: 'Partner', hint: 'What it is', icon: HomeIcon, keywords: 'other words' };
+  const hosted: HostedPage[] = [
+    { path: '/partner', element: null, menu },
+    { path: '/hidden', element: null },
+  ];
+
+  it('stand under Connect when they have an item, never for a coach acting for a client', () => {
+    expect(labels({ hosted }).at(-1)).toEqual(['Connect', ['Connect AI', 'Developer', 'Partner']]);
+    expect(labels({ hosted, clientMode: true }).flat(2)).not.toContain('Partner');
+  });
+
+  it('light up their item, and only theirs', () => {
+    expect(activeNavId('/partner', '?status=ok', hosted)).toBe('/partner');
+    expect(activeNavId('/hidden', '', hosted)).toBeNull();
+    expect(activeNavId('/partner', '')).toBeNull();
   });
 });
 

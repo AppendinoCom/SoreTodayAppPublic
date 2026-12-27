@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, her seansın hızı",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "{added} yeni. {known, plural, one{{known} tanesi önceki bir içe aktarmadan zaten burada; güncellenir, ikinci kez eklenmez.} other{{known} tanesi önceki bir içe aktarmadan zaten burada; güncellenir, ikinci kez eklenmez.}}",
   "{app} export file": "{app} dışa aktarma dosyası",
-  "{app} is an app checked by Sore Today.": "{app}, Sore Today tarafından denetlenmiş bir uygulama.",
+  "<a>{app}</a> is an app checked by Sore Today.": "<a>{app}</a>, Sore Today tarafından denetlenmiş bir uygulama.",
   "{app} is connected": "{app} bağlandı",
   "{beats} bpm": "{beats} bpm",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "{bedtime} – {wakeTime} arası {duration} uyku demek. 14 saatten fazlası nadirdir: yatış saatini kontrol et.",

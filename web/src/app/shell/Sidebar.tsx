@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../auth/AuthProvider';
 import { useSignOut } from '../../auth/useSignOut';
+import { hostedWeb } from '../../hosted';
 import { useInstance } from '../../instance/useInstance';
 import { cn } from '../../ui/cn';
 import type { AnyIcon } from '../../ui/drawnIcon';
@@ -162,7 +163,7 @@ export function Sidebar({
   onFind: () => void;
 }) {
   const { pathname, search } = useLocation();
-  const active = activeNavId(pathname, search);
+  const active = activeNavId(pathname, search, hostedWeb.pages);
   return (
     <aside className="scrollbar-thin sticky top-0 hidden h-screen flex-col overflow-y-auto border-r border-line bg-side px-2.5 pb-3 pt-3.5 lg:flex">
       <Link to="/" className="mb-3 flex items-center gap-2 px-2 py-1">

@@ -1,3 +1,4 @@
+import type { HostedPage } from '../../hosting/hosted-web';
 import type { AppTab } from '../../prefs/appPrefs';
 import type { AnyIcon } from '../../ui/drawnIcon';
 import {
@@ -32,7 +33,9 @@ export type NavId =
   | 'connect'
   | 'developers'
   | 'settings'
-  | 'sync';
+  | 'sync'
+  // A page of the hosted web goes by its address.
+  | HostedPage['path'];
 
 export interface NavItem {
   id: NavId;
@@ -58,6 +61,8 @@ export interface NavContext {
   /** "I'm a coach" is on, or the lifter has clients. */
   coachMode: boolean;
   unread: number;
+  /** The pages only the hosted web has. */
+  hosted: readonly HostedPage[];
 }
 
 function trainItems({ tabs }: NavContext): NavItem[] {
@@ -104,8 +109,15 @@ function coachItems({ tabs, clientMode, coachMode, unread }: NavContext): NavIte
   return [coaching, { id: 'shared', label: t('Shared'), to: '/workouts/shared', icon: SharedIcon }];
 }
 
+const hostedItems = (pages: readonly HostedPage[]): NavItem[] =>
+  pages.flatMap(({ path, menu }) =>
+    menu
+      ? [{ id: path, to: path, label: menu.label, icon: menu.icon, keywords: menu.keywords }]
+      : [],
+  );
+
 /** The account's own doors to the outside; a coach acting for a client has none to open. */
-function connectItems({ clientMode }: NavContext): NavItem[] {
+function connectItems({ clientMode, hosted }: NavContext): NavItem[] {
   if (clientMode) return [];
   return [
     {
@@ -122,6 +134,7 @@ function connectItems({ clientMode }: NavContext): NavItem[] {
       icon: DeveloperIcon,
       keywords: t('api keys rest reference openapi'),
     },
+    ...hostedItems(hosted),
   ];
 }
 
@@ -158,12 +171,16 @@ const PATHS: readonly (readonly [string, NavId | null])[] = [
 ];
 
 /** The item the address belongs to; null when none does. */
-export function activeNavId(pathname: string, search: string): NavId | null {
+export function activeNavId(
+  pathname: string,
+  search: string,
+  hosted: readonly HostedPage[] = [],
+): NavId | null {
   if (pathname === '/') return 'home';
   if (pathname === '/progress') {
     const view = new URLSearchParams(search).get('view');
     if (view === 'history' || view === 'exercises') return view;
   }
   const hit = PATHS.find(([path]) => pathname === path || pathname.startsWith(`${path}/`));
-  return hit?.[1] ?? null;
+  return hit?.[1] ?? hosted.find(({ path, menu }) => menu && path === pathname)?.path ?? null;
 }

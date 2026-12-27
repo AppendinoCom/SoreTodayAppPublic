@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, हर सेशन की स्पीड",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "{added, plural, one{{added} नया।} other{{added} नए।}} {known, plural, one{{known} पहले के इम्पोर्ट से यहाँ है और अपडेट होगा, दोबारा नहीं जुड़ेगा।} other{{known} पहले के इम्पोर्ट से यहाँ हैं और अपडेट होंगे, दोबारा नहीं जुड़ेंगे।}}",
   "{app} export file": "{app} की एक्सपोर्ट फ़ाइल",
-  "{app} is an app checked by Sore Today.": "{app} को Sore Today ने जाँचा है।",
+  "<a>{app}</a> is an app checked by Sore Today.": "<a>{app}</a> को Sore Today ने जाँचा है।",
   "{app} is connected": "{app} जुड़ गया",
   "{beats} bpm": "{beats} bpm",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "{bedtime} से {wakeTime} यानी {duration} की नींद। 14 घंटे से ज़्यादा होना दुर्लभ है: सोने का समय जाँचें।",

@@ -15,6 +15,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTheme } from '../../app/ThemeProvider';
 import { useAuth } from '../../auth/AuthProvider';
 import { useSignOut } from '../../auth/useSignOut';
+import { hostedWeb } from '../../hosted';
 import { useAccountPage } from '../../instance/useAccountPage';
 import { formatDateTime } from '../../lib/format';
 import { focusOutcome, focusOutcomeLabel } from '../../prefs/appPrefs';
@@ -60,6 +61,19 @@ function PhoneLinks() {
         subtitle={t('API keys and the API reference')}
         onClick={() => navigate('/developers')}
       />
+      {hostedWeb.pages.map(
+        ({ path, menu }) =>
+          menu && (
+            <SettingsRow
+              key={path}
+              icon={menu.icon}
+              tone="ac"
+              title={menu.label}
+              subtitle={menu.hint}
+              onClick={() => navigate(path)}
+            />
+          ),
+      )}
       <SettingsRow
         icon={Database}
         tone="ac"

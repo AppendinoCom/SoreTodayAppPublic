@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, prędkość każdej sesji",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "Nowe: {added}. Z wcześniejszego importu: {known}, {known, plural, one{zostanie zaktualizowany, nie dodany drugi raz} few{zostaną zaktualizowane, nie dodane drugi raz} many{zostaną zaktualizowane, nie dodane drugi raz} other{zostaną zaktualizowane, nie dodane drugi raz}}.",
   "{app} export file": "Plik eksportu z {app}",
-  "{app} is an app checked by Sore Today.": "{app} to aplikacja sprawdzona przez Sore Today.",
+  "<a>{app}</a> is an app checked by Sore Today.": "<a>{app}</a> to aplikacja sprawdzona przez Sore Today.",
   "{app} is connected": "Połączono: {app}",
   "{beats} bpm": "{beats} ud./min",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "Od {bedtime} do {wakeTime} to {duration} snu. Ponad 14 godzin zdarza się rzadko: sprawdź porę snu.",

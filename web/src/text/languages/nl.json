@@ -3824,7 +3824,7 @@
   "{activity}, speed of each session": "{activity}, snelheid van elke sessie",
   "{added, plural, other{{added} new.}} {known, plural, one{{known} is here from an earlier import and will be updated, not added twice.} other{{known} are here from an earlier import and will be updated, not added twice.}}": "{added, plural, one{{added} nieuw.} other{{added} nieuw.}} {known, plural, one{{known} is er al door een eerdere import en wordt bijgewerkt, niet dubbel toegevoegd.} other{{known} zijn er al door een eerdere import en worden bijgewerkt, niet dubbel toegevoegd.}}",
   "{app} export file": "Exportbestand van {app}",
-  "{app} is an app checked by Sore Today.": "{app} is een app die door Sore Today is gecontroleerd.",
+  "<a>{app}</a> is an app checked by Sore Today.": "<a>{app}</a> is een app die door Sore Today is gecontroleerd.",
   "{app} is connected": "{app} is verbonden",
   "{beats} bpm": "{beats} bpm",
   "{bedtime} to {wakeTime} is {duration} of sleep. Over 14 hours is rare: check the bedtime.": "{bedtime} tot {wakeTime} is {duration} slaap. Meer dan 14 uur is zeldzaam: controleer de bedtijd.",

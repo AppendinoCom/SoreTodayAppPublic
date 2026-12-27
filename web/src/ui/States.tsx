@@ -166,7 +166,7 @@ export function SectionCard({
   children,
   className,
 }: {
-  title?: string | undefined;
+  title?: ReactNode | undefined;
   description?: string | undefined;
   actions?: ReactNode | undefined;
   children: ReactNode;
