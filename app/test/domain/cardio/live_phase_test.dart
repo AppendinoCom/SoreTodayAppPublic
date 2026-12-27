@@ -81,6 +81,21 @@ void main() {
   });
 
   group('PhaseCueWatch', () {
+    test('a phase started over in its countdown counts down again', () {
+      var watch = const PhaseCueWatch();
+      List<PhaseCue> look(SegmentClock clock, int s) {
+        final step = watch.step(clock, at(s));
+        watch = step.watch;
+        return step.cues;
+      }
+
+      look(clock, 290);
+      expect(look(clock, 297), [const PhaseCountdown(3)]);
+      final over = clock.restart(at(297));
+      expect(look(over, 298), isEmpty);
+      expect(look(over, 594), [const PhaseCountdown(3)]);
+    });
+
     List<PhaseCue> run(List<int> seconds, {SegmentClock? from}) {
       var watch = const PhaseCueWatch();
       final cues = <PhaseCue>[];

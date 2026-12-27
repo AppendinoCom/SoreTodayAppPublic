@@ -54,8 +54,9 @@ class SegmentClock {
   /// How many seconds each finished segment took, in order.
   final List<int> done;
 
-  /// When the lifter last started, paused, resumed, skipped or ended it,
-  /// on the phone or the watch: a change made before it is an old one.
+  /// When the lifter last changed it (started, paused, resumed, skipped or
+  /// restarted a segment, or ended it) on the phone or the watch: a change
+  /// made before it is an old one.
   final DateTime? changedAt;
 
   bool get isStarted => startedAt != null;
@@ -130,6 +131,19 @@ class SegmentClock {
       changedAt: now,
     );
   }
+
+  /// Starts the current segment over: it has its whole length left again,
+  /// paused or running as it was. The session's own time runs on.
+  SegmentClock restart(DateTime now) => !isStarted || isFinished
+      ? this
+      : _copy(segmentStart: elapsed(now), changedAt: now);
+
+  /// Takes back a [restart] of the segment [index], which had begun at
+  /// [segmentStart]; a clock on another segment by now stays as it is.
+  SegmentClock undoRestart(int index, int segmentStart, DateTime now) =>
+      isFinished || this.index != index
+      ? this
+      : _copy(segmentStart: segmentStart, changedAt: now);
 
   /// Ends the session now: the current segment counts as done, the ones
   /// after it are not reached. A paused clock ends where it was paused.

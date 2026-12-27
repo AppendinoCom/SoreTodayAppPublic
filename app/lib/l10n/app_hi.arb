@@ -3045,6 +3045,8 @@
   "cardioPhaseThen": "फिर {phase}",
   "cardioPhaseLast": "आखिरी फ़ेज़",
   "cardioPhaseByHand": "हो जाने पर “अगला” टैप करें",
+  "cardioPhaseRestart": "फ़ेज़ फिर शुरू करें",
+  "cardioPhaseRestarted": "फ़ेज़ फिर शुरू हुआ",
   "cardioPhaseTimeline": "सेशन",
   "cardioPhaseToGo": "{time} बाकी",
   "cardioPhaseStartsIn": "{phase} शुरू होने में",

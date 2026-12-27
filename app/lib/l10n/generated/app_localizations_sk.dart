@@ -11256,6 +11256,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get cardioPhaseByHand => 'Keď máš hotovo, ťukni na Ďalej';
 
   @override
+  String get cardioPhaseRestart => 'Reštartovať fázu';
+
+  @override
+  String get cardioPhaseRestarted => 'Fáza reštartovaná';
+
+  @override
   String get cardioPhaseTimeline => 'Priebeh';
 
   @override

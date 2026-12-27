@@ -61,6 +61,45 @@ void main() {
     expect(clock.settle(_at(121)).index, 1);
   });
 
+  test('restart gives the segment its whole length again', () {
+    var clock = SegmentClock(segments).start(_t0).settle(_at(80));
+    expect(clock.left(_at(80)), 10);
+    clock = clock.restart(_at(80));
+    expect(clock.index, 1);
+    expect(clock.left(_at(80)), 30);
+    expect(clock.elapsed(_at(80)), 80, reason: 'the session runs on');
+    expect(clock.done, [60]);
+    expect(clock.changedAt, _at(80));
+    // It ends a whole length later, and only that is its time.
+    expect(clock.settle(_at(109)).index, 1);
+    expect(clock.settle(_at(110)).done, [60, 30]);
+  });
+
+  test('restart works on a paused clock, which stays paused', () {
+    final paused = SegmentClock(segments).start(_t0).pause(_at(20));
+    final clock = paused.restart(_at(500));
+    expect(clock.isPaused, isTrue);
+    expect(clock.left(_at(500)), 60);
+    expect(clock.resume(_at(600)).left(_at(610)), 50);
+  });
+
+  test('a restart is taken back while its segment is still on', () {
+    final before = SegmentClock(segments).start(_t0).settle(_at(80));
+    final over = before.restart(_at(80));
+    final back = over.undoRestart(before.index, before.segmentStart, _at(83));
+    expect(back.left(_at(83)), 7);
+    expect(back.changedAt, _at(83));
+    final moved = over.skip(_at(82));
+    expect(moved.undoRestart(1, 60, _at(83)), same(moved));
+  });
+
+  test('nothing to restart before the start and after the end', () {
+    final waiting = SegmentClock(segments);
+    expect(waiting.restart(_t0), same(waiting));
+    final ended = waiting.start(_t0).end(_at(5));
+    expect(ended.restart(_at(6)), same(ended));
+  });
+
   test('start and resume are idempotent', () {
     final clock = SegmentClock(segments).start(_t0);
     expect(clock.start(_at(30)).startedAt, _t0);

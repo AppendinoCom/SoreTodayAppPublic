@@ -11066,6 +11066,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cardioPhaseByHand => 'Tap Next when done';
 
   @override
+  String get cardioPhaseRestart => 'Restart phase';
+
+  @override
+  String get cardioPhaseRestarted => 'Phase restarted';
+
+  @override
   String get cardioPhaseTimeline => 'Session';
 
   @override

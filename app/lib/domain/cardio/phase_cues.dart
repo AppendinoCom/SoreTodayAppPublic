@@ -71,6 +71,9 @@ class PhaseCueWatch {
     if (seen != null && countdown != null && countdown != counted) {
       cues.add(PhaseCountdown(countdown));
       counted = countdown;
+    } else if (countdown == null && settled.isRunning) {
+      // Out of the countdown again: the phase was started over.
+      counted = null;
     }
     return (
       watch: PhaseCueWatch(index: settled.index, counted: counted),

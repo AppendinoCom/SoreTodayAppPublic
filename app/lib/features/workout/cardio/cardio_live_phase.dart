@@ -12,11 +12,20 @@ import '../../common/sentence_case.dart';
 /// rate in view under it: `PHASE 2 OF 6` and the name on the left, the
 /// time left large on the right, and a bar of the phase gone by. In the
 /// last 3 seconds the card takes the next phase's colour and counts down
-/// to it, still the same size.
+/// to it, still the same size. In its top corner Restart phase, while the
+/// session runs or is paused.
 class PhaseCard extends StatelessWidget {
-  const PhaseCard({required this.phase, this.showCountdown = true, super.key});
+  const PhaseCard({
+    required this.phase,
+    this.showCountdown = true,
+    this.onRestart,
+    super.key,
+  });
 
   final LivePhase phase;
+
+  /// Starts the phase over; `null` leaves the button out.
+  final VoidCallback? onRestart;
 
   /// Whether the last 3 seconds count down (phase cues on).
   final bool showCountdown;
@@ -58,68 +67,119 @@ class PhaseCard extends StatelessWidget {
                 segmentLabel(l10n, next.kind, isRunWalk: phase.isRunWalk),
               ),
             )
-          : _OnNow(phase: phase, eyebrow: eyebrow),
+          : _OnNow(phase: phase, eyebrow: eyebrow, onRestart: onRestart),
     );
   }
 }
 
 /// The phase's name beside the time left in it, and the bar under them.
 class _OnNow extends StatelessWidget {
-  const _OnNow({required this.phase, required this.eyebrow});
+  const _OnNow({
+    required this.phase,
+    required this.eyebrow,
+    required this.onRestart,
+  });
 
   final LivePhase phase;
   final Widget eyebrow;
+  final VoidCallback? onRestart;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final left = phase.left;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    final progress = phase.progress;
+    final onRestart = this.onRestart;
+    final name = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  eyebrow,
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      segmentLabel(
-                        l10n,
-                        phase.current.kind,
-                        isRunWalk: phase.isRunWalk,
-                      ).upperIn(context),
-                      key: const Key('live_phase_name'),
-                      maxLines: 1,
-                      style: AppText.big.copyWith(
-                        fontSize: 28,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.5,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+        eyebrow,
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            segmentLabel(
+              l10n,
+              phase.current.kind,
+              isRunWalk: phase.isRunWalk,
+            ).upperIn(context),
+            key: const Key('live_phase_name'),
+            maxLines: 1,
+            style: AppText.big.copyWith(
+              fontSize: 28,
+              fontWeight: FontWeight.w800,
+              letterSpacing: 0.5,
+              color: Colors.white,
             ),
-            const SizedBox(width: 12),
-            switch (phase.progress) {
-              final progress? => _Ring(
-                left: progress,
-                child: _Left(left: left, inRing: true),
-              ),
-              null => Flexible(child: _Left(left: left)),
-            },
-          ],
+          ),
         ),
       ],
     );
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        Expanded(
+          // As tall as the ring, so Restart keeps to the top corner.
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: progress == null ? 0 : _Ring._size,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: onRestart == null
+                  ? MainAxisAlignment.end
+                  : MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (onRestart != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: _RestartButton(onPressed: onRestart),
+                  ),
+                name,
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: 12),
+        if (progress != null)
+          _Ring(
+            left: progress,
+            child: _Left(left: left, inRing: true),
+          )
+        else
+          Flexible(child: _Left(left: left)),
+      ],
+    );
   }
+}
+
+/// Restart phase, light on the card's colour: quieter than the time left,
+/// large enough to hit on a treadmill.
+class _RestartButton extends StatelessWidget {
+  const _RestartButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => TextButton.icon(
+    key: const Key('live_restart_phase'),
+    style: TextButton.styleFrom(
+      foregroundColor: Colors.white,
+      backgroundColor: Colors.white.withValues(alpha: 0.18),
+      minimumSize: const Size(0, 40),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
+      shape: const StadiumBorder(),
+    ),
+    onPressed: onPressed,
+    icon: const Icon(Icons.replay_rounded, size: 20),
+    label: Text(
+      AppLocalizations.of(context).cardioPhaseRestart,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    ),
+  );
 }
 
 /// A ring round the time left that empties as the phase runs out.

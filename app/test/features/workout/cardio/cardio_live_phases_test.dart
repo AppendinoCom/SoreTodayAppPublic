@@ -1,13 +1,18 @@
-import 'package:material_ui/material_ui.dart';
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:soretoday/app/routes.dart';
 import 'package:soretoday/app/theme.dart';
 import 'package:soretoday/data/db/app_database.dart';
 import 'package:soretoday/data/exercise_repository.dart';
+import 'package:soretoday/data/heart_rate/strap_link.dart';
 import 'package:soretoday/data/providers.dart';
 import 'package:soretoday/data/settings_repository.dart';
+import 'package:soretoday/data/watch/watch_channel.dart';
 import 'package:soretoday/data/workout_repository.dart';
 import 'package:soretoday/domain/cardio/cardio_modality.dart';
 import 'package:soretoday/domain/cardio/cardio_plan.dart';
@@ -16,14 +21,18 @@ import 'package:soretoday/domain/cardio/cardio_session.dart';
 import 'package:soretoday/domain/cardio/guided_session.dart';
 import 'package:soretoday/domain/cardio/phase_haptics.dart';
 import 'package:soretoday/domain/free_workout/free_plan.dart';
+import 'package:soretoday/domain/heart_rate/heart_rate_measurement.dart';
 import 'package:soretoday/domain/model/exercise.dart';
 import 'package:soretoday/domain/model/routine.dart';
 import 'package:soretoday/domain/model/slot.dart';
 import 'package:soretoday/domain/rest/rest_timer.dart';
 import 'package:soretoday/domain/settings/app_prefs.dart';
+import 'package:soretoday/domain/watch/watch_live.dart';
+import 'package:soretoday/features/heart_rate/strap_provider.dart';
 import 'package:soretoday/features/workout/cardio/cardio_live_page.dart';
 import 'package:soretoday/features/workout/cardio/phase_signals.dart';
 import 'package:soretoday/features/workout/rest/rest_signals.dart';
+import 'package:soretoday/features/workout/watch/watch_state_provider.dart';
 import 'package:soretoday/features/workout/workout_screen.dart';
 import 'package:soretoday/l10n/app_localizations_delegates.dart';
 import 'package:soretoday/l10n/generated/app_localizations.dart';
@@ -37,6 +46,28 @@ class _Haptics implements PhaseHaptics {
 
   @override
   Future<void> play(List<HapticPulse> pattern) async => played.add(pattern);
+}
+
+/// A watch that says what the test says.
+class _Watch extends WatchChannel {
+  _Watch() : super(isSupported: false);
+
+  final readings = StreamController<WatchLive>.broadcast();
+
+  @override
+  Stream<WatchLive> get live => readings.stream;
+}
+
+class _Strap implements StrapLink {
+  final events = StreamController<StrapEvent>.broadcast();
+
+  @override
+  Stream<StrapEvent> connect(String id) => events.stream;
+
+  @override
+  Stream<List<StrapFound>> scan({
+    Duration time = const Duration(seconds: 15),
+  }) => const Stream.empty();
 }
 
 CardioSegment _seg(SegmentKind kind, int seconds) => CardioSegment(
@@ -64,6 +95,7 @@ void main() {
     WidgetTester tester,
     List<Slot> slots, {
     Map<String, Object?> prefs = const {},
+    List<Override> overrides = const [],
   }) async {
     tester.view.physicalSize = const Size(1206, 2622);
     tester.view.devicePixelRatio = 3;
@@ -110,6 +142,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          ...overrides,
           databaseProvider.overrideWithValue(db),
           clockProvider.overrideWithValue(() => now),
           restSignalsProvider.overrideWithValue(signals),
@@ -301,6 +334,112 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await tick(tester, 1);
     expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const Key('live_finish')));
+    await tester.pumpAndSettle();
+    await close(tester);
+  });
+
+  /// A guided run on the treadmill, started and open full screen.
+  Future<String> startGuided(
+    WidgetTester tester, {
+    Map<String, Object?> prefs = const {},
+    List<Override> overrides = const [],
+  }) async {
+    final id = await open(
+      tester,
+      [
+        cardioSlot(
+          buildGuidedSession(
+            GuidedIntent.fatBurn,
+            CardioModality.treadmill,
+            minutes: 15,
+          ),
+          id: 's.tm',
+          exerciseId: 'tm',
+        ),
+      ],
+      prefs: prefs,
+      overrides: overrides,
+    );
+    final start = find.byKey(const Key('cardio_timer_toggle'));
+    await revealClear(tester, start);
+    await tester.tap(start);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    return id;
+  }
+
+  String textOf(WidgetTester tester, String key) =>
+      tester.widget<Text>(find.byKey(Key(key))).data!;
+
+  testWidgets('Restart phase gives the phase its whole time again, also while '
+      'paused, and Undo takes it back', (tester) async {
+    await startGuided(tester);
+    final restart = find.byKey(const Key('live_restart_phase'));
+    await tick(tester, 1);
+    final whole = textOf(tester, 'live_phase_left');
+    await tick(tester, 40);
+    final later = textOf(tester, 'live_phase_left');
+    expect(later, isNot(whole));
+
+    await tester.tap(find.byKey(const Key('live_pause')));
+    await tester.pump();
+    expect(find.byKey(const Key('live_next')), findsNothing);
+    await tester.tap(restart);
+    await tester.pump(const Duration(milliseconds: 400));
+    final over = textOf(tester, 'live_phase_left');
+    expect(over, isNot(later));
+    expect(find.text('Phase restarted'), findsOneWidget);
+    await tick(tester, 2);
+    expect(textOf(tester, 'live_phase_left'), over, reason: 'still paused');
+
+    await tester.tap(find.text('Undo'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(textOf(tester, 'live_phase_left'), later);
+    // The notice lies over the button until it has faded out.
+    await tester.pump(const Duration(milliseconds: 400));
+
+    await tester.tap(restart);
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.tap(find.byKey(const Key('live_pause'))); // Resume
+    await tick(tester, 1);
+    expect(textOf(tester, 'live_phase_left'), whole);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const Key('live_finish')));
+    await tester.pumpAndSettle();
+    await close(tester);
+  });
+
+  testWidgets('a guided segment says when the watch stands in for a silent '
+      'strap, and names the strap once it sends', (tester) async {
+    final watch = _Watch();
+    final strap = _Strap();
+    final id = await startGuided(
+      tester,
+      prefs: {AppPrefs.keyStrapId: 'h10', AppPrefs.keyStrapName: 'Polar H10'},
+      overrides: [
+        watchChannelProvider.overrideWithValue(watch),
+        strapLinkProvider.overrideWithValue(strap),
+      ],
+    );
+    String source() => tester
+        .widget<Text>(find.byKey(const Key('live_heart_source')))
+        .textSpan!
+        .toPlainText(includePlaceholders: false);
+    expect(source(), 'Waiting for heart rate');
+
+    watch.readings.add(
+      WatchLive(workoutId: id, at: now, heartRate: 152, source: 'Apple Watch'),
+    );
+    await tick(tester, 1);
+    expect(textOf(tester, 'live_heart_rate'), '152');
+    expect(source(), 'Polar H10 is not sending · using Apple Watch');
+    expect(find.byKey(const Key('live_target_line')), findsOneWidget);
+
+    strap.events.add(const StrapBeat(HeartRateMeasurement(bpm: 92)));
+    await tick(tester, 1);
+    expect(textOf(tester, 'live_heart_rate'), '92');
+    expect(source(), 'Heart rate from Polar H10');
     await tester.tap(find.byKey(const Key('live_finish')));
     await tester.pumpAndSettle();
     await close(tester);

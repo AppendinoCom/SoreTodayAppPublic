@@ -97,6 +97,36 @@ void main() {
     });
   });
 
+  group('a silent strap', () {
+    const prefs = AppPrefs(strapId: 'h10', strapName: 'Polar H10');
+
+    test('is named while the watch stands in for it', () {
+      expect(silentStrapOf(prefs, 'Apple Watch'), 'Polar H10');
+    });
+
+    test('is not when the reading is its own, passed on by the watch', () {
+      expect(silentStrapOf(prefs, 'Polar H10'), isNull);
+    });
+
+    test('is not when the watch comes first or no strap is remembered', () {
+      expect(silentStrapOf(const AppPrefs(), 'Apple Watch'), isNull);
+      for (final chosen in const [
+        AppPrefs(
+          strapId: 'h10',
+          strapName: 'Polar H10',
+          heartRatePrimary: HeartRatePrimary.watch,
+        ),
+        AppPrefs(
+          strapId: 'h10',
+          strapName: 'Polar H10',
+          heartRateSource: HeartRateSource.watch,
+        ),
+      ]) {
+        expect(silentStrapOf(chosen, 'Apple Watch'), isNull);
+      }
+    });
+  });
+
   group('tally', () {
     final t0 = DateTime(2026, 12, 8, 19);
     DateTime at(int s) => t0.add(Duration(seconds: s));
@@ -119,6 +149,34 @@ void main() {
       expect(tally.take(), isNull);
       tally.add(140, at(65));
       expect(tally.take()!.zoneSeconds, isNull);
+    });
+
+    test('a segment started over counts from there; Undo brings the rest '
+        'back, but not into the next segment', () {
+      HeartTally run() => HeartTally()
+        ..add(100, at(0))
+        ..add(160, at(5));
+      final over = run()..restart();
+      over
+        ..add(120, at(10))
+        ..add(120, at(15));
+      expect(over.take()!.average, 140, reason: '160 for 5 s, 120 for 5 s');
+
+      final undone = run();
+      undone.restart()();
+      undone.add(120, at(10));
+      final whole = undone.take()!;
+      expect(whole.average, 130, reason: '100 for 5 s, 160 for 5 s');
+      expect(whole.max, 160);
+
+      final late = run();
+      final undo = late.restart();
+      late
+        ..add(120, at(10))
+        ..take();
+      undo();
+      late.add(120, at(15));
+      expect(late.take()!.average, 120);
     });
   });
 }

@@ -11112,6 +11112,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get cardioPhaseByHand => 'Tik op Volgende als je klaar bent';
 
   @override
+  String get cardioPhaseRestart => 'Fase opnieuw';
+
+  @override
+  String get cardioPhaseRestarted => 'Fase opnieuw gestart';
+
+  @override
   String get cardioPhaseTimeline => 'Sessie';
 
   @override

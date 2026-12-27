@@ -448,7 +448,11 @@ phone (`SegmentClock`, stored on the phone under the device-only setting
   sets, extras left out), begun `segmentStart` running seconds in; `done`
   the seconds each finished segment took. `index == segments` means the
   session ended.
-- `changedAt` is the last start, pause, resume, next or end on either device.
+- `changedAt` is the last start, pause, resume, next or end on either device,
+  or a restart of the segment on the phone.
+- **Restart phase** (phone only, with Undo) keeps `index` and moves
+  `segmentStart` to the running seconds of that moment; Undo puts the old
+  value back. The session's own time runs on.
 
 The watch:
 
@@ -459,7 +463,9 @@ The watch:
 - **follows** the clock while its session runs: its start and pauses become
   the session's (so both show one time), a pause or resume pauses or resumes
   the Health session, a segment the phone moved on to is moved on to (never
-  back), and an ended clock ends the session: the watch logs its segments
+  back), a later `segmentStart` of the segment it is on starts that segment
+  over (its distance, heart rate and zone time too; the earlier value brings
+  them back), and an ended clock ends the session: the watch logs its segments
   with heart rate and zone time, without asking "How did it feel". A clock
   whose `changedAt` is more than a second older than the watch's own last
   change is left alone (it crossed the watch's own change on the way).

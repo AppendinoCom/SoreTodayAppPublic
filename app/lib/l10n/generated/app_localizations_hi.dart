@@ -11071,6 +11071,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cardioPhaseByHand => 'हो जाने पर “अगला” टैप करें';
 
   @override
+  String get cardioPhaseRestart => 'फ़ेज़ फिर शुरू करें';
+
+  @override
+  String get cardioPhaseRestarted => 'फ़ेज़ फिर शुरू हुआ';
+
+  @override
   String get cardioPhaseTimeline => 'सेशन';
 
   @override

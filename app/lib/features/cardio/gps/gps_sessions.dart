@@ -149,6 +149,27 @@ class GpsSessions extends Notifier<Map<String, GpsSession>> {
     return part;
   }
 
+  /// Counts the current segment's metres and climb from here (it was
+  /// started over); gives back what takes that back, which does nothing
+  /// once another segment is on. The route itself is kept whole.
+  void Function() restartSegment(String key) {
+    final session = state[key];
+    if (session == null) return () {};
+    final (meters, climb) = (session.markMeters, session.markClimb);
+    final (at, climbAt) = (session.recorder.meters, session.recorder.climb);
+    session
+      ..markMeters = at
+      ..markClimb = climbAt;
+    _changed();
+    return () {
+      if (session.markMeters != at || session.markClimb != climbAt) return;
+      session
+        ..markMeters = meters
+        ..markClimb = climb;
+      _changed();
+    };
+  }
+
   /// Stops reading the location for [key] and keeps the route; its moving
   /// time ends here too.
   Future<void> stop(String key) async {

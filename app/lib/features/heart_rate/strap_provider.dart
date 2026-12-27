@@ -62,7 +62,13 @@ class StrapController extends Notifier<StrapState> {
         return (prefs.strapId, prefs.strapName, prefs.heartRateSource);
       }),
     );
-    _tally.zones = ref.watch(heartZonesProvider);
+    // Followed, not watched: zones worked out anew (Health answers a moment
+    // after the workout opens) must not drop the strap and look for it again.
+    ref.listen(
+      heartZonesProvider,
+      (_, zones) => _tally.zones = zones,
+      fireImmediately: true,
+    );
     if (id == null ||
         source == HeartRateSource.watch ||
         source == HeartRateSource.none) {
@@ -80,6 +86,8 @@ class StrapController extends Notifier<StrapState> {
         case StrapBattery(:final percent):
           state = state.copyWith(battery: percent);
         case StrapBeat(:final measurement):
+          // A strap that lost the skin sends 0: no reading, not a heart rate.
+          if (measurement.bpm <= 0) return;
           final now = clock();
           state = state.copyWith(
             status: StrapStatus.connected,
@@ -94,6 +102,10 @@ class StrapController extends Notifier<StrapState> {
     ref.onDispose(subscription.cancel);
     return StrapState(status: StrapStatus.connecting, name: name);
   }
+
+  /// Counts the heart rate of the segment on from here (it was started
+  /// over); gives back what takes that back.
+  void Function() restartTally() => _tally.restart();
 
   /// The heart rate since the last call: for a segment timed on the phone.
   ({int average, int max, List<int>? zoneSeconds})? takeTally() =>

@@ -3045,6 +3045,8 @@
   "cardioPhaseThen": "然后是{phase}",
   "cardioPhaseLast": "最后阶段",
   "cardioPhaseByHand": "完成后点按“下一个”",
+  "cardioPhaseRestart": "重新开始本阶段",
+  "cardioPhaseRestarted": "本阶段已重新开始",
   "cardioPhaseTimeline": "本次有氧",
   "cardioPhaseToGo": "还剩 {time}",
   "cardioPhaseStartsIn": "即将{phase}",

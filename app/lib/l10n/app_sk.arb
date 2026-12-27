@@ -2928,6 +2928,8 @@
   "cardioPhaseThen": "Potom {phase}",
   "cardioPhaseLast": "Posledná fáza",
   "cardioPhaseByHand": "Keď máš hotovo, ťukni na Ďalej",
+  "cardioPhaseRestart": "Reštartovať fázu",
+  "cardioPhaseRestarted": "Fáza reštartovaná",
   "cardioPhaseTimeline": "Priebeh",
   "cardioPhaseToGo": "zostáva {time}",
   "cardioPhaseNow": "Teraz",

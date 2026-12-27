@@ -17712,6 +17712,18 @@ abstract class AppLocalizations {
   /// **'Tap Next when done'**
   String get cardioPhaseByHand;
 
+  /// No description provided for @cardioPhaseRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Restart phase'**
+  String get cardioPhaseRestart;
+
+  /// No description provided for @cardioPhaseRestarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase restarted'**
+  String get cardioPhaseRestarted;
+
   /// No description provided for @cardioPhaseTimeline.
   ///
   /// In en, this message translates to:

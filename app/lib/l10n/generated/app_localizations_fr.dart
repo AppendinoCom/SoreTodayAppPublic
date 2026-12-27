@@ -11143,6 +11143,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cardioPhaseByHand => 'Touche Suivant quand c’est fait';
 
   @override
+  String get cardioPhaseRestart => 'Relancer la phase';
+
+  @override
+  String get cardioPhaseRestarted => 'Phase relancée';
+
+  @override
   String get cardioPhaseTimeline => 'Séance';
 
   @override

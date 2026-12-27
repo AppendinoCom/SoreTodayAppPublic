@@ -13,6 +13,9 @@ class HeartTally {
   var _weighted = 0.0;
   var _seconds = 0.0;
   int? _max;
+
+  /// Counts the stretches begun, so that an old Undo leaves a new one be.
+  var _stretch = 0;
   final _zoneSeconds = <double>[0, 0, 0, 0, 0];
 
   /// Gaps longer than this (strap off) are not counted.
@@ -48,6 +51,7 @@ class HeartTally {
                 ? null
                 : [for (final s in _zoneSeconds) s.round()],
           );
+    _stretch++;
     _weighted = 0;
     _seconds = 0;
     _max = _lastBpm;
@@ -55,5 +59,23 @@ class HeartTally {
       _zoneSeconds[i] = 0;
     }
     return result;
+  }
+
+  /// Starts the stretch over (its segment was); gives back what counts the
+  /// readings before in again, while the same stretch still runs.
+  void Function() restart() {
+    final (weighted, seconds, max) = (_weighted, _seconds, _max);
+    final zoneSeconds = [..._zoneSeconds];
+    take();
+    final stretch = _stretch;
+    return () {
+      if (_stretch != stretch) return;
+      _weighted += weighted;
+      _seconds += seconds;
+      for (var i = 0; i < 5; i++) {
+        _zoneSeconds[i] += zoneSeconds[i];
+      }
+      if (max != null && (_max == null || max > _max!)) _max = max;
+    };
   }
 }

@@ -2928,6 +2928,8 @@
   "cardioPhaseThen": "Sonra {phase}",
   "cardioPhaseLast": "Son evre",
   "cardioPhaseByHand": "Bitince Sonraki’ne dokun",
+  "cardioPhaseRestart": "Evreyi baştan al",
+  "cardioPhaseRestarted": "Evre baştan başladı",
   "cardioPhaseTimeline": "Seans",
   "cardioPhaseToGo": "{time} kaldı",
   "cardioPhaseNow": "Şimdi",

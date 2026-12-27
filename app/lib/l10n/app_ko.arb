@@ -3045,6 +3045,8 @@
   "cardioPhaseThen": "다음 {phase}",
   "cardioPhaseLast": "마지막 단계",
   "cardioPhaseByHand": "끝나면 다음을 탭하세요",
+  "cardioPhaseRestart": "단계 다시 시작",
+  "cardioPhaseRestarted": "단계를 다시 시작함",
   "cardioPhaseTimeline": "세션",
   "cardioPhaseToGo": "{time} 남음",
   "cardioPhaseStartsIn": "곧 {phase}",

@@ -125,6 +125,37 @@ final class CardioClockTests: XCTestCase {
     XCTAssertEqual(cardio.index, 1)
   }
 
+  func testASegmentStartedOverOnThePhoneStartsOverHere() {
+    var cardio = CardioFlow(segments: intervals(), zones: zones, now: t0)
+    func clock(start: Int, at: Double) -> CardioClock {
+      CardioClock(
+        startedAt: t0, paused: 0, index: 0, segments: 3, segmentStart: start, changedAt: t0 + at)
+    }
+    _ = cardio.adopt(clock(start: 0, at: 0), now: t0)
+    _ = cardio.update(now: t0, heartRate: 150, meters: 0)
+    _ = cardio.update(now: t0 + 60, heartRate: 150, meters: 200)
+    let whole = cardio.timeLeft(at: t0)
+
+    XCTAssertEqual(cardio.adopt(clock(start: 60, at: 60), now: t0 + 60), [])
+    XCTAssertEqual(cardio.index, 0)
+    XCTAssertEqual(cardio.timeLeft(at: t0 + 60), whole)
+    XCTAssertEqual(cardio.elapsed(at: t0 + 60), 60, "the session's time runs on")
+    _ = cardio.update(now: t0 + 70, heartRate: 100, meters: 230)
+
+    var over = cardio
+    _ = over.next(now: t0 + 80)
+    XCTAssertEqual(over.results[0].seconds, 20)
+    XCTAssertEqual(over.results[0].meters, 30)
+    XCTAssertEqual(over.results[0].zoneSeconds.reduce(0, +), 20)
+
+    // Undo on the phone: the minute before counts again.
+    _ = cardio.adopt(clock(start: 0, at: 75), now: t0 + 75)
+    _ = cardio.next(now: t0 + 80)
+    XCTAssertEqual(cardio.results[0].seconds, 80)
+    XCTAssertEqual(cardio.results[0].meters, 230)
+    XCTAssertEqual(cardio.results[0].zoneSeconds.reduce(0, +), 80)
+  }
+
   func testTheWatchCountsSegmentsAfterTheOnesDoneBeforeItJoined() {
     // The phone ran the warm-up alone; the watch has the last two.
     var cardio = CardioFlow(segments: Array(intervals().dropFirst()), zones: zones, now: t0)

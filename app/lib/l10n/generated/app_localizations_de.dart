@@ -11147,6 +11147,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cardioPhaseByHand => 'Danach „Weiter“ antippen';
 
   @override
+  String get cardioPhaseRestart => 'Phase neu starten';
+
+  @override
+  String get cardioPhaseRestarted => 'Phase neu gestartet';
+
+  @override
   String get cardioPhaseTimeline => 'Einheit';
 
   @override

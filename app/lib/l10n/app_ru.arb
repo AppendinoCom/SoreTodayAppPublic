@@ -3045,6 +3045,8 @@
   "cardioPhaseThen": "Затем {phase}",
   "cardioPhaseLast": "Последняя фаза",
   "cardioPhaseByHand": "Нажмите «Дальше», когда закончите",
+  "cardioPhaseRestart": "Фазу заново",
+  "cardioPhaseRestarted": "Фаза начата заново",
   "cardioPhaseTimeline": "Занятие",
   "cardioPhaseToGo": "осталось {time}",
   "cardioPhaseStartsIn": "{phase} через",

@@ -5549,6 +5549,8 @@
   "@cardioPhaseThen": {"placeholders": {"phase": {"type": "String"}}},
   "cardioPhaseLast": "Last phase",
   "cardioPhaseByHand": "Tap Next when done",
+  "cardioPhaseRestart": "Restart phase",
+  "cardioPhaseRestarted": "Phase restarted",
   "cardioPhaseTimeline": "Session",
   "cardioPhaseToGo": "{time} to go",
   "@cardioPhaseToGo": {"placeholders": {"time": {"type": "String"}}},

@@ -10734,6 +10734,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cardioPhaseByHand => '終わったら「次へ」をタップ';
 
   @override
+  String get cardioPhaseRestart => 'フェーズをやり直す';
+
+  @override
+  String get cardioPhaseRestarted => 'フェーズをやり直しました';
+
+  @override
   String get cardioPhaseTimeline => 'セッション';
 
   @override

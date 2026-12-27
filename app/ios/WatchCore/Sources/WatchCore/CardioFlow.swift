@@ -135,6 +135,18 @@ public struct CardioFlow: Equatable {
   private var lastAlert: Date?
   /// The countdown second cued last in this segment.
   private var countedDown: Int?
+  /// Where the phone's clock has the current segment begin, once heard.
+  private var phoneStart: Int?
+  /// What the segment had measured before the phone started it over.
+  private var setAside: SetAside?
+
+  private struct SetAside: Equatable {
+    var phoneStart: Int
+    var startMeters: Double
+    var zoneSeconds: [Int]
+    var heartSum: Double
+    var heartTime: Double
+  }
 
   public init(segments: [CardioSegmentPlan], zones: HeartZones?, now: Date) {
     self.segments = segments
@@ -276,6 +288,39 @@ public struct CardioFlow: Equatable {
     }
   }
 
+  /// The phone has the current segment begin at [start] running seconds.
+  /// Later than before: it was started over there, so what it measured
+  /// here no longer counts; back again (Undo there), it does.
+  mutating func follow(phoneStart start: Int, now: Date) {
+    let known = phoneStart
+    phoneStart = start
+    guard let known, start != known, !isFinished else { return }
+    if !isPaused { count(until: now) }
+    if start > known {
+      setAside = SetAside(
+        phoneStart: known, startMeters: segmentStartMeters, zoneSeconds: segmentZoneSeconds,
+        heartSum: segmentHeartSum, heartTime: segmentHeartTime)
+      beginMeasuring()
+    } else if let before = setAside, before.phoneStart == start {
+      segmentStartMeters = before.startMeters
+      segmentZoneSeconds = zip(segmentZoneSeconds, before.zoneSeconds).map { $0 + $1 }
+      segmentHeartSum += before.heartSum
+      segmentHeartTime += before.heartTime
+      setAside = nil
+    }
+  }
+
+  /// The current segment has measured nothing yet.
+  private mutating func beginMeasuring() {
+    goalReached = false
+    segmentStartMeters = meters
+    segmentZoneSeconds = [0, 0, 0, 0, 0]
+    segmentHeartSum = 0
+    segmentHeartTime = 0
+    outsideSince = nil
+    countedDown = nil
+  }
+
   mutating func advance(now: Date) -> [CardioCue] {
     guard let segment = current else { return [] }
     let moved = meters - segmentStartMeters
@@ -287,15 +332,11 @@ public struct CardioFlow: Equatable {
         heartRate: segmentHeartTime > 0 ? Int((segmentHeartSum / segmentHeartTime).rounded()) : nil,
         zoneSeconds: segmentZoneSeconds))
     index += 1
-    goalReached = false
     segmentStartedAt = now
-    segmentStartMeters = meters
     segmentPaused = 0
-    segmentZoneSeconds = [0, 0, 0, 0, 0]
-    segmentHeartSum = 0
-    segmentHeartTime = 0
-    outsideSince = nil
-    countedDown = nil
+    phoneStart = nil
+    setAside = nil
+    beginMeasuring()
     return isFinished ? [.finished] : [.segmentStarted(index: index)]
   }
 

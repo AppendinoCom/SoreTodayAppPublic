@@ -2928,6 +2928,8 @@
   "cardioPhaseThen": "Danach {phase}",
   "cardioPhaseLast": "Letzte Phase",
   "cardioPhaseByHand": "Danach „Weiter“ antippen",
+  "cardioPhaseRestart": "Phase neu starten",
+  "cardioPhaseRestarted": "Phase neu gestartet",
   "cardioPhaseTimeline": "Einheit",
   "cardioPhaseToGo": "noch {time}",
   "cardioPhaseNow": "Jetzt",

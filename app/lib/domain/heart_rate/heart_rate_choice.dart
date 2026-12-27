@@ -78,6 +78,19 @@ HeartReading? chooseHeartRate(
   };
 }
 
+/// The name of the strap that should give the heart rate under [prefs]
+/// but does not: a reading from [source] stands in for it. `null` when
+/// the reading is the strap's own (a watch passes on what the phone sent
+/// it), the watch comes first or no strap is remembered.
+String? silentStrapOf(AppPrefs prefs, String source) {
+  final strap = prefs.strapName;
+  if (prefs.strapId == null || strap == null || strap == source) return null;
+  return prefs.heartRateSource == HeartRateSource.automatic &&
+          prefs.heartRatePrimary == HeartRatePrimary.strap
+      ? strap
+      : null;
+}
+
 /// Whether the phone should forward its strap to the watch: a watch
 /// workout runs and the strap is a source the setting allows. With the
 /// watch preferred ([HeartRatePrimary.watch]) the watch still gets it, to

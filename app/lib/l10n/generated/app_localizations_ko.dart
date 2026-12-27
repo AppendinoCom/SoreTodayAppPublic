@@ -10738,6 +10738,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cardioPhaseByHand => '끝나면 다음을 탭하세요';
 
   @override
+  String get cardioPhaseRestart => '단계 다시 시작';
+
+  @override
+  String get cardioPhaseRestarted => '단계를 다시 시작함';
+
+  @override
   String get cardioPhaseTimeline => '세션';
 
   @override

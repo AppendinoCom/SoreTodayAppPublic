@@ -11279,6 +11279,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cardioPhaseByHand => 'Нажмите «Дальше», когда закончите';
 
   @override
+  String get cardioPhaseRestart => 'Фазу заново';
+
+  @override
+  String get cardioPhaseRestarted => 'Фаза начата заново';
+
+  @override
   String get cardioPhaseTimeline => 'Занятие';
 
   @override

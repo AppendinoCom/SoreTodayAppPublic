@@ -11250,6 +11250,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get cardioPhaseByHand => 'Až budeš mít hotovo, klepni na Další';
 
   @override
+  String get cardioPhaseRestart => 'Restartovat fázi';
+
+  @override
+  String get cardioPhaseRestarted => 'Fáze restartována';
+
+  @override
   String get cardioPhaseTimeline => 'Průběh';
 
   @override

@@ -201,7 +201,7 @@ The lifter leaves the iPhone on the treadmill console. While the watch runs the 
 
 - **Zone** as a big coloured pill (*"ZONE 2"*), **heart rate** next to it, the 5-zone bar with the marker, the segment (*"Run · 4:12 left · 3 of 6"*), elapsed time, and distance and pace where the watch measures them (outdoors; indoors the watch's own estimate, marked *est.*).
 - The screen stays on while this view is open (no auto-lock) and is readable from about a metre: the zone and the heart rate are at least 64 pt.
-- Taps: **Next segment**, **Pause**, **End**; anything else (editing the plan, notes) is one tap away as on today's workout screen.
+- Taps: **Next segment**, **Restart phase** (in the phase card, running or paused, with Undo), **Pause**, **End**; anything else (editing the plan, notes) is one tap away as on today's workout screen.
 - **Heart rate comes from the chosen source** (§4, *Heart-rate source*): a small pill at the top names it (*"♥ Polar H10"*, *"♥ Apple Watch"*). With a chest strap paired to the iPhone the whole view works **without any watch**. With no source at all it shows the segment clock only, as the phone does today.
 
 ### P2 · iPhone lock screen and Dynamic Island

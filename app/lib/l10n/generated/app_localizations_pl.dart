@@ -11292,6 +11292,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cardioPhaseByHand => 'Dotknij Dalej, gdy skończysz';
 
   @override
+  String get cardioPhaseRestart => 'Faza od nowa';
+
+  @override
+  String get cardioPhaseRestarted => 'Faza zaczęta od nowa';
+
+  @override
   String get cardioPhaseTimeline => 'Sesja';
 
   @override

@@ -2928,6 +2928,8 @@
   "cardioPhaseThen": "Daarna {phase}",
   "cardioPhaseLast": "Laatste fase",
   "cardioPhaseByHand": "Tik op Volgende als je klaar bent",
+  "cardioPhaseRestart": "Fase opnieuw",
+  "cardioPhaseRestarted": "Fase opnieuw gestart",
   "cardioPhaseTimeline": "Sessie",
   "cardioPhaseToGo": "nog {time}",
   "cardioPhaseNow": "Nu",

@@ -10588,6 +10588,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cardioPhaseByHand => '完成后点按“下一个”';
 
   @override
+  String get cardioPhaseRestart => '重新开始本阶段';
+
+  @override
+  String get cardioPhaseRestarted => '本阶段已重新开始';
+
+  @override
   String get cardioPhaseTimeline => '本次有氧';
 
   @override

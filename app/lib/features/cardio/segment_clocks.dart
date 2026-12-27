@@ -95,6 +95,16 @@ class SegmentClocks extends Notifier<Map<String, SegmentClock>> {
   void skip(String key, List<CardioSegment> segments) =>
       _put(key, of(key, segments).settle(_now).skip(_now));
 
+  /// Starts the segment on over; gives back what takes that back (Undo).
+  void Function() restart(String key, List<CardioSegment> segments) {
+    final before = of(key, segments).settle(_now);
+    _put(key, before.restart(_now));
+    return () => _put(
+      key,
+      of(key, segments).undoRestart(before.index, before.segmentStart, _now),
+    );
+  }
+
   /// Ends the whole session now (Finish).
   void end(String key, List<CardioSegment> segments) =>
       _put(key, of(key, segments).end(_now));

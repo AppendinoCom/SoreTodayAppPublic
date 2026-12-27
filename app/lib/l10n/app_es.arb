@@ -2928,6 +2928,8 @@
   "cardioPhaseThen": "Luego: {phase}",
   "cardioPhaseLast": "Última fase",
   "cardioPhaseByHand": "Toca Siguiente al terminar",
+  "cardioPhaseRestart": "Reiniciar fase",
+  "cardioPhaseRestarted": "Fase reiniciada",
   "cardioPhaseTimeline": "Sesión",
   "cardioPhaseToGo": "faltan {time}",
   "cardioPhaseNow": "Ahora",

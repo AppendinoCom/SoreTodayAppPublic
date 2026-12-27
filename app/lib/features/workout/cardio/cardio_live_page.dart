@@ -17,6 +17,8 @@ import '../../../domain/cardio/cardio_segment.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../cardio/cardio.dart';
 import '../../common/keep_screen_awake.dart';
+import '../../common/notice/notice.dart';
+import '../../heart_rate/strap_provider.dart';
 import '../../settings/heart_zones_provider.dart';
 import '../devices/devices_button.dart';
 import '../watch/watch_live_view.dart';
@@ -234,6 +236,23 @@ class _CardioLivePageState extends ConsumerState<CardioLivePage> {
     );
   }
 
+  /// Starts the phase on over, with Undo: one tap must not lose half an
+  /// hour of a phase.
+  void _restartPhase(SessionControls controls) {
+    final undoTime = controls.restart();
+    final undoHeart = ref.read(strapProvider.notifier).restartTally();
+    // Not `undo`: that one is for things removed and shows a bin.
+    Notices.of(context).show(
+      AppLocalizations.of(context).cardioPhaseRestarted,
+      action: NoticeAction(
+        onPressed: () {
+          undoTime();
+          undoHeart();
+        },
+      ),
+    );
+  }
+
   /// The pages: the phase with the heart, the timeline and the distance
   /// for a session of several phases; the heart and the distance for one.
   List<Widget> _pagesOf({
@@ -274,6 +293,9 @@ class _CardioLivePageState extends ConsumerState<CardioLivePage> {
         bottomInset: bottomInset,
         showCountdown: prefs.phaseCues,
         onNext: canNext ? controls.next : null,
+        onRestart: controls != null && (clock?.isStarted ?? false)
+            ? () => _restartPhase(controls)
+            : null,
       ),
       CardioLiveTimeline(
         phase: phase,

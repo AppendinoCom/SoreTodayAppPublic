@@ -13,9 +13,10 @@ extension CardioFlow {
 
   /// Follows [clock]: its start and pauses become the session's, so the
   /// elapsed time is the phone's; a segment the phone moved on to is
-  /// moved on to here; an end there ends the session here. Never goes
-  /// back a segment, and leaves a clock alone that is older than the last
-  /// change made here (it crossed this watch's own change on the way).
+  /// moved on to here, one started over there starts over here; an end
+  /// there ends the session here. Never goes back a segment, and leaves a
+  /// clock alone that is older than the last change made here (it crossed
+  /// this watch's own change on the way).
   public mutating func adopt(_ clock: CardioClock, now: Date) -> [CardioCue] {
     if let lastChange, let changed = clock.changedAt, changed < lastChange.addingTimeInterval(-1) {
       return []
@@ -39,7 +40,10 @@ extension CardioFlow {
       _ = advance(now: now)
       moved = true
     }
-    if index == target { alignSegment(clock, now: now) }
+    if index == target {
+      follow(phoneStart: clock.segmentStart, now: now)
+      alignSegment(clock, now: now)
+    }
     if moved, !isFinished { cues.append(.segmentStarted(index: index)) }
     return cues
   }

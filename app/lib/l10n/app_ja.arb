@@ -3045,6 +3045,8 @@
   "cardioPhaseThen": "次は{phase}",
   "cardioPhaseLast": "最後のフェーズ",
   "cardioPhaseByHand": "終わったら「次へ」をタップ",
+  "cardioPhaseRestart": "フェーズをやり直す",
+  "cardioPhaseRestarted": "フェーズをやり直しました",
   "cardioPhaseTimeline": "セッション",
   "cardioPhaseToGo": "あと{time}",
   "cardioPhaseStartsIn": "まもなく{phase}",

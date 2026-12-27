@@ -11067,6 +11067,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cardioPhaseByHand => 'Bitince Sonraki’ne dokun';
 
   @override
+  String get cardioPhaseRestart => 'Evreyi baştan al';
+
+  @override
+  String get cardioPhaseRestarted => 'Evre baştan başladı';
+
+  @override
   String get cardioPhaseTimeline => 'Seans';
 
   @override
